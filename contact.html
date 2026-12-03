@@ -235,6 +235,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 
 .cform .tno-l{margin:0 0 4px!important;font-size:14px}.cform .tno{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(34px,6vw,48px);font-weight:600;color:var(--terra);letter-spacing:.04em;margin:0 0 12px!important}.cform .done a.more{font-weight:600;color:var(--terra);text-decoration:none}
 
+.cform .savep{margin:0 0 14px!important;padding:12px 14px;border-radius:12px;background:var(--field);color:var(--ink)!important;font-weight:500;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -286,6 +287,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
      <h2 id="cf-thanks">Thanks</h2>
      <p class="tno-l">Your ticket number</p>
      <p class="tno" id="cf-tno" aria-live="polite"></p>
+     <p class="savep" id="cf-save"></p>
      <p><a class="more" href="track.html">Track your request &rarr;</a></p>
      <button type="button" class="send alt" id="cf-again">Send another message</button>
     </div>
@@ -447,9 +449,10 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
  function updatePhoneMark(){document.getElementById('phone-mark').innerHTML=pref()==='phone'?'<span class="req" aria-hidden="true">*</span>':'<span class="opt">(optional)</span>'}
  f.querySelectorAll('input[name=preferred_contact]').forEach(function(r){r.addEventListener('change',function(){updatePhoneMark();check('phone')})});
  function reset(){f.reset();count.textContent='0 / 5,000';updatePhoneMark();ids.forEach(function(id){document.getElementById(id+'-error').textContent='';document.getElementById(id).removeAttribute('aria-invalid')})}
- function success(name,no){
+ function success(name,no,em){
   document.getElementById('cf-thanks').textContent='Thanks, '+((name.trim().split(/\s+/)[0])||'there');
   document.getElementById('cf-tno').textContent=no;
+  document.getElementById('cf-save').textContent='Please save your ticket number '+no+' and the email you used ('+em+'). You will need both to track your request.';
   try{sessionStorage.setItem('nic_last_ticket',no)}catch(e){}
   reset();f.hidden=true;done.hidden=false;done.scrollIntoView({block:'nearest'})}
  function fail(m){alertEl.textContent=m||'We could not send your message. Please try again.'}
@@ -459,14 +462,14 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
   var firstBad=null;ids.forEach(function(id){if(check(id)&&!firstBad)firstBad=document.getElementById(id)});
   if(firstBad){firstBad.focus();return}
   var name=val('full_name');
-  if(document.getElementById('website').value.trim()){success(name,'NIC-000000');return}
+  if(document.getElementById('website').value.trim()){success(name,'NIC-000000',val('email'));return}
   if(!CFG.url||!CFG.anonKey){fail();return}
   var body={p_full_name:name,p_email:val('email').toLowerCase(),p_phone:val('phone')||'',p_company:val('company')||'',p_topic:val('topic'),p_subject:val('subject'),p_message:val('message'),p_preferred_contact:pref(),p_consent:true};
   sendBtn.disabled=true;sendBtn.textContent='Sending\u2026';
   fetch(ENDPOINT,{method:'POST',headers:{'apikey':CFG.anonKey,'Authorization':'Bearer '+CFG.anonKey,'Content-Type':'application/json'},body:JSON.stringify(body)})
   
   .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}},function(){return{ok:r.ok,j:null}})})
-  .then(function(x){if(x.ok&&typeof x.j==='string')success(name,x.j);else fail(x.j&&x.j.message&&/Too many/.test(x.j.message)?'Too many requests. Please try again later.':'')})
+  .then(function(x){if(x.ok&&typeof x.j==='string')success(name,x.j,body.p_email);else fail(x.j&&x.j.message&&/Too many/.test(x.j.message)?'Too many requests. Please try again later.':'')})
   .catch(fail)
   .then(function(){sendBtn.disabled=false;sendBtn.textContent='Send message'});
  });
