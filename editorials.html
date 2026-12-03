@@ -104,6 +104,35 @@ nav a:focus-visible,button:focus-visible{outline:3px solid #8f6d2c;outline-offse
 .ed p{margin:0 0 10px;color:var(--soft)}
 .ed ul{margin:0 0 12px;padding-left:18px;color:var(--soft)}
 @media(max-width:700px){.ed{grid-template-columns:1fr;gap:12px;padding:22px}}
+.gz{width:min(100%,1040px);background:#fbf6ec;background-image:radial-gradient(rgba(143,109,44,.07) 1px,transparent 1px),linear-gradient(180deg,#fdf9f1,#f4ead7);background-size:5px 5px,100% 100%;border:1px solid #d9ccb4;box-shadow:0 30px 60px -34px rgba(35,35,35,.5),0 0 0 6px #fff,0 0 0 7px #e5dcd2;padding:clamp(16px,3vw,34px);text-align:left;color:#232323}
+.gz-top,.gz-sub{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5c5448}
+.gz-top{border-bottom:1px solid #232323;padding-bottom:8px}
+.gz-live{display:inline-flex;align-items:center;gap:6px;color:#a9502f;font-weight:600}.gz-live i{width:8px;height:8px;border-radius:50%;background:#c62828;animation:gzp 1.6s ease-in-out infinite}
+@keyframes gzp{50%{opacity:.25}}
+.gz-name{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-style:italic;text-align:center;font-size:clamp(34px,6.6vw,76px);line-height:1;margin:14px 0 10px;letter-spacing:-.01em}
+.gz-sub{border-top:3px double #232323;border-bottom:1px solid #232323;padding:8px 0;font-size:11.5px}
+.gz-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;margin-top:20px}
+.gz-lead{padding-right:clamp(14px,2.4vw,28px);border-right:1px solid #cdbf9f}
+.gz-cols{padding-left:clamp(14px,2.4vw,28px);display:grid;gap:0;align-content:start}
+.gz .src{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a9502f;font-weight:600}
+.gz .when{font-size:12px;color:#7a7164}
+.gz-lead a.hd{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(28px,3.8vw,46px);line-height:1.04;color:#232323;text-decoration:none;margin:8px 0 12px}
+.gz-lead p{margin:0 0 10px;font-size:17px;line-height:1.55;color:#3f3a32;max-width:none}
+.gz-lead p:first-of-type::first-letter{float:left;font-family:'Cormorant Garamond',Georgia,serif;font-size:3.4em;line-height:.82;padding:.06em .1em 0 0;font-weight:700;color:#a9502f}
+.gz a.hd:hover,.gz a.hd:focus-visible{text-decoration:underline;text-decoration-color:#c9a05a;text-decoration-thickness:2px;text-underline-offset:3px}
+.gz a:focus-visible{outline:3px solid #8f6d2c;outline-offset:2px}
+.gz-item{padding:12px 0;border-bottom:1px solid #d9ccb4}.gz-item:first-child{padding-top:0}.gz-item:last-child{border-bottom:0}
+.gz-item a.hd{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:21px;line-height:1.15;color:#232323;text-decoration:none;margin:3px 0}
+.gz-item p{margin:0;font-size:14.5px;line-height:1.45;color:#5c5448;max-width:none}
+.gz-more{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:3px double #232323;padding-top:14px}
+.gz-more .gz-item{padding:0 16px;border-bottom:0;border-right:1px solid #d9ccb4}.gz-more .gz-item:first-child{padding-left:0}.gz-more .gz-item:last-child{border-right:0}
+.gz-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:10px;border-top:1px solid #232323;font-size:12.5px;color:#7a7164}
+.gz-foot a{color:#a9502f;font-weight:600;text-decoration:none}.gz-foot a:hover{text-decoration:underline}
+.gz .sk{height:14px;border-radius:3px;background:linear-gradient(90deg,#e9dfca,#f6efe0,#e9dfca);background-size:200% 100%;animation:gzs 1.4s linear infinite;margin:0 0 12px}.gz .sk.w60{width:60%;height:30px}.gz .sk.w80{width:80%}
+@keyframes gzs{to{background-position:-200% 0}}
+.gz-err{grid-column:1/-1;text-align:center;padding:24px 0}.gz-err button{font:inherit;font-weight:600;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid #a9502f;background:#a9502f;color:#fff;cursor:pointer;margin-top:10px}
+@media(max-width:820px){.gz-body{grid-template-columns:1fr}.gz-lead{padding-right:0;border-right:0;border-bottom:1px solid #cdbf9f;padding-bottom:16px}.gz-cols{padding-left:0;padding-top:16px}.gz-more{grid-template-columns:1fr}.gz-more .gz-item{padding:12px 0;border-right:0;border-bottom:1px solid #d9ccb4}}
+@media(prefers-reduced-motion:reduce){.gz-live i,.gz .sk{animation:none}}
 .paperb{background:#fff;display:flex;flex-direction:column;align-items:center;gap:26px;padding-block:clamp(32px,5vw,60px) 28px}
 .npost{width:min(100%,760px)}
 .news{width:100%;background:#fbf8f2;border:1px solid #e5dcd2;box-shadow:0 30px 60px -36px rgba(35,35,35,.45);padding:clamp(14px,2.2vw,24px)}
@@ -261,18 +290,16 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 
 <main>
 <section class="band paperb" id="home">
- <div class="edb">
-  <div class="edt"><h1>Editorials</h1><p>Long-form thinking from The Narrative Intelligence Company on building, storytelling and technology in Africa.</p>
-  <div class="btns">
-  <a class="btn" href="#reads">Start reading</a>
- </div></div>
-  <ol class="toc">
-   <li><a href="editorials.html#reads"><span class="tn">01</span><span class="tt"><b>The Arc</b><em>Thirteen technology eras, mapped for the Nigerian entrepreneur</em></span></a></li>
-   <li><a href="https://one-personempire.lovable.app/" target="_blank" rel="noopener"><span class="tn">02</span><span class="tt"><b>One-Person Empire ↗</b><em>Why the solo founder wins in the AI era</em></span></a></li>
-   <li><a href="editorials.html#reads"><span class="tn">03</span><span class="tt"><b>Founder Notes</b><em>Personal essays from the first years of building</em></span></a></li>
-  </ol>
+  <div class="gz" id="gz">
+  <div class="gz-top"><span>Editorials</span><span id="gz-date"></span><span class="gz-live"><i></i> Live AI news</span></div>
+  <h1 class="gz-name">The Narrative AI Gazette</h1>
+  <div class="gz-sub"><span>Lagos</span><span>What is happening in artificial intelligence, as it happens</span><span id="gz-upd">Loading&hellip;</span></div>
+  <div class="gz-body" id="gz-body" aria-live="polite">
+   <div class="gz-lead"><div class="sk w60"></div><div class="sk"></div><div class="sk w80"></div></div>
+   <div class="gz-cols"><div class="sk"></div><div class="sk w80"></div><div class="sk"></div><div class="sk w60"></div></div>
+  </div>
+  <div class="gz-foot"><span>Headlines link to their original publishers.</span><a href="#reads">Read our editorials &darr;</a></div>
  </div>
- 
  <a class="mouse" href="#reads" aria-label="Scroll to editorials"><span class="wheel"></span></a>
 </section>
 
@@ -367,6 +394,44 @@ top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 }
+
+/* live AI news gazette */
+(function(){
+ const body=document.getElementById('gz-body');if(!body)return;
+ const FEEDS=[['TechCrunch','https://techcrunch.com/category/artificial-intelligence/feed/'],['The Verge','https://www.theverge.com/rss/ai-artificial-intelligence/index.xml'],['Google News','https://news.google.com/rss/search?q=artificial+intelligence+when:2d&hl=en-NG&gl=NG&ceid=NG:en']];
+ const KEY='nic_gz_v1',TTL=10*60*1000;
+ const dEl=document.getElementById('gz-date'),uEl=document.getElementById('gz-upd');
+ dEl.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const txt=h=>{try{return (new DOMParser().parseFromString(h||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return''}};
+ const cut=(t,n)=>t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'\u2026':t;
+ const when=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+ const safe=u=>/^https?:\/\//i.test(u||'')?u:'#';
+ async function feed(n,u){const r=await fetch('https://api.rss2json.com/v1/api.json?count=8&rss_url='+encodeURIComponent(u));if(!r.ok)throw 0;const j=await r.json();if(j.status!=='ok')throw 0;
+  return j.items.map(i=>({src:n==='Google News'?(i.author||'Google News'):n,title:txt(i.title).replace(/\s+-\s+[^-]+$/,n==='Google News'?'':'$&'),url:i.link,t:new Date(String(i.pubDate).replace(' ','T')+'Z').getTime(),sum:n==='Google News'?'':cut(txt(i.description),170)}))}
+ async function hn(){const r=await fetch('https://hn.algolia.com/api/v1/search_by_date?query=artificial%20intelligence&tags=story&hitsPerPage=12');if(!r.ok)throw 0;const j=await r.json();
+  return j.hits.filter(h=>h.title&&h.url).map(h=>({src:'Hacker News',title:h.title,url:h.url,t:new Date(h.created_at).getTime(),sum:''}))}
+ async function fetchAll(){
+  const res=await Promise.allSettled(FEEDS.map(f=>feed(f[0],f[1])));let items=[];res.forEach(r=>{if(r.status==='fulfilled')items=items.concat(r.value)});
+  if(items.length<6){try{items=items.concat(await hn())}catch(e){}}
+  const seen={};items=items.filter(i=>i.title&&i.t&&!isNaN(i.t)&&!seen[i.title.toLowerCase()]&&(seen[i.title.toLowerCase()]=1));
+  items.sort((a,b)=>b.t-a.t);return items.slice(0,10)}
+ function item(i,big){const d=document.createElement('div');d.className=big?'':'gz-item';
+  const s=document.createElement('div');s.className='src';s.textContent=i.src;const w=document.createElement('span');w.className='when';w.textContent=' \u00b7 '+when(i.t);s.appendChild(w);
+  const a=document.createElement('a');a.className='hd';a.href=safe(i.url);a.target='_blank';a.rel='noopener';a.textContent=i.title;d.appendChild(s);d.appendChild(a);
+  if(i.sum){const p=document.createElement('p');p.textContent=i.sum;d.appendChild(p)}return d}
+ function draw(items,ts){
+  body.textContent='';
+  if(!items.length){const e=document.createElement('div');e.className='gz-err';e.textContent='Today\u2019s headlines could not be loaded right now.';const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>load(true);e.appendChild(document.createElement('br'));e.appendChild(b);body.appendChild(e);uEl.textContent='Offline';return}
+  const lead=document.createElement('div');lead.className='gz-lead';lead.appendChild(item(items[0],true));
+  const cols=document.createElement('div');cols.className='gz-cols';items.slice(1,4).forEach(i=>cols.appendChild(item(i)));
+  body.appendChild(lead);body.appendChild(cols);
+  if(items.length>4){const m=document.createElement('div');m.className='gz-more';items.slice(4,7).forEach(i=>m.appendChild(item(i)));body.appendChild(m)}
+  uEl.textContent='Updated '+new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+ async function load(force){
+  if(!force){try{const c=JSON.parse(sessionStorage.getItem(KEY)||'null');if(c&&Date.now()-c.ts<TTL){draw(c.items,c.ts);return}}catch(e){}}
+  try{const items=await fetchAll();const ts=Date.now();if(items.length)try{sessionStorage.setItem(KEY,JSON.stringify({ts,items}))}catch(e){}draw(items,ts)}catch(e){draw([],0)}}
+ load(false);setInterval(()=>load(true),TTL);
+})();
 </script>
 </body>
 </html>
