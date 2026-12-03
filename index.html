@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Narrative Intelligence Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident studio for African founders' stories
+   IDEA: a sunset over the Lagos lagoon — stories told at golden hour
+   PICTURE: layered sun, horizon and lines of "story" rising from it
+   COLOUR and TYPE: terracotta dominant, sun-gold support, deep plum accent; Fraunces + Karla
+   LAYOUT: sticky warm header, hero, four section bands, aligned four-column footer */
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#232323;--soft:#3f3e3b;
+--terra:#a9502f;--gold:#c9a05a;--goldS:#8f6d2c;--card:#ffffff;--line:#e5dcd2;--field:#f5f1ec}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:600;font-family:'Cormorant Garamond',Georgia,serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:transparent;color:#232323;border:2px solid transparent;border-radius:0;margin:0;transition:background .3s,border-color .3s,box-shadow .3s,border-radius .4s,margin .4s,top .4s}
+header.scrolled{top:10px;margin:0 max(2vw,10px);border-radius:999px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:#c9a05a;box-shadow:0 14px 30px -14px rgba(35,35,35,.3)}
+@media(max-width:820px){header.scrolled{border-radius:24px}header.scrolled nav{border-radius:0 0 22px 22px}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;line-height:1.15}
+.logo{width:46px;height:46px;border-radius:50%;background:#fff8ef;display:grid;place-items:center;flex:none;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.brand span{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-style:italic;font-weight:500;line-height:1.2}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:11px 12px;text-decoration:none;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-style:italic;font-weight:500;line-height:1.2;border-bottom:1px solid transparent}
+nav a:hover{border-bottom-color:#e5dcd2}nav a.on{border-bottom-color:#c9a05a}
+nav .ph{width:15px;height:15px;vertical-align:-2px;margin-right:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+nav .dd{position:relative}
+.ddrow{display:flex;align-items:center}
+.ddbtn{width:32px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:#232323;padding:0;margin-left:-6px}
+.ddbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.dd.open .ddbtn svg{transform:rotate(180deg)}
+nav .sub::before{content:'';position:absolute;left:0;right:0;top:-10px;height:10px}
+nav .sub{position:absolute;top:100%;margin-top:8px;left:50%;display:flex;flex-direction:column;min-width:290px;background:#fff;border:1px solid #e5dcd2;border-top:2px solid #c9a05a;padding:8px;box-shadow:0 18px 40px -18px rgba(35,35,35,.3);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.dd.open .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+nav .sub a{white-space:nowrap;padding:10px 12px;text-align:center}
+nav .sub a:hover{background:#f5f1ec}
+nav .sub .nolink{display:block;padding:10px 12px;text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;font-style:italic;font-weight:500;cursor:default}
+nav a:focus-visible,button:focus-visible{outline:3px solid #8f6d2c;outline-offset:2px}
+.menu{display:none;background:none;border:2px solid #c5b5a5;color:#232323;border-radius:10px;width:46px;height:44px;font-size:20px;cursor:pointer}
+@media(max-width:820px){
+ .menu{display:block}
+ nav{position:absolute;left:0;right:0;top:100%;background:#ffffff;max-height:0;overflow:hidden;transition:max-height .3s}
+ nav.open{max-height:420px}
+ nav ul{flex-direction:column;padding:8px max(5vw,16px) 16px}
+ nav .sub{position:static;display:none;border:0;border-left:2px solid #c9a05a;box-shadow:none;padding:0 0 0 12px;margin-left:12px;min-width:0;opacity:1;visibility:visible;transform:none}
+ .dd.open .sub{display:flex;transform:none}
+ nav .sub a{text-align:start}
+ nav .sub a{white-space:normal}
+}
+
+/* hero */
+.hero{background:#ffffff;}
+
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);color:var(--ink)}
+.hero p{font-size:18px;color:var(--soft);max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--terra);color:#fff}
+.btn.alt{background:transparent;color:var(--terra);border:2px solid var(--terra)}
+.scene{aspect-ratio:5/4;width:100%;border-radius:28px;overflow:hidden;}
+.scene svg{width:100%;height:100%;display:block}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}}
+
+/* AI map + rotating elevator ladder */
+.aimap{position:relative;min-height:440px;border:1px solid #e5dcd2;background:radial-gradient(circle at 50% 50%,#fbf6ec,#fff 70%);overflow:hidden}
+.aimap>svg{position:absolute;inset:0;width:100%;height:100%}
+.net-l{stroke:#c5b5a5;stroke-width:1}
+.net-n{fill:#fff;stroke:#8f6d2c;stroke-width:1.5}
+.net-h{fill:#c9a05a}
+.pulse{animation:pulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.7);opacity:.4}}
+.lift{position:absolute;left:50%;top:20px;bottom:100px;transform-origin:50% 100%;animation:pop 1.4s cubic-bezier(.3,1.6,.5,1) .3s both;width:140px;margin-left:-70px;perspective:700px}
+.helix{position:absolute;inset:0;transform-style:preserve-3d;animation:turn 8.35s linear infinite}
+.helix::before,.helix::after{content:'';position:absolute;top:0;bottom:0;width:3px;background:linear-gradient(#c9a05a,#8f6d2c);border-radius:2px}
+.helix::before{left:0}.helix::after{right:0}
+.rung{position:absolute;left:0;right:0;height:3px;border-radius:2px;background:#232323;opacity:.85}
+@keyframes turn{to{transform:rotateY(360deg)}}
+.riders{position:absolute;inset:0;pointer-events:none}
+.bubble{position:absolute;z-index:1;left:50%;pointer-events:auto;transform:translateX(-50%);white-space:nowrap;text-decoration:none;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:16px;color:#232323;background:#fff;border:0;border-radius:999px;padding:8px 14px;box-shadow:0 12px 26px -12px rgba(35,35,35,.35);animation:ride var(--d,7s) ease-in-out infinite,sway var(--sd,3s) ease-in-out infinite alternate;animation-delay:var(--dl,0s),var(--dl,0s)}
+@keyframes sway{from{translate:calc(var(--sw,40px) * -1) 0}to{translate:var(--sw,40px) 0}}
+.bubble span{display:inline-block;animation:bounce .67s ease-in-out infinite}
+.bubble:hover,.bubble:focus-visible{animation-play-state:paused;z-index:2;outline:none;color:#a9502f}
+.bubble:hover span{animation-play-state:paused}
+@keyframes ride{0%,100%{top:calc(24px + (100% - 48px) * var(--ln) / var(--lns))}50%{top:calc(24px + (100% - 48px) * (var(--ln) + 1) / var(--lns) - 56px)}}
+@keyframes bounce{50%{transform:translateY(-5px)}}
+@media(max-width:700px){.aimap{min-height:420px}.bubble{font-size:15px;padding:7px 12px}}
+#net{position:absolute;left:0;right:0;bottom:0;top:auto;width:100%;height:120px}
+.jlid{transform-box:fill-box;transform-origin:0% 100%;animation:lid 1s cubic-bezier(.3,1.6,.5,1) .1s both}
+@keyframes lid{from{transform:rotate(0)}to{transform:rotate(-28deg) translate(-6px,-4px)}}
+@keyframes pop{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+.riders{animation:fadein .6s ease 1.4s both}@keyframes fadein{from{opacity:0}to{opacity:1}}
+.sky{position:relative;min-height:480px;background:transparent;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.sky::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(15% - .5px),#e5dcd2 15%,transparent calc(15% + .5px),transparent calc(50% - .5px),#e5dcd2 50%,transparent calc(50% + .5px),transparent calc(85% - .5px),#e5dcd2 85%,transparent calc(85% + .5px))}
+@keyframes skyin{0%{transform:translateY(40px) scale(.96);opacity:0}100%{transform:none;opacity:1}}
+.bl{position:absolute;width:clamp(96px,26%,150px);aspect-ratio:1;text-decoration:none;display:block;animation:lift 14s linear infinite;animation-delay:calc(var(--ph) * -14s)}
+@keyframes lift{from{transform:translateY(480px)}to{transform:translateY(-170px)}}
+.bb{position:relative;width:100%;height:100%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:16px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(15px,1.5vw,18px);line-height:1.1;color:#232323;background:#fff;border:1px solid #e5dcd2;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px color-mix(in srgb,var(--c) 55%,#fff),0 18px 36px -24px rgba(35,35,35,.45);transition:transform .35s,box-shadow .35s}
+.bb small{font-family:'IBM Plex Sans',system-ui,sans-serif;font-style:normal;font-weight:500;font-size:11px;color:var(--c);filter:saturate(.9)}
+.bb .arr{font-style:normal;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:14px;color:#8f6d2c;opacity:0;transform:translateX(-4px);transition:.3s}
+.bl:hover .bb,.bl:focus-visible .bb{transform:translateY(-4px);box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px var(--c),0 24px 40px -22px rgba(35,35,35,.5)}
+.bl:hover .arr,.bl:focus-visible .arr{opacity:1;transform:none}
+.bl:hover,.bl:focus-visible{animation-play-state:paused;z-index:2;outline:none}
+.bl:focus-visible .bb{outline:2px solid #8f6d2c;outline-offset:4px}
+.bl::after{content:'';position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--c);opacity:0;pointer-events:none}
+.bl.pop::after{animation:ripple .5s ease-out}
+.bl.pop .bb{animation:press .4s ease-out}
+.bl.pop{animation-play-state:paused}
+@keyframes ripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.45);opacity:0}}
+@keyframes press{0%{transform:scale(1)}40%{transform:scale(.94)}100%{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-6px)}}
+@media(max-width:700px){.sky{min-height:440px}.bl{width:28%}}
+footer .h14,footer .h14 a{font-size:20px!important;font-weight:700!important}
+/* sections */
+.alt-bg{background:#ffffff;border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:28px}
+.head h2{font-size:clamp(30px,4vw,42px);margin:0}
+.head p{margin:0;color:var(--soft);max-width:50ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(35,35,35,.35);border-color:var(--gold)}
+.card h3{font-size:26px;margin:0}
+.card p{margin:0;color:var(--soft)}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:#f5f1ec;color:var(--goldS);border:1px solid var(--line)}
+.card a.more{display:inline-block;margin-top:auto;padding-top:8px;font-weight:600;color:var(--terra);text-decoration:none}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.contact .card{flex-direction:row;align-items:flex-start;gap:14px}
+.ico{width:44px;height:44px;flex:none;border-radius:12px;background:var(--terra);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* footer */
+footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56px max(5vw,16px) 24px}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;max-width:1240px;margin:0 auto;align-items:start}
+.cols h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;margin:0 0 14px;color:#232323;font-style:italic;font-weight:600;padding-bottom:6px;border-bottom:1px solid #e5dcd2}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cols a{text-decoration:none;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:19px;font-weight:500;border-bottom:1px solid transparent}.cols a:hover{border-bottom-color:#c9a05a}
+.addr{display:flex;gap:10px;align-items:flex-start}
+.addr svg{width:20px;height:20px;flex:none;margin-top:3px;fill:none;stroke:#8f6d2c;stroke-width:2}
+.legal{max-width:1240px;margin:40px auto 0;padding-top:20px;border-top:1px solid #e5dcd2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#3f3e3b}
+@media(max-width:860px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cols{grid-template-columns:1fr}}
+
+/* back to top */
+#top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#232323;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:30;display:grid;place-items:center}
+#top.show{opacity:1;transform:none;pointer-events:auto}
+#top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+ <div class="bar">
+  <a class="brand" href="#home" aria-label="The Narrative Intelligence Company — home">
+   <span>The Narrative Intelligence Company</span>
+  </a>
+  <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav" aria-label="Main">
+   <ul>
+    <li><a href="#home" class="on">Home</a></li>
+    <li class="dd" data-name="editorials"><div class="ddrow"><a href="editorials.html">Editorials</a><button class="ddbtn" aria-label="Show editorials" aria-expanded="false" aria-controls="sub-ed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul class="sub" id="sub-ed"><li><a href="editorials.html#reads">The Arc</a></li><li><a href="editorials.html#reads">One-Person Empire</a></li><li><a href="editorials.html#reads">Founder Notes</a></li></ul></li>
+    <li class="dd" data-name="projects"><div class="ddrow"><a href="projects.html">Projects</a><button class="ddbtn" aria-label="Show projects" aria-expanded="false" aria-controls="sub-pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul class="sub" id="sub-pr"><li><a href="projects.html#reads">Sporting District</a></li><li><a href="https://padel-court-crown.lovable.app/join/39df42ca" target="_blank" rel="noopener">King of the Court</a></li><li><a href="projects.html#reads">The Hungry Nigerian Creative</a></li></ul></li>
+    <li class="dd" id="dd" data-name="products"><div class="ddrow"><a href="products.html">Products</a><button class="ddbtn" id="ddbtn" aria-label="Show products" aria-expanded="false" aria-controls="sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div><ul class="sub" id="sub"><li><a href="https://app.theclarificationstudio.com/" target="_blank" rel="noopener">Clarity Studio <span aria-hidden="true">↗</span></a></li><li><a href="https://incubator.theclarificationstudio.com/" target="_blank" rel="noopener">The Incubator Studio <span aria-hidden="true">↗</span></a></li></ul></li>
+    <li><a href="vault.html">Vault</a></li>
+    <li><a href="contact.html"><svg class="ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Contacts</a></li>
+    <li><a href="about.html">About</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="band hero" id="home">
+ <div class="wrap">
+  <div>
+   <h1>Narrative intelligence for African founders</h1>
+   <p>We help founders find the story inside their idea, sharpen it, and tell it with clarity — to customers, investors and themselves.</p>
+   <div class="btns">
+    <span class="btn">Explore our products</span>
+    <a class="btn alt" href="contact.html#contact-form">Get in touch</a>
+   </div>
+  </div>
+  <div class="sky" aria-label="Explore The Narrative Intelligence Company"><a class="bl" href="https://theclarificationstudio.com/" target="_blank" rel="noopener" style="--c:#c9a05a;--f:#232323;left:2%;top:0;--ph:0;"><span class="bb"><small>Product</small>Clarity Studio<i class="arr">→</i></span></a><a class="bl" href="https://padel-court-crown.lovable.app/join/39df42ca" target="_blank" rel="noopener" style="--c:#a9502f;--f:#fff;left:37%;top:0;--ph:0;"><span class="bb"><small>Venture</small>King of the Court<i class="arr">→</i></span></a><a class="bl" href="https://incubator.theclarificationstudio.com/" target="_blank" rel="noopener" style="--c:#3f3e3b;--f:#f9f9f7;left:72%;top:0;--ph:0.33;"><span class="bb"><small>Product</small>The Incubator Studio<i class="arr">→</i></span></a><a class="bl" href="https://one-personempire.lovable.app/" target="_blank" rel="noopener" style="--c:#c5a46a;--f:#232323;left:2%;top:0;--ph:0.5;"><span class="bb"><small>Playbook</small>One-Person Empire<i class="arr">→</i></span></a><a class="bl" href="editorials.html" style="--c:#6b3a7a;--f:#fff;left:37%;top:0;--ph:0.5;"><span class="bb"><small>Section</small>Editorials<i class="arr">→</i></span></a></div>
+ </div>
+</section>
+
+<section class="band" id="editorials">
+ <div class="wrap">
+  <div class="head"><h2>Editorials</h2><p>Long-form thinking on building, storytelling and technology in Africa.</p></div>
+  <div class="grid" id="edGrid"></div>
+ </div>
+</section>
+
+<section class="band alt-bg" id="projects">
+ <div class="wrap">
+  <div class="head"><h2>Projects</h2><p>Selected engagements where narrative shaped the work.</p></div>
+  <div class="grid" id="prGrid"></div>
+ </div>
+</section>
+
+<section class="band" id="products">
+ <div class="wrap">
+  <div class="head"><h2>Products</h2><p>Tools that turn raw ideas into clear, structured thinking.</p></div>
+  <div class="grid" id="pdGrid"></div>
+ </div>
+</section>
+
+<section class="band alt-bg" id="contacts">
+ <div class="wrap">
+  <div class="head"><h2>Contacts</h2><p>We'd love to hear what you're building.</p></div>
+  <div class="contact">
+   <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><h3>Visit us</h3><p>5 Oyinkan Abayomi Dr, Ikoyi,<br>Lagos</p><a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=5+Oyinkan+Abayomi+Drive,+Ikoyi,+Lagos" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+   <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><h3>Email</h3><p id="email"></p></div></div>
+   <div class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/></svg></span><div><h3>Work with us</h3><p>Get in touch and see what we offer and explore our multitude of tools.</p></div></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="cols">
+  <div><h4 class="h14"><a href="editorials.html">Editorials</a></h4><ul id="fEd"><li><a href="editorials.html#reads">The Arc</a></li><li><a href="https://one-personempire.lovable.app/" target="_blank" rel="noopener">One-Person Empire</a></li><li><a href="editorials.html#reads">Founder Notes</a></li></ul></div>
+  <div><h4 class="h14"><a href="projects.html">Projects</a></h4><ul id="fPr"></ul></div>
+  <div><h4 class="h14"><a href="products.html">Products</a></h4><ul id="fPd"></ul></div>
+  <div><h4 class="h14"><a href="vault.html">Vault</a></h4><ul><li><a href="vault.html#reads">Principles of Statistics</a></li><li><a href="vault.html#reads">Finance for Non-Financial Managers</a></li><li><a href="vault.html#reads">Day to Day Economics</a></li><li><a href="vault.html#reads">Warren Buffett's 3 Favorite Books</a></li><li><a href="vault.html#reads">The Way to Wealth</a></li></ul></div>
+  <div><h4 class="h14"><a href="contact.html">Contacts</a></h4>
+   <ul>
+    <li class="addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=5+Oyinkan+Abayomi+Drive,+Ikoyi,+Lagos" target="_blank" rel="noopener">5 Oyinkan Abayomi Dr, Ikoyi, Lagos</a></li>
+    <li><a href="contact.html">Get in touch</a></li>
+   </ul>
+  </div>
+  <div><h4 class="h14"><a href="about.html">About</a></h4><ul><li><a href="about.html">About us</a></li><li><a href="about.html#story">What we do</a></li><li><a href="about.html#team">Founder</a></li></ul></div>
+ </div>
+ <div class="legal">
+  <span>© 2025 The Narrative Intelligence Company. All rights reserved.</span>
+  <span>Lagos, Nigeria</span>
+ </div>
+</footer>
+
+<button id="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+{
+const ed=[["Essay","The Arc","Thirteen technology eras, read through the eyes of Nigerian entrepreneurs."],["Playbook","One-Person Empire","A twelve-chapter guide for African founders building lean."],["Substack","Founder notes","Essays on management, expectations and the craft of building."]];
+const pr=[["Story sprint","Sporting District","A five-day storytelling engagement shaping a masterplan's narrative."],["Venture","King of the Court","Nigeria-first, padel-first competition software."],["Book","The Hungry Nigerian Creative","Narrative nonfiction on creativity and ambition."]];
+const pd=[["Founders","Clarity Studio","An AI-powered clarity engine for idea-stage and pre-seed founders."],["Incubators","The Incubator Studio","Structured analysis across a whole cohort, built for programme teams."]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cards=a=>a.map(([t,h,p])=>`<article class="card"><span class="tag">${esc(t)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p>${h==="The Incubator Studio"?`<a class="more" href="https://incubator.theclarificationstudio.com/" target="_blank" rel="noopener">Visit The Incubator Studio ↗</a>`:h==="Clarity Studio"?`<a class="more" href="https://app.theclarificationstudio.com/" target="_blank" rel="noopener">Visit Clarity Studio ↗</a>`:h==="King of the Court"?`<a class="more" href="https://padel-court-crown.lovable.app/join/39df42ca" target="_blank" rel="noopener">Visit King of the Court ↗</a>`:h==="One-Person Empire"?`<a class="more" href="https://one-personempire.lovable.app/" target="_blank" rel="noopener">Visit One-Person Empire ↗</a>`:`<a class="more" href="#contacts">Learn more →</a>`}</article>`).join('');
+const links=(a,id)=>a.map(x=>`<li><a href="#${id}">${esc(x[1])}</a></li>`).join('');
+const riders=[
+ {label:"The Incubator Studio",url:"https://incubator.theclarificationstudio.com/",dur:6.13,delay:0,sway:46},
+ {label:"Clarification Studio",url:"https://app.theclarificationstudio.com/",dur:6.68,delay:1.88,sway:-50},
+ {label:"One-Person Empire",url:"https://one-personempire.lovable.app/",dur:5.84,delay:3.75,sway:40},
+ {label:"King of the Court",url:"https://padel-court-crown.lovable.app/join/39df42ca",dur:6.41,delay:0.94,sway:-44}
+];
+const hx=document.getElementById('helix');
+if(hx){let h='';for(let i=0;i<16;i++)h+=`<span class="rung" style="top:${(i+.5)/16*100}%;transform:rotateY(${i*26}deg)"></span>`;hx.innerHTML=h}
+const rd=document.getElementById('riders');
+if(rd)rd.innerHTML=riders.map((r,i)=>{const ext=r.url.startsWith("http");return `<a class="bubble" href="${esc(r.url)}"${ext?' target="_blank" rel="noopener"':''} style="--ln:${i};--lns:${riders.length};--d:${+r.dur}s;--dl:${-r.delay}s;--sw:${+r.sway}px;--sd:${(+r.dur/2).toFixed(2)}s"><span>${esc(r.label)}${ext?" ↗":""}</span></a>`}).join('');
+document.querySelectorAll('.bl').forEach(b=>b.addEventListener('click',e=>{if(b.classList.contains('pop'))return;b.classList.add('pop');if(b.target!=='_blank'){e.preventDefault();setTimeout(()=>{location.href=b.href},380)}setTimeout(()=>b.classList.remove('pop'),1600)}));
+const put=(id,h)=>{const el=document.getElementById(id);if(el)el.innerHTML=h};
+put('edGrid',cards(ed));put('prGrid',cards(pr));put('pdGrid',cards(pd));
+
+document.getElementById('fPr').innerHTML=links(pr,'projects');
+document.getElementById('fPd').innerHTML='';
+document.getElementById('fPd').insertAdjacentHTML('beforeend','<li><a href="https://app.theclarificationstudio.com/" target="_blank" rel="noopener">Clarity Studio <span aria-hidden="true">↗</span></a></li><li><a href="https://incubator.theclarificationstudio.com/" target="_blank" rel="noopener">The Incubator Studio <span aria-hidden="true">↗</span></a></li>');
+
+const hdr=document.getElementById('hdr'),top=document.getElementById('top'),nav=document.getElementById('nav'),menu=document.getElementById('menu');
+const navLinks=[...nav.querySelectorAll('a[href^="#"]')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{
+ const y=window.scrollY;
+ hdr.classList.toggle('scrolled',y>10);
+ top.classList.toggle('show',y>400);
+ let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+ navLinks.forEach((a,i)=>a.classList.toggle('on',i===cur));
+};
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const canHover=window.matchMedia('(hover:hover) and (min-width:821px)');
+const dds=[...document.querySelectorAll('nav .dd')];
+const setDD=(d,o)=>{const b=d.querySelector('.ddbtn');d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',(o?'Hide ':'Show ')+(d.dataset.name||'menu'))};
+dds.forEach(d=>{const b=d.querySelector('.ddbtn');let t;
+ b.addEventListener('click',e=>{e.stopPropagation();const o=!d.classList.contains('open');dds.forEach(x=>x!==d&&setDD(x,false));setDD(d,o)});
+ b.addEventListener('mouseenter',()=>{if(canHover.matches){clearTimeout(t);dds.forEach(x=>x!==d&&setDD(x,false));setDD(d,true)}});
+ d.addEventListener('mouseenter',()=>clearTimeout(t));
+ d.addEventListener('mouseleave',()=>{if(canHover.matches)t=setTimeout(()=>setDD(d,false),250)});
+});
+document.addEventListener('click',e=>{dds.forEach(d=>{if(!d.contains(e.target))setDD(d,false)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dds.forEach(d=>setDD(d,false))});
+top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
+}
+</script>
+</body>
+</html>
