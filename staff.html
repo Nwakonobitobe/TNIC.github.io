@@ -40,6 +40,12 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 .kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:15px}.kv dt{color:var(--soft)}.kv dd{margin:0;overflow-wrap:anywhere}
 .msg{white-space:pre-wrap;background:var(--field);border-radius:12px;padding:12px 14px}
 .tabs{display:flex;gap:8px}.hide{display:none!important}
+.row.w-working{border-left:8px solid #c62828}.row.w-suspended{border-left:8px solid #8a8a8a}.row.w-done{border-left:8px solid #2e7d32}
+.stbar{border-radius:16px;padding:16px 20px;font-weight:600;margin-top:16px;background:var(--field);color:var(--ink);border:1px solid var(--line)}
+.stbar.red{background:#c62828;color:#fff;border-color:#c62828}.stbar.grey{background:#8a8a8a;color:#fff;border-color:#8a8a8a}.stbar.green{background:#2e7d32;color:#fff;border-color:#2e7d32}
+.wk{border-radius:14px;padding:14px 16px;display:grid;gap:10px;background:var(--field);border:1px solid var(--line)}.wk.red{background:#fdecea;border-color:#c62828}.wk.grey{background:#efefef;border-color:#8a8a8a}.wk.green{background:#e6f4ea;border-color:#2e7d32}
+.wk .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px;background:#bbb}.wk.red .dot{background:#c62828}.wk.grey .dot{background:#8a8a8a}.wk.green .dot{background:#2e7d32}
+.wk .btns{display:flex;gap:8px;flex-wrap:wrap}
 .int{background:#faf7f0;border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 8px 8px 0;white-space:pre-wrap}
 </style></head><body>
 <div class="brand"><span>The Narrative Intelligence Company</span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></div>
@@ -57,6 +63,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1 style="font-size:clamp(32px,4vw,44px)">Requests</h1>
   <div class="tabs"><button class="sm" id="tabT">Tickets</button><button class="sm alt hide" id="tabM">Team</button><button class="sm alt" id="out">Sign out</button></div></div>
  <div id="vT">
+  <div class="stbar" id="stbar" role="status"></div>
   <div class="stats" id="stats" style="margin-top:16px"></div>
   <div class="bar"><input id="q" placeholder="Search name, email, ticket, subject" aria-label="Search"><select id="fs" aria-label="Status"><option value="">All statuses</option><option value="new">New</option><option value="in_progress">In progress</option><option value="waiting_on_client">Waiting on client</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select><select id="fm" aria-label="Assignee"><option value="">Everyone</option><option value="me">Assigned to me</option><option value="none">Unassigned</option></select></div>
   <p class="err" id="lerr" role="alert"></p>
@@ -101,8 +108,9 @@ function enter(s){
  me=(s.user.email||'').toLowerCase();
  sb.rpc('nic_is_staff').then(function(r){
   if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This account does not have staff access.';return}
-  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.toggle('hide',!owner);show(true);load()})})}
-$('out').onclick=function(){sb.auth.signOut().then(function(){tickets=[];sel=null;show(false);$('ap').value=''})};
+  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');show(true);load();beat();clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load()},30000)})})}
+function beat(){sb.rpc('staff_heartbeat')}
+$('out').onclick=function(){clearInterval(window.__hb);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){tickets=[];sel=null;show(false);$('ap').value=''})};
 $('tabT').onclick=function(){$('vT').classList.remove('hide');$('vM').classList.add('hide');$('tabT').classList.remove('alt');$('tabM').classList.add('alt')};
 $('tabM').onclick=function(){$('vM').classList.remove('hide');$('vT').classList.add('hide');$('tabM').classList.remove('alt');$('tabT').classList.add('alt');loadTeam()};
 function load(){
@@ -119,10 +127,15 @@ function render(){
  var st=$('stats');st.textContent='';
  var all=el('button','stat'+(!$('fs').value?' on':''));all.appendChild(el('b','',tickets.length));all.appendChild(document.createTextNode('All'));all.onclick=function(){$('fs').value='';render()};st.appendChild(all);
  ST.forEach(function(k){var n=tickets.filter(function(t){return t.status===k}).length,b=el('button','stat'+($('fs').value===k?' on':''));b.appendChild(el('b','',n));b.appendChild(document.createTextNode(L[k]));b.onclick=function(){$('fs').value=k;render()};st.appendChild(b)});
+ var bar=$('stbar'),wk2=tickets.filter(function(t){return t.work_state==='working'}),sp=tickets.filter(function(t){return t.work_state==='suspended'}),dn=tickets.filter(function(t){return t.work_state==='done'}),pd=tickets.filter(function(t){return t.work_state==='pending'});
+ if(wk2.length){bar.className='stbar red';bar.textContent='Working on '+wk2.map(function(t){return t.ticket_no}).join(', ')}
+ else if(sp.length){bar.className='stbar grey';bar.textContent='Suspended: '+sp.map(function(t){return t.ticket_no}).join(', ')}
+ else if(dn.length&&!pd.length){bar.className='stbar green';bar.textContent='All assigned tasks are done'}
+ else{bar.className='stbar';bar.textContent=pd.length?pd.length+' task'+(pd.length>1?'s':'')+' waiting to start':'No tasks assigned to you yet'}
  var ls=$('list');ls.textContent='';var rows=filt();
- if(!rows.length)ls.appendChild(el('p','muted','No requests match.'));
+ if(!rows.length)ls.appendChild(el('p','muted',tickets.length?'No requests match.':'Nothing has been assigned to you yet.'));
  rows.forEach(function(t){
-  var b=el('button','row'+(sel===t.id?' on':''));
+  var b=el('button','row w-'+t.work_state+(sel===t.id?' on':''));
   var top=el('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px';top.appendChild(el('strong','',t.ticket_no+' · '+t.subject));var p=el('span','pill s-'+t.status,L[t.status]);top.appendChild(p);
   b.appendChild(top);b.appendChild(el('small','',t.full_name+' · '+t.topic+(t.priority!=='normal'?' · '+t.priority:'')+' · '+d(t.created_at)));
   b.onclick=function(){openT(t.id)};ls.appendChild(b)})}
@@ -134,13 +147,13 @@ function openT(id){
  c.appendChild(el('strong','',t.subject));
  var kv=el('dl','kv');[['Name',t.full_name],['Email',t.email],['Phone',t.phone||'—'],['Company',t.company||'—'],['Topic',t.topic],['Prefers',t.preferred_contact],['Received',d(t.created_at)],['Assigned',t.assigned_to||'Unassigned'],['Resolved by',t.handled_by?t.handled_by+' · '+d(t.resolved_at):'—']].forEach(function(x){kv.appendChild(el('dt','',x[0]));kv.appendChild(el('dd','',x[1]))});c.appendChild(kv);
  c.appendChild(el('div','msg',t.message));
+ var WL={pending:['','Not started'],working:['red','Working on it'],suspended:['grey','Suspended'],done:['green','Done']};
+ var wk=el('div','wk '+WL[t.work_state][0]),wh=el('div'),dt=el('span','dot');wh.appendChild(dt);wh.appendChild(el('strong','',WL[t.work_state][1]));wk.appendChild(wh);
+ var bt=el('div','btns');[['working','Start working'],['suspended','Suspend'],['done','Mark done']].forEach(function(x){var bb=el('button','sm'+(x[0]==='suspended'?' alt':''),x[1]);bb.disabled=t.work_state===x[0];bb.onclick=function(){upd(t.id,{work_state:x[0]})};bt.appendChild(bb)});wk.appendChild(bt);c.appendChild(wk);
  var two=el('div','two');
  function sel2(lab,opts,val,fn,lbl){var l=el('label','',lab),s=el('select');opts.forEach(function(o){var op=el('option','',lbl?lbl(o):o);op.value=o;if(o===val)op.selected=true;s.appendChild(op)});s.onchange=function(){fn(s.value)};l.appendChild(s);return l}
  two.appendChild(sel2('Status',ST,t.status,function(v){upd(t.id,{status:v})},function(o){return L[o]}));
  two.appendChild(sel2('Priority',PR,t.priority,function(v){upd(t.id,{priority:v})},function(o){return o[0].toUpperCase()+o.slice(1)}));
- var al=el('label','','Assigned to'),as=el('select');var o0=el('option','','Unassigned');o0.value='';as.appendChild(o0);al.appendChild(as);two.appendChild(al);
- sb.from('staff_emails').select('email').then(function(r){(r.data||[]).forEach(function(x){var o=el('option','',x.email);o.value=x.email;if(x.email===t.assigned_to)o.selected=true;as.appendChild(o)})});
- as.onchange=function(){upd(t.id,{assigned_to:as.value||null})};
  c.appendChild(two);
  var ml=el('label','','Message to the client (visible when they track this ticket)'),mt=el('textarea');mt.maxLength=2000;ml.appendChild(mt);c.appendChild(ml);
  var me2=el('p','err');me2.setAttribute('role','alert');var mb=el('button','sm','Post update');
@@ -149,7 +162,7 @@ function openT(id){
  c.appendChild(mb);c.appendChild(me2);
  var nl=el('label','','Internal notes (staff only)'),nt=el('textarea');nt.maxLength=5000;nt.value=t.internal_notes||'';nl.appendChild(nt);c.appendChild(nl);
  var nb=el('button','sm alt','Save notes');nb.onclick=function(){upd(t.id,{internal_notes:nt.value.trim()||null})};c.appendChild(nb);
- if(owner){var db=el('button','sm danger','Delete ticket');db.onclick=function(){if(!confirm('Delete '+t.ticket_no+' permanently?'))return;sb.from('tickets').delete().eq('id',t.id).then(function(r){if(!r.error){sel=null;dv.textContent='';load()}})};c.appendChild(db)}
+ if(false){var db=el('button','sm danger','Delete ticket');db.onclick=function(){if(!confirm('Delete '+t.ticket_no+' permanently?'))return;sb.from('tickets').delete().eq('id',t.id).then(function(r){if(!r.error){sel=null;dv.textContent='';load()}})};c.appendChild(db)}
  c.appendChild(el('h3','','Timeline'));var tlw=el('ol','tl');c.appendChild(tlw);tl(t.id,tlw);dv.appendChild(c)}
 function tl(id,ol){
  sb.from('ticket_updates').select('*').eq('ticket_id',id).order('created_at',{ascending:false}).order('id',{ascending:false}).then(function(r){

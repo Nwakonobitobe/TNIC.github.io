@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Superadmin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--ink:#232323;--soft:#5c5c5c;--line:#e4ded4;--field:#f5f2ec;--terra:#a9502f;--gold:#c9a05a;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}body{margin:0;font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(5vw,16px);border-bottom:1px solid var(--gold);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(20px,3vw,26px)}
+.brand a{color:inherit;text-decoration:none}
+main{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.card{border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;gap:14px;background:#fff}
+.narrow{max-width:460px;margin:0 auto}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #8f6d2c;outline-offset:2px}
+button{font:inherit;font-weight:600;min-height:46px;padding:0 24px;border-radius:999px;border:2px solid var(--terra);background:var(--terra);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--terra)}button.sm{min-height:36px;padding:0 16px;font-size:14px}button:disabled{opacity:.6;cursor:wait}
+button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+.err{margin:0;color:var(--bad);font-size:14px}.err:empty{display:none}.muted{color:var(--soft);margin:0}
+.pill{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--field)}
+.s-new{background:#fdf0e8;color:#8a3d1f;border-color:#f1cdb9}.s-in_progress{background:#fff6dc;color:#7a5a10;border-color:#ecd68e}
+.s-waiting_on_client{background:#eaf0fb;color:#24498a;border-color:#c3d3f0}.s-resolved{background:#e6f4ea;color:#1e6b36;border-color:#b6dfc2}.s-closed{background:#eee;color:#555}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:6px}
+.tl li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--terra)}
+.tl li:last-child{border-left-color:transparent}.tl .when{font-size:13px;color:var(--soft)}
+.card>button{justify-self:start}
+.hp{position:absolute;left:-9999px}
+
+
+:root{--red:#c62828;--grey:#8a8a8a;--green:#2e7d32}
+.hide{display:none!important}.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:16px}
+.ac{border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;background:#fff;text-align:left;color:var(--ink);font-weight:400;min-height:0;cursor:pointer}
+.ac .em{font-weight:600;overflow-wrap:anywhere}.pres{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft)}
+.dot{width:12px;height:12px;border-radius:50%;background:#c9c9c9;flex:none}.dot.on{background:#2e9e4f;box-shadow:0 0 0 4px #d6efdd}
+.live{border-radius:12px;padding:12px 14px;font-weight:600;background:var(--field);border:1px solid var(--line)}
+.live.red{background:var(--red);color:#fff;border-color:var(--red)}.live.grey{background:var(--grey);color:#fff;border-color:var(--grey)}.live.green{background:var(--green);color:#fff;border-color:var(--green)}
+.live small{display:block;font-weight:400;opacity:.9}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;color:var(--soft)}.cnt b{display:block;font:600 22px 'Cormorant Garamond',serif;color:var(--ink)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.bar input{max-width:300px}.bar select{max-width:210px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}@media(min-width:980px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.list{display:grid;gap:8px;align-content:start}
+.row{border:1px solid var(--line);border-left-width:8px;border-radius:14px;padding:12px 14px;text-align:left;background:#fff;color:var(--ink);font-weight:400;min-height:0;display:grid;gap:4px;cursor:pointer}
+.row.on{box-shadow:0 0 0 2px #f1cdb9}.row small{color:var(--soft)}
+.row.w-working{border-left-color:var(--red)}.row.w-suspended{border-left-color:var(--grey)}.row.w-done{border-left-color:var(--green)}
+.wp{display:inline-block;padding:2px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:#bbb}.wp.working{background:var(--red)}.wp.suspended{background:var(--grey)}.wp.done{background:var(--green)}.wp.pending{background:#e4ded4;color:#555}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:15px}.kv dt{color:var(--soft)}.kv dd{margin:0;overflow-wrap:anywhere}
+.msg{white-space:pre-wrap;background:var(--field);border-radius:12px;padding:12px 14px}
+.int{background:#faf7f0;border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 8px 8px 0;white-space:pre-wrap}
+.tr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+</style></head><body>
+<div class="brand"><span>The Narrative Intelligence Company</span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></div>
+<main>
+<section id="auth" class="card narrow">
+ <h1 id="at" style="font-size:36px">Superadmin sign in</h1>
+ <form id="af" style="display:grid;gap:14px" novalidate>
+  <label for="ae">Email<input id="ae" type="email" autocomplete="username" maxlength="255"></label>
+  <label for="ap">Password<input id="ap" type="password" autocomplete="current-password" maxlength="72"></label>
+  <p class="err" id="aerr" role="alert"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit" id="ab">Sign in</button><button type="button" class="alt" id="amode">Create an account</button><button type="button" class="alt" id="areset">Forgot password</button></div>
+ </form>
+</section>
+<section id="app" class="hide">
+ <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1 style="font-size:clamp(32px,4vw,44px)">Superadmin</h1>
+  <div class="tabs"><button class="sm" data-tab="ov">Overview</button><button class="sm alt" data-tab="tk">Tasks</button><button class="sm alt" data-tab="ac">Activity</button><button class="sm alt" data-tab="tm">Admins</button><button class="sm alt" id="out">Sign out</button></div></div>
+ <p class="err" id="gerr" role="alert"></p>
+ <div id="v-ov"><div class="cards" id="cards"></div></div>
+ <div id="v-tk" class="hide">
+  <div class="bar"><input id="q" placeholder="Search ticket, client, subject" aria-label="Search"><select id="fa" aria-label="Admin"></select><select id="fw" aria-label="Work state"><option value="">Any work state</option><option value="pending">Not started</option><option value="working">Working (red)</option><option value="suspended">Suspended (grey)</option><option value="done">Done (green)</option></select></div>
+  <div class="grid"><div class="list" id="list"></div><div id="detail"></div></div>
+ </div>
+ <div id="v-ac" class="hide"><div class="bar"><select id="fp" aria-label="Admin"></select></div><div class="card"><ol class="tl" id="feed"></ol></div></div>
+ <div id="v-tm" class="hide" style="margin-top:16px"><div class="card"><h2 style="font-size:28px">Admins</h2><div id="team" style="display:grid;gap:8px"></div>
+  <form id="tf2" style="display:flex;gap:10px;flex-wrap:wrap" novalidate><input id="tem" type="email" placeholder="admin@email.com" aria-label="Admin email" style="max-width:320px"><button class="sm" type="submit">Add admin</button></form><p class="err" id="terr" role="alert"></p>
+  <p class="muted" style="font-size:14px">After you add an email, that person opens the Staff Admin page, chooses Create an account with the same email and confirms it.</p></div></div>
+</section>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s)"></script>
+<script>
+(function(){
+var C=window.NIC_SUPABASE||{},sb,me='',mode='in',tab='ov',team=[],tickets=[],sel=null,timer=null;
+var L={new:'New',in_progress:'In progress',waiting_on_client:'Waiting on client',resolved:'Resolved',closed:'Closed'},ST=Object.keys(L),PR=['low','normal','high','urgent'];
+var WL={pending:'Not started',working:'Working',suspended:'Suspended',done:'Done'};
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function d(s){return new Date(s).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function ago(s){if(!s)return 'never';var m=Math.round((Date.now()-new Date(s))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':d(s)}
+function init(){if(!window.supabase){setTimeout(init,300);return}sb=supabase.createClient(C.url,C.anonKey);sb.auth.getSession().then(function(r){r.data.session?enter(r.data.session):show(false)})}
+function show(on){$('auth').classList.toggle('hide',on);$('app').classList.toggle('hide',!on)}
+function setMode(m){mode=m;$('at').textContent=m==='in'?'Superadmin sign in':'Create your superadmin account';$('ab').textContent=m==='in'?'Sign in':'Create account';$('amode').textContent=m==='in'?'Create an account':'Back to sign in';$('aerr').textContent=''}
+$('amode').onclick=function(){setMode(mode==='in'?'up':'in')};
+$('areset').onclick=function(){var e=$('ae').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){$('aerr').textContent='Enter your email above first.';return}
+ sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split('#')[0]}).then(function(r){$('aerr').textContent=r.error?'Could not send the reset email.':'Check your email for a reset link.'})};
+$('af').addEventListener('submit',function(e){
+ e.preventDefault();var em=$('ae').value.trim().toLowerCase(),pw=$('ap').value,er=$('aerr');er.textContent='';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent='Please enter a valid email address.';return}
+ if(pw.length<8){er.textContent='Password must be at least 8 characters.';return}
+ $('ab').disabled=true;
+ var p=mode==='in'?sb.auth.signInWithPassword({email:em,password:pw}):sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0]}});
+ p.then(function(r){
+  if(r.error){er.textContent=mode==='in'?'Incorrect email or password, or the email is not confirmed yet.':r.error.message;return}
+  if(mode==='up'&&!r.data.session){setMode('in');$('aerr').textContent='Check your email and confirm your address, then sign in.';return}
+  enter(r.data.session)}).catch(function(){er.textContent='Could not reach the server. Try again.'}).then(function(){$('ab').disabled=false})});
+function enter(s){
+ me=(s.user.email||'').toLowerCase();
+ sb.rpc('nic_is_owner').then(function(r){
+  if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This page is for the superadmin only.';return}
+  $('who').textContent=me;show(true);go('ov');sb.rpc('staff_heartbeat');
+  clearInterval(timer);timer=setInterval(function(){sb.rpc('staff_heartbeat');refresh()},15000)})}
+$('out').onclick=function(){clearInterval(timer);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){show(false);$('ap').value=''})};
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-tab'))}});
+function go(t){tab=t;['ov','tk','ac','tm'].forEach(function(k){$('v-'+k).classList.toggle('hide',k!==t)});
+ document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('alt',b.getAttribute('data-tab')!==t)});refresh()}
+function refresh(){
+ sb.rpc('owner_overview').then(function(r){
+  if(r.error){$('gerr').textContent='Could not load data.';return}$('gerr').textContent='';team=r.data;
+  fillSel('fa','Every admin');fillSel('fp','Every admin');
+  if(tab==='ov')drawOv();if(tab==='tm')drawTeam();
+  if(tab==='tk'||tab==='ac')loadTk()})}
+function fillSel(id,first){var s=$(id),v=s.value;s.textContent='';var o=el('option','',first);o.value='';s.appendChild(o);
+ if(id==='fa'){var o2=el('option','','Unassigned');o2.value='__none';s.appendChild(o2)}
+ team.forEach(function(a){var o=el('option','',a.email);o.value=a.email;s.appendChild(o)});s.value=v}
+function liveOf(a){
+ if(a.working)return['red','Working on '+(a.current_ticket_no||'a task')+(a.working>1?' (+'+(a.working-1)+' more)':''),a.current_subject||''];
+ if(a.suspended)return['grey',a.suspended+' task'+(a.suspended>1?'s':'')+' suspended',''];
+ if(a.done&&!a.pending)return['green','All assigned tasks done',''];
+ return['',a.pending?a.pending+' waiting to start':'No tasks assigned',''] }
+function drawOv(){
+ var c=$('cards');c.textContent='';
+ team.forEach(function(a){
+  var b=el('button','ac');b.onclick=function(){$('fa').value=a.email;go('tk')};
+  b.appendChild(el('div','em',a.email+(a.role==='owner'?'  ·  superadmin':'')));
+  var p=el('div','pres'),dt=el('span','dot'+(a.online?' on':''));p.appendChild(dt);p.appendChild(el('span','',a.online?'Online':!a.account_created?'No account yet':!a.email_confirmed?'Awaiting email confirmation':'Offline · last seen '+ago(a.last_seen)));b.appendChild(p);
+  var l=liveOf(a),lv=el('div','live '+l[0],l[1]);if(l[2])lv.appendChild(el('small','',l[2]));b.appendChild(lv);
+  var n=el('div','cnt');[['pending','Waiting'],['working','Working'],['suspended','Suspended'],['done','Done']].forEach(function(x){var s=el('span');s.appendChild(el('b','',a[x[0]]));s.appendChild(document.createTextNode(x[1]));n.appendChild(s)});b.appendChild(n);
+  c.appendChild(b)})}
+function loadTk(){
+ sb.from('tickets').select('*').order('created_at',{ascending:false}).limit(1000).then(function(r){
+  if(r.error){$('gerr').textContent='Could not load tickets.';return}tickets=r.data;
+  if(tab==='tk'){drawTk();if(sel)openT(sel,true)}});
+ if(tab==='ac')loadFeed()}
+function filt(){var q=$('q').value.trim().toLowerCase(),a=$('fa').value,w=$('fw').value;
+ return tickets.filter(function(t){if(a==='__none'&&t.assigned_to)return false;if(a&&a!=='__none'&&t.assigned_to!==a)return false;if(w&&t.work_state!==w)return false;
+  return !q||[t.ticket_no,t.full_name,t.email,t.subject].join(' ').toLowerCase().indexOf(q)>=0})}
+function drawTk(){
+ var ls=$('list');ls.textContent='';var rows=filt();if(!rows.length)ls.appendChild(el('p','muted','No tasks match.'));
+ rows.forEach(function(t){
+  var b=el('button','row w-'+t.work_state+(sel===t.id?' on':''));
+  var top=el('div');top.style.cssText='display:flex;justify-content:space-between;gap:8px';top.appendChild(el('strong','',t.ticket_no+' · '+t.subject));top.appendChild(el('span','wp '+t.work_state,WL[t.work_state]));b.appendChild(top);
+  b.appendChild(el('small','',t.full_name+' · '+(t.assigned_to?'→ '+t.assigned_to:'Unassigned')+' · '+d(t.created_at)));
+  b.onclick=function(){openT(t.id)};ls.appendChild(b)})}
+['q','fa','fw'].forEach(function(i){$(i).addEventListener(i==='q'?'input':'change',function(){if(tab==='tk')drawTk()})});
+$('fp').addEventListener('change',loadFeed);
+function openT(id,keep){
+ sel=id;if(!keep)drawTk();var t=tickets.filter(function(x){return x.id===id})[0],dv=$('detail');dv.textContent='';if(!t)return;
+ var c=el('div','card'),h=el('div');h.style.cssText='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center';h.appendChild(el('h2','',t.ticket_no));h.appendChild(el('span','wp '+t.work_state,WL[t.work_state]));c.appendChild(h);
+ c.appendChild(el('strong','',t.subject));
+ var kv=el('dl','kv');[['Client',t.full_name+' · '+t.email],['Topic',t.topic],['Received',d(t.created_at)],['Status',L[t.status]],['Assigned',t.assigned_to||'Unassigned'],['Resolved by',t.handled_by?t.handled_by+' · '+d(t.resolved_at):'—']].forEach(function(x){kv.appendChild(el('dt','',x[0]));kv.appendChild(el('dd','',x[1]))});c.appendChild(kv);
+ c.appendChild(el('div','msg',t.message));
+ var two=el('div','two'),al=el('label','','Assign to admin'),as=el('select');var o0=el('option','','Unassigned');o0.value='';as.appendChild(o0);
+ team.forEach(function(a){var o=el('option','',a.email);o.value=a.email;if(a.email===t.assigned_to)o.selected=true;as.appendChild(o)});as.onchange=function(){upd(t.id,{assigned_to:as.value||null})};al.appendChild(as);two.appendChild(al);
+ function s2(lab,opts,val,fn,lbl){var l=el('label','',lab),s=el('select');opts.forEach(function(o){var op=el('option','',lbl?lbl(o):o);op.value=o;if(o===val)op.selected=true;s.appendChild(op)});s.onchange=function(){fn(s.value)};l.appendChild(s);return l}
+ two.appendChild(s2('Priority',PR,t.priority,function(v){upd(t.id,{priority:v})},function(o){return o[0].toUpperCase()+o.slice(1)}));
+ two.appendChild(s2('Status',ST,t.status,function(v){upd(t.id,{status:v})},function(o){return L[o]}));c.appendChild(two);
+ var db=el('button','sm danger','Delete ticket');db.onclick=function(){if(!confirm('Delete '+t.ticket_no+' permanently?'))return;sb.from('tickets').delete().eq('id',t.id).then(function(r){if(!r.error){sel=null;dv.textContent='';loadTk()}})};c.appendChild(db);
+ c.appendChild(el('h3','','Timeline'));var ol=el('ol','tl');c.appendChild(ol);dv.appendChild(c);
+ sb.from('ticket_updates').select('*').eq('ticket_id',id).order('created_at',{ascending:false}).order('id',{ascending:false}).then(function(r){(r.data||[]).forEach(function(u){ol.appendChild(entry(u))})})}
+function entry(u,tk){
+ var li=el('li'),txt=u.kind==='created'?'Request received':u.kind==='status'?'Status → '+(L[u.status]||u.status):u.kind==='note'?'Message sent to client':u.kind==='assign'?'Assigned to '+(u.body||'nobody'):u.kind==='priority'?'Priority → '+u.body:u.kind==='work'?'Work state → '+(WL[u.body]||u.body):'Internal note updated';
+ if(tk)txt=tk.ticket_no+' · '+txt;
+ li.appendChild(el('strong','',txt));li.appendChild(el('div','when',d(u.created_at)+(u.author_email?' · '+u.author_email:'')));
+ if((u.kind==='note'||u.kind==='internal_note')&&u.body)li.appendChild(el('div',u.kind==='internal_note'?'int':'',u.body));return li}
+function upd(id,patch){sb.from('tickets').update(patch).eq('id',id).then(function(r){if(r.error){$('gerr').textContent='Could not save that change.';return}$('gerr').textContent='';refresh()})}
+function loadFeed(){
+ var q=sb.from('ticket_updates').select('*, tickets(ticket_no)').neq('kind','created').order('created_at',{ascending:false}).limit(150);
+ if($('fp').value)q=q.eq('author_email',$('fp').value);
+ q.then(function(r){var ol=$('feed');ol.textContent='';if(r.error){$('gerr').textContent='Could not load activity.';return}
+  if(!r.data.length)ol.appendChild(el('li','','No activity yet.'));
+  r.data.forEach(function(u){ol.appendChild(entry(u,u.tickets))})})}
+function drawTeam(){
+ var t=$('team');t.textContent='';
+ team.forEach(function(a){
+  var r=el('div','tr'),i=el('div'),p=el('span','dot'+(a.online?' on':''));p.style.marginRight='8px';p.style.display='inline-block';
+  i.appendChild(p);i.appendChild(el('span','',a.email+' · '+(a.role==='owner'?'superadmin':'admin')+' · '+(a.online?'online':!a.account_created?'no account yet':!a.email_confirmed?'awaiting email confirmation':'offline')));r.appendChild(i);
+  if(a.role!=='owner'){var b=el('button','sm danger','Delete permanently');b.onclick=function(){
+   if(!confirm('Permanently delete '+a.email+'? Their account is removed and their tasks become unassigned. This cannot be undone.'))return;
+   sb.rpc('owner_delete_admin',{p_email:a.email}).then(function(x){$('terr').textContent=x.error?'Could not delete that admin.':'';refresh()})};r.appendChild(b)}
+  t.appendChild(r)})}
+$('tf2').addEventListener('submit',function(e){
+ e.preventDefault();var em=$('tem').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('terr').textContent='Please enter a valid email address.';return}
+ sb.from('staff_emails').insert({email:em,role:'staff'}).then(function(r){$('terr').textContent=r.error?(r.error.code==='23505'?'That email is already on the team.':'Could not add that email.'):'';if(!r.error)$('tem').value='';refresh()})});
+init();
+})();
+</script></body></html>
