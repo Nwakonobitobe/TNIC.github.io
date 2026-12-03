@@ -115,6 +115,26 @@ nav a:focus-visible,button:focus-visible{outline:3px solid #8f6d2c;outline-offse
 @keyframes weave{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.th{stroke-dashoffset:0}}
 @media(max-width:860px){.weave{grid-template-columns:1fr}}
+.pick{width:min(100%,1000px);text-align:center;background:linear-gradient(160deg,#fbf6ec,#f5f1ec);border:1px solid #e5dcd2;border-top:2px solid #c9a05a;border-radius:28px;padding:clamp(26px,5vw,56px) clamp(18px,4vw,48px)}
+.pick .eyebrow{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#8f6d2c}
+.pick h1{font-size:clamp(36px,5.4vw,60px);font-style:italic;margin:0}
+.untangle{display:block;margin:6px auto 4px;width:min(260px,70%);height:auto}
+.ut{stroke-dasharray:420;stroke-dashoffset:420;animation:weave 2s cubic-bezier(.5,0,.2,1) .3s forwards}
+.psub{margin:6px auto 26px;color:var(--soft);font-size:18px;max-width:46ch}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;text-align:left}
+.path{display:grid;gap:6px;align-content:start;background:#fff;border:1px solid #e5dcd2;border-radius:22px;padding:22px;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+.path:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(35,35,35,.4);border-color:#c9a05a}
+.path:focus-visible{outline:3px solid #8f6d2c;outline-offset:3px}
+.pico{width:46px;height:46px;border-radius:14px;background:#a9502f;display:grid;place-items:center;margin-bottom:6px}
+.pico svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ptag{font-size:13px;font-weight:600;color:#8f6d2c;text-transform:uppercase;letter-spacing:.08em}
+.path strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;line-height:1.1}
+.pdesc{color:var(--soft);font-size:16px}
+.pgo{margin-top:8px;font-weight:600;color:#a9502f}
+.pnot{margin:22px 0 0;color:var(--soft);font-size:15px}.pnot a{color:#a9502f;font-weight:600}
+@media(max-width:700px){.paths{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ut{stroke-dashoffset:0;animation:none}.path{transition:none}}
+
 .scrib{stroke-dasharray:10 8;animation:flow 3s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-72}}
 .lensr{transform-origin:300px 160px;animation:spin 12s linear infinite}
@@ -180,22 +200,28 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 
 <main>
 <section class="band banner" id="home">
- <div class="weave">
-  <div class="wtxt"><h1>Products</h1><p>Founders arrive with tangled ideas. Our tools turn that tangle into clear, structured thinking for founders and for the programmes that back them.</p>
-   <div class="btns"><a class="btn" href="#reads">See our products</a></div></div>
-  <svg class="wsvg" viewBox="0 0 600 320" aria-hidden="true">
-   <path d="M30 160 c20 -60 60 40 30 -20 s 40 -50 50 10 s -40 50 10 40 s 30 -70 50 -10 s -20 40 30 20 c20 -10 30 -30 50 -20" fill="none" stroke="#c5b5a5" stroke-width="2.5" stroke-linecap="round" class="scrib"/>
-   <circle cx="300" cy="160" r="54" fill="#fff" stroke="#232323" stroke-width="2.5"/><circle cx="300" cy="160" r="40" fill="none" stroke="#c9a05a" stroke-width="2" stroke-dasharray="10 8" class="lensr"/>
-   <path d="M286 144 a22 22 0 0 1 22 -6" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/>
-   <path class="th" d="M354 150 C 400 150, 410 96, 460 96 L 470 96" stroke="#a9502f"/>
-   <path class="th" d="M354 170 C 400 170, 410 224, 460 224 L 470 224" stroke="#232323" style="animation-delay:.3s"/>
-   <circle cx="476" cy="96" r="8" fill="#a9502f"/><circle cx="476" cy="224" r="8" fill="#232323"/>
-   <circle class="mv" r="5" fill="#c9a05a"><animateMotion dur="3.2s" begin="2.6s" repeatCount="indefinite" path="M354 150 C 400 150, 410 96, 460 96 L 470 96"/></circle>
-   <circle class="mv" r="5" fill="#c9a05a"><animateMotion dur="3.2s" begin="4.2s" repeatCount="indefinite" path="M354 170 C 400 170, 410 224, 460 224 L 470 224"/></circle>
-   <circle class="mv" r="4" fill="#a9502f" opacity=".7"><animateMotion dur="5s" repeatCount="indefinite" path="M30 160 c20 -60 60 40 30 -20 s 40 -50 50 10 s -40 50 10 40 s 30 -70 50 -10 s -20 40 30 20 c20 -10 30 -30 50 -20"/></circle>
-   <text x="490" y="92" class="wq">Clarity</text><text x="490" y="114" class="ws">Studio · founders</text>
-   <text x="490" y="220" class="wq">Incubator</text><text x="490" y="242" class="ws">Studio · programmes</text>
-  </svg>
+ <div class="pick">
+  <p class="eyebrow">Our products</p>
+  <h1>Find the tool that fits you</h1>
+  <svg class="untangle" viewBox="0 -8 320 44" aria-hidden="true"><path class="ut" d="M4 14 c14 -22 26 22 40 0 s26 -22 40 0 s26 22 40 0 s26 -10 40 0 s26 6 40 0 s26 -2 40 0 s26 0 36 0" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/></svg>
+  <p class="psub">Tangled idea in, clear thinking out. Choose the one that sounds like you.</p>
+  <div class="paths">
+   <a class="path" href="https://app.theclarificationstudio.com/" target="_blank" rel="noopener">
+    <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/><path d="M9.5 19h5M10.5 21.5h3"/></svg></span>
+    <span class="ptag">I'm a founder</span>
+    <strong>Clarity Studio</strong>
+    <span class="pdesc">Turn an idea-stage tangle into a clear, structured plan.</span>
+    <span class="pgo">Open Clarity Studio &rarr;</span>
+   </a>
+   <a class="path" href="https://incubator.theclarificationstudio.com/" target="_blank" rel="noopener">
+    <span class="pico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14.5 15.2c.8-.4 1.600-.6 2.500-.6 2.300 0 4 1.500 4 4"/></svg></span>
+    <span class="ptag">I run a programme</span>
+    <strong>Incubator Studio</strong>
+    <span class="pdesc">See every founder in your cohort side by side, in one place.</span>
+    <span class="pgo">Open Incubator Studio &rarr;</span>
+   </a>
+  </div>
+  <p class="pnot">Not sure which one? <a href="contact.html#contact-form">Tell us what you're building</a>.</p>
  </div>
  <a class="mouse" href="#reads" aria-label="Scroll to products"><span class="wheel"></span></a>
 </section>
