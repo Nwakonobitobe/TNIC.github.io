@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Staff Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>:root{--ink:#232323;--soft:#5c5c5c;--line:#e4ded4;--field:#f5f2ec;--terra:#a9502f;--gold:#c9a05a;--bad:#b3261e}
+<style>.pres{display:inline-flex;align-items:center;gap:7px;font:600 13px 'IBM Plex Sans',sans-serif;font-style:normal;margin-right:12px;padding:4px 12px;border-radius:999px;background:#fdecea;color:#c62828}.pres i{width:10px;height:10px;border-radius:50%;background:#c62828}.pres.on{background:#e6f4ea;color:#1e6b36}.pres.on i{background:#2e9e4f;box-shadow:0 0 0 3px #bfe5c9}
+:root{--ink:#232323;--soft:#5c5c5c;--line:#e4ded4;--field:#f5f2ec;--terra:#a9502f;--gold:#c9a05a;--bad:#b3261e}
 *{box-sizing:border-box;min-width:0}body{margin:0;font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;color:var(--ink);background:#fff}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.1}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(5vw,16px);border-bottom:1px solid var(--gold);font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(20px,3vw,26px)}
@@ -48,7 +49,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 .wk .btns{display:flex;gap:8px;flex-wrap:wrap}
 .int{background:#faf7f0;border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 8px 8px 0;white-space:pre-wrap}
 </style></head><body>
-<div class="brand"><span>The Narrative Intelligence Company</span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></div>
+<div class="brand"><span>The Narrative Intelligence Company</span><span style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pres" id="pres"><i></i><b>Offline</b></span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></span></div>
 <main>
 <section id="auth" class="card narrow">
  <h1 id="at" style="font-size:36px">Staff sign in</h1>
@@ -85,6 +86,7 @@ function d(s){return new Date(s).toLocaleString('en-GB',{day:'numeric',month:'sh
 function init(){
  if(!window.supabase){setTimeout(init,300);return}
  sb=supabase.createClient(C.url,C.anonKey);
+ sb.auth.onAuthStateChange(function(ev,se){window.__tok=se?se.access_token:null});
  sb.auth.getSession().then(function(r){r.data.session?enter(r.data.session):show(false)});
 }
 function show(on){$('auth').classList.toggle('hide',on);$('app').classList.toggle('hide',!on)}
@@ -108,9 +110,12 @@ function enter(s){
  me=(s.user.email||'').toLowerCase();
  sb.rpc('nic_is_staff').then(function(r){
   if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This account does not have staff access.';return}
-  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');show(true);load();beat();clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load()},30000)})})}
-function beat(){sb.rpc('staff_heartbeat')}
-$('out').onclick=function(){clearInterval(window.__hb);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){tickets=[];sel=null;show(false);$('ap').value=''})};
+  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');show(true);load();beat();clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load()},20000)})})}
+function setPres(on){var p=$('pres');if(!p)return;p.className='pres'+(on?' on':'');p.lastChild.textContent=on?'Online':'Offline'}
+function leave(){try{if(window.__tok)fetch(C.url+'/rest/v1/rpc/staff_signoff',{method:'POST',keepalive:true,headers:{apikey:C.anonKey,Authorization:'Bearer '+window.__tok,'Content-Type':'application/json'},body:'{}'})}catch(e){}}
+window.addEventListener('pagehide',leave);
+function beat(){sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)})}
+$('out').onclick=function(){clearInterval(window.__hb);setPres(false);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){tickets=[];sel=null;show(false);$('ap').value=''})};
 $('tabT').onclick=function(){$('vT').classList.remove('hide');$('vM').classList.add('hide');$('tabT').classList.remove('alt');$('tabM').classList.add('alt')};
 $('tabM').onclick=function(){$('vM').classList.remove('hide');$('vT').classList.add('hide');$('tabM').classList.remove('alt');$('tabT').classList.add('alt');loadTeam()};
 function load(){
