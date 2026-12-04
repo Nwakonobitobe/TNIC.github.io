@@ -158,21 +158,37 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 #top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#232323;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:30;display:grid;place-items:center}
 #top.show{opacity:1;transform:none;pointer-events:auto}
 #top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.pill3 .card{gap:10px}.num{font-family:'Cormorant Garamond',Georgia,serif;font-size:44px;line-height:1;color:var(--gold);font-weight:600}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;counter-reset:s}
-.steps li{padding:24px;border-top:3px solid var(--gold);background:var(--card);border-radius:0 0 20px 20px;border:1px solid var(--line);border-top:3px solid var(--gold)}
-.steps svg{width:120px;height:40px;display:block;margin-bottom:8px}.steps h3{font-size:28px;margin:0 0 6px}.steps p{margin:0;color:var(--soft)}
-.ex4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-.xc{text-decoration:none;color:inherit}.xc .xt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#8f6d2c}
-.xc .more{margin-top:auto;padding-top:10px;font-weight:600;color:var(--terra)}.xc:focus-visible{outline:3px solid #8f6d2c;outline-offset:3px}
-.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;max-width:900px}
-.fmark{width:clamp(96px,16vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--terra);color:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(40px,7vw,64px);font-weight:600;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--gold)}
-.founder h2{font-size:clamp(30px,4vw,44px);margin:0 0 8px}.eyebrow2{margin:0 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#8f6d2c}.fp{margin:0;color:var(--soft);max-width:56ch}
-.cta{background:linear-gradient(135deg,#a9502f,#8a3d1f);color:#fff;text-align:center}.cta h2{font-size:clamp(32px,5vw,52px);font-style:italic;margin:0 0 10px;color:#fff}
-.cta p{margin:0 auto;max-width:52ch;color:#f6e6dc;font-size:18px}.cta .btns{justify-content:center}
-.btn.light{background:#fff;color:#8a3d1f}.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
-@media(max-width:600px){.founder{grid-template-columns:1fr;text-align:center;justify-items:center}.founder .btns{justify-content:center}}
-@media(prefers-reduced-motion:no-preference){.steps li,.xc{transition:transform .2s}}
+.h2{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,rgba(201,160,90,.22),transparent 60%),#17130f;color:#f6efe3;padding:clamp(56px,9vw,120px) max(5vw,16px) clamp(28px,4vw,48px)}
+.h2-thread{display:block;width:100%;height:clamp(70px,10vw,120px);margin:0 0 20px;opacity:.95}
+.tp{stroke-dasharray:2400;stroke-dashoffset:2400;animation:h2draw 3.2s cubic-bezier(.5,0,.2,1) .3s forwards}@keyframes h2draw{to{stroke-dashoffset:0}}
+.h2-in{position:relative;max-width:1240px;margin:0 auto}
+.h2-eye{margin:0 0 14px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#c9a05a}
+.h2 h1{font-size:clamp(42px,8vw,104px);line-height:.98;margin:0 0 clamp(8px,2vw,24px);font-weight:600;letter-spacing:-.015em;color:#fbf6ec}
+.h2 h1 em{color:#e8c882}
+.h2-sub{position:relative;max-width:56ch;font-size:clamp(17px,2vw,21px);color:#d9cfbd;margin:0}
+.h2 .btns{position:relative}.btn.gold{background:#c9a05a;color:#17130f}.btn.ghostd{background:transparent;color:#f6efe3;border:2px solid #6d6150}.btn.ghostd:hover{border-color:#c9a05a}
+.h2-stats{position:relative;list-style:none;margin:clamp(44px,7vw,84px) auto 0;padding:22px 0 0;max-width:1240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;border-top:1px solid #3a3228}
+.h2-stats b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(44px,6vw,68px);line-height:1;color:#e8c882;font-weight:600}.h2-stats span{color:#b9ae9b;font-size:14.5px}
+.mq{background:#c9a05a;color:#17130f;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid #17130f}
+.mq-t{display:inline-block;animation:mq 38s linear infinite;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(22px,3vw,32px)}
+.mq-t span{padding:0 .6em}.mq-t i{font-style:normal;opacity:.6}@keyframes mq{to{transform:translateX(-50%)}}
+.rows{display:grid}.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,4vw,48px);align-items:start;padding:clamp(22px,3vw,34px) 0;border-top:1px solid var(--line)}.row:last-child{border-bottom:1px solid var(--line)}
+.rn{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(46px,7vw,84px);line-height:.9;color:var(--gold);font-weight:600}
+.row h3{font-size:clamp(28px,3.6vw,44px);margin:0 0 8px}.row p{margin:0;color:var(--soft);max-width:62ch;font-size:17px}
+.rl{align-self:center;font-weight:600;color:var(--terra);text-decoration:none;white-space:nowrap;border:2px solid var(--terra);border-radius:999px;padding:10px 20px;transition:background .2s,color .2s}.rl:hover,.rl:focus-visible{background:var(--terra);color:#fff}
+.dark{background:#17130f;color:#f6efe3;padding:clamp(48px,8vw,104px) max(5vw,16px)}.dk{max-width:980px}
+.dark blockquote{margin:0 0 30px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(30px,5vw,58px);line-height:1.1;color:#fbf6ec}
+.who{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.who b{display:block}.who span:not(.fmark){color:#b9ae9b;font-size:14.5px}.who .btn{margin-left:auto}
+.fmark{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#a9502f;color:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;font-weight:600;box-shadow:0 0 0 3px #17130f,0 0 0 5px #c9a05a}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:200px;padding:26px;border-radius:24px;text-decoration:none;color:#17130f;justify-content:flex-end;transition:transform .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-5px);box-shadow:0 24px 44px -26px rgba(35,35,35,.5)}.tile:focus-visible{outline:3px solid #8f6d2c;outline-offset:3px}
+.tile span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.75}.tile b{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.05}.tile em{font-style:normal;opacity:.85}
+.t1{background:linear-gradient(160deg,#f3e8d4,#e2cc9f)}.t2{background:linear-gradient(160deg,#fbf6ec,#efd9cd)}.t3{background:linear-gradient(160deg,#a9502f,#8a3d1f);color:#fff}
+.cta{background:#f3e8d4;text-align:center;padding:clamp(52px,8vw,96px) max(5vw,16px)}.cta h2{font-size:clamp(34px,5.4vw,62px);font-style:italic;margin:0 0 10px}.cta p{margin:0 auto;max-width:52ch;color:var(--soft);font-size:18px}.cta .btns{justify-content:center}
+.btn.light{background:var(--terra);color:#fff}
+@media(max-width:760px){.row{grid-template-columns:auto minmax(0,1fr)}.rl{grid-column:2;justify-self:start}.who .btn{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.tp{animation:none;stroke-dashoffset:0}.mq-t{animation:none}}
 </style>
 </head>
 <body>
@@ -198,70 +214,64 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 </header>
 
 <main>
-<section class="band hero" id="home">
- <div class="wrap">
-  <div>
-   <h1>Narrative intelligence for African founders</h1>
-   <p>We help founders find the story inside their idea, sharpen it, and tell it with clarity — to customers, investors and themselves.</p>
-   <div class="btns">
-    <span class="btn">Explore our products</span>
-    <a class="btn alt" href="contact.html#contact-form">Get in touch</a>
-   </div>
-  </div>
-  <div class="sky" aria-label="Explore The Narrative Intelligence Company"><a class="bl" href="https://theclarificationstudio.com/" target="_blank" rel="noopener" style="--c:#c9a05a;--f:#232323;left:2%;top:0;--ph:0;"><span class="bb"><small>Product</small>Clarity Studio<i class="arr">→</i></span></a><a class="bl" href="https://padel-court-crown.lovable.app/join/39df42ca" target="_blank" rel="noopener" style="--c:#a9502f;--f:#fff;left:37%;top:0;--ph:0;"><span class="bb"><small>Venture</small>King of the Court<i class="arr">→</i></span></a><a class="bl" href="https://incubator.theclarificationstudio.com/" target="_blank" rel="noopener" style="--c:#3f3e3b;--f:#f9f9f7;left:72%;top:0;--ph:0.33;"><span class="bb"><small>Product</small>The Incubator Studio<i class="arr">→</i></span></a><a class="bl" href="https://one-personempire.lovable.app/" target="_blank" rel="noopener" style="--c:#c5a46a;--f:#232323;left:2%;top:0;--ph:0.5;"><span class="bb"><small>Playbook</small>One-Person Empire<i class="arr">→</i></span></a><a class="bl" href="editorials.html" style="--c:#6b3a7a;--f:#fff;left:37%;top:0;--ph:0.5;"><span class="bb"><small>Section</small>Editorials<i class="arr">→</i></span></a></div>
+<section class="h2" id="home">
+ <div class="h2-in">
+  <p class="h2-eye">The Narrative Intelligence Company &middot; Lagos</p>
+  <h1>Every founder has a story.<br><em>We help you find it.</em></h1>
+   <svg class="h2-thread" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+  <path id="tp" class="tp" d="M-10 110 C 60 10, 110 210, 170 110 S 260 10, 320 120 S 400 190, 470 110 S 540 60, 600 110 C 700 150, 800 100, 1210 100" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/>
+  <circle r="7" fill="#e8c882"><animateMotion dur="7s" repeatCount="indefinite" begin="1s"><mpath href="#tp"/></animateMotion></circle>
+ </svg>
+  <p class="h2-sub">We turn tangled ideas into clear, structured thinking and then into a story that customers, investors and teams can follow. Built for African founders and the programmes that back them.</p>
+  <div class="btns"><a class="btn gold" href="products.html">Explore our products</a><a class="btn ghostd" href="contact.html#contact-form">Get in touch</a></div>
  </div>
+ <ul class="h2-stats" aria-label="At a glance">
+  <li><b>2</b><span>products for founders and programmes</span></li>
+  <li><b>3</b><span>projects where narrative shaped the work</span></li>
+  <li><b>3</b><span>editorial series on building in Africa</span></li>
+  <li><b>5</b><span>books on the Vault shelf</span></li>
+ </ul>
 </section>
+
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Clarity</span><i>&bull;</i><span>Story</span><i>&bull;</i><span>Founders</span><i>&bull;</i><span>Incubators</span><i>&bull;</i><span>Editorials</span><i>&bull;</i><span>Lagos</span><i>&bull;</i><span>Clarity</span><i>&bull;</i><span>Story</span><i>&bull;</i><span>Founders</span><i>&bull;</i><span>Incubators</span><i>&bull;</i><span>Editorials</span><i>&bull;</i><span>Lagos</span><i>&bull;</i></div></div>
 
 <section class="band" id="what">
  <div class="wrap">
-  <div class="head"><h2>What we do</h2><p>We help founders find the story inside their idea, sharpen it, and tell it clearly.</p></div>
-  <div class="grid pill3">
-   <article class="card"><span class="num">01</span><h3>Clarify</h3><p>Structured tools that turn a tangle of ideas into a clear, testable plan for founders and the programmes that back them.</p><a class="more" href="products.html">See our products &rarr;</a></article>
-   <article class="card"><span class="num">02</span><h3>Narrate</h3><p>Long-form editorials on building, storytelling and technology in Africa, plus a live newspaper of the day&rsquo;s AI news.</p><a class="more" href="editorials.html">Read the editorials &rarr;</a></article>
-   <article class="card"><span class="num">03</span><h3>Build</h3><p>Selected engagements where narrative shaped the work, from sport to food to storytelling brands.</p><a class="more" href="projects.html">View the projects &rarr;</a></article>
+  <div class="head"><h2>How we help</h2><p>Three things we do, each one a step closer to a clear story.</p></div>
+  <div class="rows">
+   <article class="row"><span class="rn">01</span><div><h3>Clarify the idea</h3><p>Clarity Studio is an AI-powered clarity engine for idea-stage and pre-seed founders, grounded in Nigerian market realities. For programme teams, the Incubator Studio brings structured analysis across a whole cohort.</p></div><a class="rl" href="products.html">Products <span>&rarr;</span></a></article>
+   <article class="row"><span class="rn">02</span><div><h3>Tell it well</h3><p>Long-form editorials on building, storytelling and technology in Africa, from The Arc&rsquo;s thirteen technology eras to the case for the solo founder in the AI era.</p></div><a class="rl" href="editorials.html">Editorials <span>&rarr;</span></a></article>
+   <article class="row"><span class="rn">03</span><div><h3>Put it to work</h3><p>Selected engagements where narrative shaped the outcome: Sporting District, King of the Court and The Hungry Nigerian Creative.</p></div><a class="rl" href="projects.html">Projects <span>&rarr;</span></a></article>
   </div>
  </div>
 </section>
 
-<section class="band alt-bg" id="method">
- <div class="wrap">
-  <div class="head"><h2>From tangle to story</h2><p>Every idea starts messy. Our way of working is simple and repeatable.</p></div>
-  <ol class="steps">
-   <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20c10-22 20 22 30 0s20-22 30 0 20 22 30 0 10-8 22 0" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/></svg><h3>Listen</h3><p>We start with the idea exactly as it is: unfinished, overlapping, full of possibility.</p></li>
-   <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20c14-10 26 10 40 0s30-8 42 0 20 4 30 0" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/></svg><h3>Clarify</h3><p>We separate the signal from the noise and put the thinking into a clear structure.</p></li>
-   <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20h112" fill="none" stroke="#a9502f" stroke-width="3" stroke-linecap="round"/></svg><h3>Tell</h3><p>We shape it into a story that customers, investors and teams can follow and act on.</p></li>
-  </ol>
+<section class="dark" id="founder">
+ <div class="wrap dk">
+  <p class="h2-eye">Why it matters</p>
+  <blockquote>Founders arrive with tangled ideas. Our work is to turn that tangle into clear, structured thinking.</blockquote>
+  <div class="who"><span class="fmark" aria-hidden="true">AA</span><div><b>Adebowale Adewole</b><span>Founder, The Narrative Intelligence Company</span></div><a class="btn ghostd" href="about.html">About us</a></div>
  </div>
 </section>
 
 <section class="band" id="explore">
  <div class="wrap">
-  <div class="head"><h2>Explore</h2><p>Everything we make, in one place.</p></div>
-  <div class="grid ex4">
-   <a class="card xc" href="editorials.html"><span class="xt">Editorials</span><h3>Ideas worth reading</h3><p>The Arc &middot; One-Person Empire &middot; Founder Notes</p><span class="more">Open &rarr;</span></a>
-   <a class="card xc" href="projects.html"><span class="xt">Projects</span><h3>Narrative at work</h3><p>Sporting District &middot; King of the Court &middot; The Hungry Nigerian Creative</p><span class="more">Open &rarr;</span></a>
-   <a class="card xc" href="products.html"><span class="xt">Products</span><h3>Tools for clarity</h3><p>Clarity Studio &middot; Incubator Studio</p><span class="more">Open &rarr;</span></a>
-   <a class="card xc" href="vault.html"><span class="xt">Vault</span><h3>A reading shelf</h3><p>Books on statistics, finance and economics worth keeping close.</p><span class="more">Open &rarr;</span></a>
+  <div class="head"><h2>Keep exploring</h2><p>Read, learn and see the work.</p></div>
+  <div class="tiles">
+   <a class="tile t1" href="editorials.html"><span>Editorials</span><b>The Narrative AI Gazette</b><em>Live AI news, plus long-form essays</em></a>
+   <a class="tile t2" href="vault.html"><span>Vault</span><b>A reading shelf</b><em>Statistics, finance and economics</em></a>
+   <a class="tile t3" href="track.html"><span>Support</span><b>Track a request</b><em>Follow your ticket from received to resolved</em></a>
   </div>
  </div>
 </section>
 
-<section class="band alt-bg" id="founder">
- <div class="wrap founder">
-  <div class="fmark" aria-hidden="true">AA</div>
-  <div><p class="eyebrow2">Founder</p><h2>Adebowale Adewole</h2><p class="fp">Founder of The Narrative Intelligence Company and a writer working across business writing and long-form narrative nonfiction, based in Lagos.</p>
-  <div class="btns"><a class="btn alt" href="about.html">About the company</a><a class="btn alt" href="https://www.linkedin.com/in/adebowale-adewole-88b140256/" target="_blank" rel="noopener">LinkedIn</a></div></div>
- </div>
-</section>
-
-<section class="band cta" id="start">
+<section class="cta" id="start">
  <div class="wrap">
   <h2>Have an idea that needs a story?</h2>
   <p>Tell us what you&rsquo;re building. Every message gets a ticket number, so you can follow its progress.</p>
-  <div class="btns"><a class="btn light" href="contact.html#contact-form">Get in touch</a><a class="btn ghost" href="track.html">Track a request</a></div>
+  <div class="btns"><a class="btn light" href="contact.html#contact-form">Get in touch</a></div>
  </div>
 </section>
-
 </main>
 
 <footer>
