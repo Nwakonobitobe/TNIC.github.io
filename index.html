@@ -158,6 +158,21 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 #top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#232323;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:30;display:grid;place-items:center}
 #top.show{opacity:1;transform:none;pointer-events:auto}
 #top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pill3 .card{gap:10px}.num{font-family:'Cormorant Garamond',Georgia,serif;font-size:44px;line-height:1;color:var(--gold);font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;counter-reset:s}
+.steps li{padding:24px;border-top:3px solid var(--gold);background:var(--card);border-radius:0 0 20px 20px;border:1px solid var(--line);border-top:3px solid var(--gold)}
+.steps svg{width:120px;height:40px;display:block;margin-bottom:8px}.steps h3{font-size:28px;margin:0 0 6px}.steps p{margin:0;color:var(--soft)}
+.ex4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.xc{text-decoration:none;color:inherit}.xc .xt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#8f6d2c}
+.xc .more{margin-top:auto;padding-top:10px;font-weight:600;color:var(--terra)}.xc:focus-visible{outline:3px solid #8f6d2c;outline-offset:3px}
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,44px);align-items:center;max-width:900px}
+.fmark{width:clamp(96px,16vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--terra);color:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(40px,7vw,64px);font-weight:600;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--gold)}
+.founder h2{font-size:clamp(30px,4vw,44px);margin:0 0 8px}.eyebrow2{margin:0 0 4px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#8f6d2c}.fp{margin:0;color:var(--soft);max-width:56ch}
+.cta{background:linear-gradient(135deg,#a9502f,#8a3d1f);color:#fff;text-align:center}.cta h2{font-size:clamp(32px,5vw,52px);font-style:italic;margin:0 0 10px;color:#fff}
+.cta p{margin:0 auto;max-width:52ch;color:#f6e6dc;font-size:18px}.cta .btns{justify-content:center}
+.btn.light{background:#fff;color:#8a3d1f}.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+@media(max-width:600px){.founder{grid-template-columns:1fr;text-align:center;justify-items:center}.founder .btns{justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.steps li,.xc{transition:transform .2s}}
 </style>
 </head>
 <body>
@@ -194,6 +209,56 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
    </div>
   </div>
   <div class="sky" aria-label="Explore The Narrative Intelligence Company"><a class="bl" href="https://theclarificationstudio.com/" target="_blank" rel="noopener" style="--c:#c9a05a;--f:#232323;left:2%;top:0;--ph:0;"><span class="bb"><small>Product</small>Clarity Studio<i class="arr">→</i></span></a><a class="bl" href="https://padel-court-crown.lovable.app/join/39df42ca" target="_blank" rel="noopener" style="--c:#a9502f;--f:#fff;left:37%;top:0;--ph:0;"><span class="bb"><small>Venture</small>King of the Court<i class="arr">→</i></span></a><a class="bl" href="https://incubator.theclarificationstudio.com/" target="_blank" rel="noopener" style="--c:#3f3e3b;--f:#f9f9f7;left:72%;top:0;--ph:0.33;"><span class="bb"><small>Product</small>The Incubator Studio<i class="arr">→</i></span></a><a class="bl" href="https://one-personempire.lovable.app/" target="_blank" rel="noopener" style="--c:#c5a46a;--f:#232323;left:2%;top:0;--ph:0.5;"><span class="bb"><small>Playbook</small>One-Person Empire<i class="arr">→</i></span></a><a class="bl" href="editorials.html" style="--c:#6b3a7a;--f:#fff;left:37%;top:0;--ph:0.5;"><span class="bb"><small>Section</small>Editorials<i class="arr">→</i></span></a></div>
+ </div>
+</section>
+
+<section class="band" id="what">
+ <div class="wrap">
+  <div class="head"><h2>What we do</h2><p>We help founders find the story inside their idea, sharpen it, and tell it clearly.</p></div>
+  <div class="grid pill3">
+   <article class="card"><span class="num">01</span><h3>Clarify</h3><p>Structured tools that turn a tangle of ideas into a clear, testable plan for founders and the programmes that back them.</p><a class="more" href="products.html">See our products &rarr;</a></article>
+   <article class="card"><span class="num">02</span><h3>Narrate</h3><p>Long-form editorials on building, storytelling and technology in Africa, plus a live newspaper of the day&rsquo;s AI news.</p><a class="more" href="editorials.html">Read the editorials &rarr;</a></article>
+   <article class="card"><span class="num">03</span><h3>Build</h3><p>Selected engagements where narrative shaped the work, from sport to food to storytelling brands.</p><a class="more" href="projects.html">View the projects &rarr;</a></article>
+  </div>
+ </div>
+</section>
+
+<section class="band alt-bg" id="method">
+ <div class="wrap">
+  <div class="head"><h2>From tangle to story</h2><p>Every idea starts messy. Our way of working is simple and repeatable.</p></div>
+  <ol class="steps">
+   <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20c10-22 20 22 30 0s20-22 30 0 20 22 30 0 10-8 22 0" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/></svg><h3>Listen</h3><p>We start with the idea exactly as it is: unfinished, overlapping, full of possibility.</p></li>
+   <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20c14-10 26 10 40 0s30-8 42 0 20 4 30 0" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/></svg><h3>Clarify</h3><p>We separate the signal from the noise and put the thinking into a clear structure.</p></li>
+   <li><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20h112" fill="none" stroke="#a9502f" stroke-width="3" stroke-linecap="round"/></svg><h3>Tell</h3><p>We shape it into a story that customers, investors and teams can follow and act on.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band" id="explore">
+ <div class="wrap">
+  <div class="head"><h2>Explore</h2><p>Everything we make, in one place.</p></div>
+  <div class="grid ex4">
+   <a class="card xc" href="editorials.html"><span class="xt">Editorials</span><h3>Ideas worth reading</h3><p>The Arc &middot; One-Person Empire &middot; Founder Notes</p><span class="more">Open &rarr;</span></a>
+   <a class="card xc" href="projects.html"><span class="xt">Projects</span><h3>Narrative at work</h3><p>Sporting District &middot; King of the Court &middot; The Hungry Nigerian Creative</p><span class="more">Open &rarr;</span></a>
+   <a class="card xc" href="products.html"><span class="xt">Products</span><h3>Tools for clarity</h3><p>Clarity Studio &middot; Incubator Studio</p><span class="more">Open &rarr;</span></a>
+   <a class="card xc" href="vault.html"><span class="xt">Vault</span><h3>A reading shelf</h3><p>Books on statistics, finance and economics worth keeping close.</p><span class="more">Open &rarr;</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="band alt-bg" id="founder">
+ <div class="wrap founder">
+  <div class="fmark" aria-hidden="true">AA</div>
+  <div><p class="eyebrow2">Founder</p><h2>Adebowale Adewole</h2><p class="fp">Founder of The Narrative Intelligence Company and a writer working across business writing and long-form narrative nonfiction, based in Lagos.</p>
+  <div class="btns"><a class="btn alt" href="about.html">About the company</a><a class="btn alt" href="https://www.linkedin.com/in/adebowale-adewole-88b140256/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+ </div>
+</section>
+
+<section class="band cta" id="start">
+ <div class="wrap">
+  <h2>Have an idea that needs a story?</h2>
+  <p>Tell us what you&rsquo;re building. Every message gets a ticket number, so you can follow its progress.</p>
+  <div class="btns"><a class="btn light" href="contact.html#contact-form">Get in touch</a><a class="btn ghost" href="track.html">Track a request</a></div>
  </div>
 </section>
 
