@@ -158,37 +158,49 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 #top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#232323;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:30;display:grid;place-items:center}
 #top.show{opacity:1;transform:none;pointer-events:auto}
 #top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.h2{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,rgba(201,160,90,.22),transparent 60%),#17130f;color:#f6efe3;padding:clamp(56px,9vw,120px) max(5vw,16px) clamp(28px,4vw,48px)}
-.h2-thread{display:block;width:100%;height:clamp(70px,10vw,120px);margin:0 0 20px;opacity:.95}
-.tp{stroke-dasharray:2400;stroke-dashoffset:2400;animation:h2draw 3.2s cubic-bezier(.5,0,.2,1) .3s forwards}@keyframes h2draw{to{stroke-dashoffset:0}}
-.h2-in{position:relative;max-width:1240px;margin:0 auto}
-.h2-eye{margin:0 0 14px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#c9a05a}
-.h2 h1{font-size:clamp(42px,8vw,104px);line-height:.98;margin:0 0 clamp(8px,2vw,24px);font-weight:600;letter-spacing:-.015em;color:#fbf6ec}
-.h2 h1 em{color:#e8c882}
-.h2-sub{position:relative;max-width:56ch;font-size:clamp(17px,2vw,21px);color:#d9cfbd;margin:0}
-.h2 .btns{position:relative}.btn.gold{background:#c9a05a;color:#17130f}.btn.ghostd{background:transparent;color:#f6efe3;border:2px solid #6d6150}.btn.ghostd:hover{border-color:#c9a05a}
-.h2-stats{position:relative;list-style:none;margin:clamp(44px,7vw,84px) auto 0;padding:22px 0 0;max-width:1240px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;border-top:1px solid #3a3228}
-.h2-stats b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(44px,6vw,68px);line-height:1;color:#e8c882;font-weight:600}.h2-stats span{color:#b9ae9b;font-size:14.5px}
-.mq{background:#c9a05a;color:#17130f;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid #17130f}
-.mq-t{display:inline-block;animation:mq 38s linear infinite;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(22px,3vw,32px)}
-.mq-t span{padding:0 .6em}.mq-t i{font-style:normal;opacity:.6}@keyframes mq{to{transform:translateX(-50%)}}
-.rows{display:grid}.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,4vw,48px);align-items:start;padding:clamp(22px,3vw,34px) 0;border-top:1px solid var(--line)}.row:last-child{border-bottom:1px solid var(--line)}
-.rn{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(46px,7vw,84px);line-height:.9;color:var(--gold);font-weight:600}
-.row h3{font-size:clamp(28px,3.6vw,44px);margin:0 0 8px}.row p{margin:0;color:var(--soft);max-width:62ch;font-size:17px}
-.rl{align-self:center;font-weight:600;color:var(--terra);text-decoration:none;white-space:nowrap;border:2px solid var(--terra);border-radius:999px;padding:10px 20px;transition:background .2s,color .2s}.rl:hover,.rl:focus-visible{background:var(--terra);color:#fff}
-.dark{background:#17130f;color:#f6efe3;padding:clamp(48px,8vw,104px) max(5vw,16px)}.dk{max-width:980px}
-.dark blockquote{margin:0 0 30px;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(30px,5vw,58px);line-height:1.1;color:#fbf6ec}
-.who{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.who b{display:block}.who span:not(.fmark){color:#b9ae9b;font-size:14.5px}.who .btn{margin-left:auto}
-.fmark{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#a9502f;color:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;font-weight:600;box-shadow:0 0 0 3px #17130f,0 0 0 5px #c9a05a}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
-.tile{display:flex;flex-direction:column;gap:6px;min-height:200px;padding:26px;border-radius:24px;text-decoration:none;color:#17130f;justify-content:flex-end;transition:transform .25s,box-shadow .25s}
-.tile:hover{transform:translateY(-5px);box-shadow:0 24px 44px -26px rgba(35,35,35,.5)}.tile:focus-visible{outline:3px solid #8f6d2c;outline-offset:3px}
-.tile span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.75}.tile b{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.05}.tile em{font-style:normal;opacity:.85}
-.t1{background:linear-gradient(160deg,#f3e8d4,#e2cc9f)}.t2{background:linear-gradient(160deg,#fbf6ec,#efd9cd)}.t3{background:linear-gradient(160deg,#a9502f,#8a3d1f);color:#fff}
-.cta{background:#f3e8d4;text-align:center;padding:clamp(52px,8vw,96px) max(5vw,16px)}.cta h2{font-size:clamp(34px,5.4vw,62px);font-style:italic;margin:0 0 10px}.cta p{margin:0 auto;max-width:52ch;color:var(--soft);font-size:18px}.cta .btns{justify-content:center}
-.btn.light{background:var(--terra);color:#fff}
-@media(max-width:760px){.row{grid-template-columns:auto minmax(0,1fr)}.rl{grid-column:2;justify-self:start}.who .btn{margin-left:0}}
-@media(prefers-reduced-motion:reduce){.tp{animation:none;stroke-dashoffset:0}.mq-t{animation:none}}
+
+.H{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 50% 62%,rgba(255,45,111,.22),transparent 65%),radial-gradient(700px 400px at 15% 10%,rgba(88,60,160,.28),transparent 60%),#05030b;color:#f4f1fb;padding:clamp(48px,7vw,84px) max(5vw,16px) 0}
+.H-stars{position:absolute;inset:0;pointer-events:none}.H-stars i{position:absolute;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.H-in{position:relative;z-index:2;max-width:1100px;margin:0 auto;text-align:center}
+.H-badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 clamp(24px,4vw,40px);padding:16px 30px;border-radius:999px;background:#07050d;border:1px solid #ffffff2e;box-shadow:0 0 0 1px #ffffff0d,0 0 28px rgba(255,90,60,.35),inset 0 0 18px rgba(255,255,255,.05);font-size:clamp(13px,1.5vw,16px);font-weight:500;color:#f4f1fb}
+.H-badge i{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff9;flex:none}
+.H h1{font-size:clamp(34px,6.4vw,84px);line-height:1.04;margin:0 auto 22px;font-weight:600;letter-spacing:-.02em;color:#fff;max-width:none;text-shadow:0 0 40px rgba(255,255,255,.15)}
+.H-sub{max-width:58ch;margin:0 auto;font-size:clamp(16px,1.8vw,19px);color:#b9b3cf}
+.H-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:clamp(26px,4vw,40px)}
+.H-b{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 30px;border-radius:999px;font-weight:600;text-decoration:none;color:#fff;font-size:16px;transition:transform .2s,box-shadow .2s}
+.H-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.H-b.pink{background:linear-gradient(135deg,#ff2d6f,#ff6a3d);box-shadow:0 0 0 1px #ffffff40 inset,0 10px 40px -8px rgba(255,60,90,.8)}
+.H-b.glass{background:#0b0813cc;border:1px solid #ffffff38;box-shadow:inset 0 0 20px rgba(255,255,255,.05),0 0 24px rgba(255,255,255,.08)}
+.H-b.glass span{width:30px;height:30px;border-radius:50%;border:2px solid #fff;display:grid;place-items:center}.H-b.glass span svg{width:14px;height:14px}
+.H-b:hover,.H-b:focus-visible{transform:translateY(-3px);box-shadow:0 0 0 1px #fff6 inset,0 14px 50px -6px rgba(255,90,70,.9)}.H-b:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.H-arc{position:relative;z-index:1;display:block;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));height:clamp(150px,22vw,300px);margin-top:calc(clamp(40px,6vw,80px) * -1)}
+.H-cards{position:relative;z-index:2;max-width:1240px;margin:calc(clamp(10px,3vw,40px) * -1) auto 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-bottom:clamp(40px,6vw,80px)}
+.H-card{border-radius:22px;padding:clamp(18px,2.4vw,28px);background:linear-gradient(160deg,rgba(40,30,70,.7),rgba(12,9,24,.85));border:1px solid #ffffff1f;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 #ffffff14}
+.H-card h3{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:500;color:#c9c3de;margin:0 0 12px}
+.H-chart{width:100%;height:auto;display:block}
+.ln1,.ln2{stroke-dasharray:900;stroke-dashoffset:900;animation:ld 2.6s cubic-bezier(.5,0,.2,1) .4s forwards;filter:drop-shadow(0 0 6px currentColor)}.ln1{color:#ff5a8a}.ln2{color:#ffa94d;animation-delay:.8s}@keyframes ld{to{stroke-dashoffset:0}}
+.H-orb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:12px;align-items:center}
+.orb{position:relative;aspect-ratio:1;width:100%;max-width:300px;margin:0 auto}
+.ring{position:absolute;border-radius:50%;border:2px solid #ff7a3d;box-shadow:0 0 14px rgba(255,122,61,.55),inset 0 0 14px rgba(255,122,61,.25);inset:0}.r2{inset:15%}.r3{inset:30%}
+.core{position:absolute;inset:40%;border-radius:50%;background:#1b1530;border:1px solid #ffffff30;display:grid;place-items:center}.core svg,.sat svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:55%;height:55%}
+.sat{position:absolute;inset:0;animation:sp 26s linear infinite}.sat b{position:absolute;left:50%;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#2a2342;border:1px solid #ffffff40;display:grid;place-items:center;animation:sp 26s linear infinite reverse}
+.s2{animation-duration:34s;animation-delay:-8s;inset:15%}.s2 b{animation-duration:34s;animation-delay:-8s}.s3{animation-duration:20s;animation-delay:-4s;inset:30%}.s3 b{animation-duration:20s;animation-delay:-4s}.s4{animation-duration:26s;animation-delay:-14s}.s4 b{animation-duration:26s;animation-delay:-14s}
+@keyframes sp{to{transform:rotate(360deg)}}
+.H-orb p{margin:0;color:#c9c3de;font-size:15.5px}
+.D{background:#07050e;color:#f4f1fb;padding:clamp(48px,7vw,100px) max(5vw,16px);border-top:1px solid #ffffff12}.D2{background:radial-gradient(700px 300px at 50% 0,rgba(255,45,111,.16),transparent 70%),#07050e}.D3{background:radial-gradient(800px 360px at 50% 100%,rgba(255,90,60,.28),transparent 70%),#07050e}
+.D-w{max-width:1240px;margin:0 auto}.D-k{margin:0 0 8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#ff7a8e}
+.D h2{font-size:clamp(32px,5vw,58px);line-height:1.05;margin:0 0 30px;color:#fff;font-weight:600}.D-p{margin:0 auto;max-width:52ch;color:#b9b3cf;font-size:18px}
+.D-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.D-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.D-c{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:22px;text-decoration:none;color:#f4f1fb;background:linear-gradient(160deg,rgba(40,30,70,.55),rgba(12,9,24,.8));border:1px solid #ffffff1f;transition:transform .25s,border-color .25s,box-shadow .25s}
+.D-c:hover,.D-c:focus-visible{transform:translateY(-5px);border-color:#ff7a3d;box-shadow:0 20px 50px -24px rgba(255,90,60,.7)}.D-c:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.D-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:56px;line-height:.9;color:#ff7a3d;font-weight:600}.D-c h3{font-size:30px;margin:0;color:#fff}.D-c p{margin:0;color:#b9b3cf;font-size:16px}.D-c em{font-style:normal;margin-top:auto;padding-top:8px;font-weight:600;color:#ff9a7a}.D-c.sm{min-height:150px}
+.D-q{max-width:980px}.D-q q{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(30px,5vw,58px);line-height:1.1;color:#fff;quotes:"\201C" "\201D"}
+.D-who{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}.D-who>span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff2d6f,#ff6a3d);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;font-weight:600;color:#fff}
+.D-who p{margin:0;color:#b9b3cf;font-size:14.5px}.D-who b{display:block;color:#fff;font-size:16px}.D-who .H-b{margin-left:auto;min-height:48px}
+@media(max-width:900px){.H-cards{grid-template-columns:1fr}.H-orb{grid-template-columns:1fr}}
+@media(max-width:600px){.H-badge{padding:12px 18px}.D-who .H-b{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.sat,.sat b,.H-stars i{animation:none}.ln1,.ln2{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -214,63 +226,80 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 </header>
 
 <main>
-<section class="h2" id="home">
- <div class="h2-in">
-  <p class="h2-eye">The Narrative Intelligence Company &middot; Lagos</p>
-  <h1>Every founder has a story.<br><em>We help you find it.</em></h1>
-   <svg class="h2-thread" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
-  <path id="tp" class="tp" d="M-10 110 C 60 10, 110 210, 170 110 S 260 10, 320 120 S 400 190, 470 110 S 540 60, 600 110 C 700 150, 800 100, 1210 100" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/>
-  <circle r="7" fill="#e8c882"><animateMotion dur="7s" repeatCount="indefinite" begin="1s"><mpath href="#tp"/></animateMotion></circle>
+<section class="H" id="home">
+ <div class="H-stars" id="stars" aria-hidden="true"></div>
+ <div class="H-glow" aria-hidden="true"></div>
+ <div class="H-in">
+  <p class="H-badge"><i></i>Narrative Intelligence for African Founders</p>
+  <h1>Transform Tangled Ideas Into Clear Stories</h1>
+  <p class="H-sub">Unlock the story inside your idea with structured thinking, clarity tools and long-form editorials, built for African founders and the programmes that back them.</p>
+  <div class="H-btns"><a class="H-b pink" href="products.html">Explore Products <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="H-b glass" href="contact.html#contact-form">Get in touch <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+ </div>
+ <svg class="H-arc" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+  <defs><linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#ff2d6f" stop-opacity="0"/><stop offset=".18" stop-color="#ff2d6f"/><stop offset=".5" stop-color="#ff7a3d"/><stop offset=".82" stop-color="#ff2d6f"/><stop offset="1" stop-color="#ff2d6f" stop-opacity="0"/></linearGradient>
+  <filter id="gb" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="14"/></filter><filter id="gb2" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+  <path d="M-120 290 Q 720 -40 1560 290" fill="none" stroke="url(#ag)" stroke-width="26" filter="url(#gb)" opacity=".75"/>
+  <path d="M-120 290 Q 720 -40 1560 290" fill="none" stroke="url(#ag)" stroke-width="8" filter="url(#gb2)"/>
+  <path d="M-120 290 Q 720 -40 1560 290" fill="none" stroke="#ffd0c2" stroke-width="2" opacity=".9"/>
  </svg>
-  <p class="h2-sub">We turn tangled ideas into clear, structured thinking and then into a story that customers, investors and teams can follow. Built for African founders and the programmes that back them.</p>
-  <div class="btns"><a class="btn gold" href="products.html">Explore our products</a><a class="btn ghostd" href="contact.html#contact-form">Get in touch</a></div>
+ <div class="H-cards">
+  <article class="H-card">
+   <h3>From tangle to clarity</h3>
+   <svg class="H-chart" viewBox="0 -22 520 272" role="img" aria-label="A line that starts tangled and rises to a clear story">
+    <g stroke="#ffffff18"><path d="M40 30H510M40 80H510M40 130H510M40 180H510M40 220H510"/></g>
+    <g fill="#8d84a8" font-size="11" font-family="IBM Plex Sans,sans-serif"><text x="52" y="242">Tangled idea</text><text x="165" y="242">Listen</text><text x="270" y="242">Clarify</text><text x="400" y="242">Tell</text></g>
+    <path class="ln1" d="M40 200 C 70 120, 90 210, 120 150 S 170 180, 200 130 S 250 170, 280 110 S 330 130, 360 70 S 420 100, 440 44 S 490 70, 510 50" fill="none" stroke="#ff5a8a" stroke-width="3.5" stroke-linecap="round"/>
+    <path class="ln2" d="M40 210 C 100 190, 160 200, 220 170 S 340 160, 400 120 S 480 110, 510 100" fill="none" stroke="#ffa94d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M440 44V220" stroke="#ffffff30" stroke-dasharray="4 5"/>
+    <circle cx="440" cy="44" r="7" fill="#fff"/><circle cx="440" cy="44" r="14" fill="none" stroke="#ffffff55"/>
+    <g transform="translate(376 -6)"><rect width="132" height="34" rx="9" fill="#1c1830" stroke="#ffffff2a"/><circle cx="20" cy="17" r="9" fill="#22d3a0"/><path d="M16 17l3 3 5-6" fill="none" stroke="#06241c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="36" y="21" fill="#fff" font-size="12" font-weight="600" font-family="IBM Plex Sans,sans-serif">A clear story</text></g>
+   </svg>
+  </article>
+  <article class="H-card H-orb">
+   <div class="orb" aria-hidden="true">
+    <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+    <span class="core"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span>
+    <span class="sat s1"><b><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 19h5"/></svg></b></span>
+    <span class="sat s2"><b><svg viewBox="0 0 24 24"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7"/></svg></b></span>
+    <span class="sat s3"><b><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2"/></svg></b></span>
+    <span class="sat s4"><b><svg viewBox="0 0 24 24"><path d="M4 20V8M9 20V4M14 20V8M19 20V6"/></svg></b></span>
+   </div>
+   <p>Clarity tools, editorials, projects and a reading vault, all orbiting one clear story to sharpen every founder&rsquo;s decisions.</p>
+  </article>
  </div>
- <ul class="h2-stats" aria-label="At a glance">
-  <li><b>2</b><span>products for founders and programmes</span></li>
-  <li><b>3</b><span>projects where narrative shaped the work</span></li>
-  <li><b>3</b><span>editorial series on building in Africa</span></li>
-  <li><b>5</b><span>books on the Vault shelf</span></li>
- </ul>
 </section>
 
-<div class="mq" aria-hidden="true"><div class="mq-t"><span>Clarity</span><i>&bull;</i><span>Story</span><i>&bull;</i><span>Founders</span><i>&bull;</i><span>Incubators</span><i>&bull;</i><span>Editorials</span><i>&bull;</i><span>Lagos</span><i>&bull;</i><span>Clarity</span><i>&bull;</i><span>Story</span><i>&bull;</i><span>Founders</span><i>&bull;</i><span>Incubators</span><i>&bull;</i><span>Editorials</span><i>&bull;</i><span>Lagos</span><i>&bull;</i></div></div>
-
-<section class="band" id="what">
- <div class="wrap">
-  <div class="head"><h2>How we help</h2><p>Three things we do, each one a step closer to a clear story.</p></div>
-  <div class="rows">
-   <article class="row"><span class="rn">01</span><div><h3>Clarify the idea</h3><p>Clarity Studio is an AI-powered clarity engine for idea-stage and pre-seed founders, grounded in Nigerian market realities. For programme teams, the Incubator Studio brings structured analysis across a whole cohort.</p></div><a class="rl" href="products.html">Products <span>&rarr;</span></a></article>
-   <article class="row"><span class="rn">02</span><div><h3>Tell it well</h3><p>Long-form editorials on building, storytelling and technology in Africa, from The Arc&rsquo;s thirteen technology eras to the case for the solo founder in the AI era.</p></div><a class="rl" href="editorials.html">Editorials <span>&rarr;</span></a></article>
-   <article class="row"><span class="rn">03</span><div><h3>Put it to work</h3><p>Selected engagements where narrative shaped the outcome: Sporting District, King of the Court and The Hungry Nigerian Creative.</p></div><a class="rl" href="projects.html">Projects <span>&rarr;</span></a></article>
+<section class="D" id="what">
+ <div class="D-w">
+  <p class="D-k">How we help</p><h2>Three steps from messy to meaningful</h2>
+  <div class="D-grid3">
+   <a class="D-c" href="products.html"><span class="D-n">01</span><h3>Clarify the idea</h3><p>Clarity Studio is an AI-powered clarity engine for idea-stage and pre-seed founders, grounded in Nigerian market realities. The Incubator Studio brings the same structure to a whole cohort.</p><em>Explore products &rarr;</em></a>
+   <a class="D-c" href="editorials.html"><span class="D-n">02</span><h3>Tell it well</h3><p>Long-form editorials on building, storytelling and technology in Africa, and a live newspaper of the day&rsquo;s AI news.</p><em>Read editorials &rarr;</em></a>
+   <a class="D-c" href="projects.html"><span class="D-n">03</span><h3>Put it to work</h3><p>Selected engagements where narrative shaped the outcome: Sporting District, King of the Court and The Hungry Nigerian Creative.</p><em>See the projects &rarr;</em></a>
   </div>
  </div>
 </section>
 
-<section class="dark" id="founder">
- <div class="wrap dk">
-  <p class="h2-eye">Why it matters</p>
-  <blockquote>Founders arrive with tangled ideas. Our work is to turn that tangle into clear, structured thinking.</blockquote>
-  <div class="who"><span class="fmark" aria-hidden="true">AA</span><div><b>Adebowale Adewole</b><span>Founder, The Narrative Intelligence Company</span></div><a class="btn ghostd" href="about.html">About us</a></div>
- </div>
+<section class="D D2" id="founder">
+ <div class="D-w D-q"><q>Founders arrive with tangled ideas. Our work is to turn that tangle into clear, structured thinking.</q>
+  <div class="D-who"><span>AA</span><p><b>Adebowale Adewole</b>Founder, The Narrative Intelligence Company</p><a class="H-b glass" href="about.html">About us <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></div>
 </section>
 
-<section class="band" id="explore">
- <div class="wrap">
-  <div class="head"><h2>Keep exploring</h2><p>Read, learn and see the work.</p></div>
-  <div class="tiles">
-   <a class="tile t1" href="editorials.html"><span>Editorials</span><b>The Narrative AI Gazette</b><em>Live AI news, plus long-form essays</em></a>
-   <a class="tile t2" href="vault.html"><span>Vault</span><b>A reading shelf</b><em>Statistics, finance and economics</em></a>
-   <a class="tile t3" href="track.html"><span>Support</span><b>Track a request</b><em>Follow your ticket from received to resolved</em></a>
+<section class="D" id="explore">
+ <div class="D-w">
+  <p class="D-k">Keep exploring</p><h2>Everything we make</h2>
+  <div class="D-grid4">
+   <a class="D-c sm" href="editorials.html"><h3>Editorials</h3><p>The Arc, One-Person Empire, Founder Notes and the live AI Gazette.</p></a>
+   <a class="D-c sm" href="projects.html"><h3>Projects</h3><p>Narrative at work across sport, food and storytelling brands.</p></a>
+   <a class="D-c sm" href="vault.html"><h3>Vault</h3><p>Five books on statistics, finance and economics.</p></a>
+   <a class="D-c sm" href="track.html"><h3>Track a request</h3><p>Follow your ticket from received to resolved.</p></a>
   </div>
  </div>
 </section>
 
-<section class="cta" id="start">
- <div class="wrap">
-  <h2>Have an idea that needs a story?</h2>
-  <p>Tell us what you&rsquo;re building. Every message gets a ticket number, so you can follow its progress.</p>
-  <div class="btns"><a class="btn light" href="contact.html#contact-form">Get in touch</a></div>
- </div>
+<section class="D D3" id="start">
+ <div class="D-w" style="text-align:center"><h2 style="font-size:clamp(34px,5.4vw,64px)">Have an idea that needs a story?</h2><p class="D-p">Tell us what you&rsquo;re building. Every message gets a ticket number, so you can follow its progress.</p>
+  <div class="H-btns" style="justify-content:center"><a class="H-b pink" href="contact.html#contact-form">Get in touch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
 </section>
 </main>
 
@@ -349,5 +378,5 @@ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.set
 navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 }
 </script>
-</body>
+<script>(function(){var h=document.getElementById('stars');if(!h)return;var n=innerWidth<700?60:130;for(var i=0;i<n;i++){var e=document.createElement('i'),z=Math.random()<.15?2:1;e.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*78+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.35+Math.random()*.65)+';animation-delay:'+(Math.random()*4)+'s;animation-duration:'+(3+Math.random()*4)+'s';h.appendChild(e)}})();</script></body>
 </html>
