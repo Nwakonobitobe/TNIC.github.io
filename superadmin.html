@@ -66,7 +66,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 </section>
 <section id="app" class="hide">
  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1 style="font-size:clamp(32px,4vw,44px)">Superadmin</h1>
-  <div class="tabs"><button class="sm" data-tab="ov">Overview</button><button class="sm alt" data-tab="tk">Tasks</button><button class="sm alt" data-tab="ac">Activity</button><button class="sm alt" data-tab="tm">Admins</button><button class="sm alt" id="out">Sign out</button></div></div>
+  <div class="tabs"><button class="sm" data-tab="ov">Overview</button><button class="sm alt" data-tab="tk">Tasks</button><button class="sm alt" data-tab="ac">Activity</button><button class="sm alt" data-tab="tm">Admins</button><button class="sm alt" data-tab="mb">Mailbox<span class="mb-badge" id="mbb" style="display:none"></span></button><button class="sm alt" id="out">Sign out</button></div></div>
  <p class="err" id="gerr" role="alert"></p>
  <div id="v-ov"><div class="cards" id="cards"></div></div>
  <div id="v-tk" class="hide">
@@ -77,10 +77,12 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
  <div id="v-tm" class="hide" style="margin-top:16px"><div class="card"><h2 style="font-size:28px">Admins</h2><div id="team" style="display:grid;gap:8px"></div>
   <form id="tf2" style="display:flex;gap:10px;flex-wrap:wrap" novalidate><input id="tem" type="email" placeholder="admin@email.com" aria-label="Admin email" style="max-width:320px"><button class="sm" type="submit">Add admin</button></form><p class="err" id="terr" role="alert"></p>
   <p class="muted" style="font-size:14px">After you add an email, that person opens the Staff Admin page, chooses Create an account with the same email and confirms it.</p></div></div>
+<div id="v-mb" class="hide"><div id="mbox"></div></div>
 </section>
 </main>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s)"></script>
+<script src="mailbox.js"></script>
 <script>
 (function(){
 var C=window.NIC_SUPABASE||{},sb,me='',mode='in',tab='ov',team=[],tickets=[],sel=null,timer=null;
@@ -113,12 +115,13 @@ function enter(s){
  me=(s.user.email||'').toLowerCase();
  sb.rpc('nic_is_owner').then(function(r){
   if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This page is for the superadmin only.';return}
-  $('who').textContent=me;show(true);go('ov');sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});
-  clearInterval(timer);timer=setInterval(function(){sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});refresh()},15000)})}
-$('out').onclick=function(){clearInterval(timer);setPres(false);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){show(false);$('ap').value=''})};
+  $('who').textContent=me;show(true);if(window.NICMail)NICMail.mount({sb:sb,me:me,container:$('mbox'),badge:$('mbb')});go('ov');sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});
+  clearInterval(timer);timer=setInterval(function(){sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});refresh();if(window.NICMail)NICMail.tick()},15000)})}
+$('out').onclick=function(){clearInterval(timer);setPres(false);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){me='';show(false);$('ap').value=''})};
 document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-tab'))}});
-function go(t){tab=t;['ov','tk','ac','tm'].forEach(function(k){$('v-'+k).classList.toggle('hide',k!==t)});
- document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('alt',b.getAttribute('data-tab')!==t)});refresh()}
+function go(t){tab=t;['ov','tk','ac','tm','mb'].forEach(function(k){$('v-'+k).classList.toggle('hide',k!==t)});
+ document.querySelectorAll('[data-tab]').forEach(function(b){b.classList.toggle('alt',b.getAttribute('data-tab')!==t)});if(window.NICMail)NICMail.show(t==='mb');refresh()}
+setInterval(function(){if(window.NICMail&&me&&tab==='mb')NICMail.tick()},6000);
 function refresh(){
  sb.rpc('owner_overview').then(function(r){
   if(r.error){$('gerr').textContent='Could not load data.';return}$('gerr').textContent='';team=r.data;

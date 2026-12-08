@@ -62,7 +62,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 </section>
 <section id="app" class="hide">
  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1 style="font-size:clamp(32px,4vw,44px)">Requests</h1>
-  <div class="tabs"><button class="sm" id="tabT">Tickets</button><button class="sm alt hide" id="tabM">Team</button><button class="sm alt" id="out">Sign out</button></div></div>
+  <div class="tabs"><button class="sm" id="tabT">Tickets</button><button class="sm alt hide" id="tabM">Team</button><button class="sm alt" id="tabX">Mailbox<span class="mb-badge" id="mbb" style="display:none"></span></button><button class="sm alt" id="out">Sign out</button></div></div>
  <div id="vT">
   <div class="stbar" id="stbar" role="status"></div>
   <div class="stats" id="stats" style="margin-top:16px"></div>
@@ -72,10 +72,12 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
  </div>
  <div id="vM" class="hide" style="margin-top:18px"><div class="card"><h2 style="font-size:28px">Team</h2><div id="team" style="display:grid;gap:8px"></div>
   <form id="tf2" style="display:flex;gap:10px;flex-wrap:wrap" novalidate><input id="tem" type="email" placeholder="colleague@email.com" aria-label="Staff email" style="max-width:320px"><select id="trole" aria-label="Role" style="max-width:140px"><option value="staff">Staff</option><option value="owner">Owner</option></select><button class="sm" type="submit">Add</button></form><p class="err" id="terr" role="alert"></p></div></div>
+<div id="vX" class="hide"><div id="mbox"></div></div>
 </section>
 </main>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s)"></script>
+<script src="mailbox.js"></script>
 <script>
 (function(){
 var C=window.NIC_SUPABASE||{},sb,me='',owner=false,tickets=[],sel=null,mode='in';
@@ -110,14 +112,15 @@ function enter(s){
  me=(s.user.email||'').toLowerCase();
  sb.rpc('nic_is_staff').then(function(r){
   if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This account does not have staff access.';return}
-  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');show(true);load();beat();clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load()},20000)})})}
+  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');show(true);tabTo('T');load();beat();if(window.NICMail)NICMail.mount({sb:sb,me:me,container:$('mbox'),badge:$('mbb')});clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load();if(window.NICMail)NICMail.tick()},20000)})})}
 function setPres(on){var p=$('pres');if(!p)return;p.className='pres'+(on?' on':'');p.lastChild.textContent=on?'Online':'Offline'}
 function leave(){try{if(window.__tok)fetch(C.url+'/rest/v1/rpc/staff_signoff',{method:'POST',keepalive:true,headers:{apikey:C.anonKey,Authorization:'Bearer '+window.__tok,'Content-Type':'application/json'},body:'{}'})}catch(e){}}
 window.addEventListener('pagehide',leave);
 function beat(){sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)})}
-$('out').onclick=function(){clearInterval(window.__hb);setPres(false);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){tickets=[];sel=null;show(false);$('ap').value=''})};
-$('tabT').onclick=function(){$('vT').classList.remove('hide');$('vM').classList.add('hide');$('tabT').classList.remove('alt');$('tabM').classList.add('alt')};
-$('tabM').onclick=function(){$('vM').classList.remove('hide');$('vT').classList.add('hide');$('tabM').classList.remove('alt');$('tabT').classList.add('alt');loadTeam()};
+$('out').onclick=function(){clearInterval(window.__hb);setPres(false);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){tickets=[];sel=null;me='';show(false);$('ap').value=''})};
+function tabTo(k){[['T','tabT'],['M','tabM'],['X','tabX']].forEach(function(x){$('v'+x[0]).classList.toggle('hide',x[0]!==k);$(x[1]).classList.toggle('alt',x[0]!==k)});if(window.NICMail)NICMail.show(k==='X');if(k==='M')loadTeam()}
+$('tabT').onclick=function(){tabTo('T')};$('tabM').onclick=function(){tabTo('M')};$('tabX').onclick=function(){tabTo('X')};
+setInterval(function(){if(window.NICMail&&me&&!$('vX').classList.contains('hide'))NICMail.tick()},6000);
 function load(){
  sb.from('tickets').select('*').order('created_at',{ascending:false}).limit(1000).then(function(r){
   if(r.error){$('lerr').textContent='Could not load tickets.';return}
