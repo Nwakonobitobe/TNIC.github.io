@@ -62,7 +62,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 </section>
 <section id="app" class="hide">
  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1 style="font-size:clamp(32px,4vw,44px)">Requests</h1>
-  <div class="tabs"><button class="sm" id="tabT">Tickets</button><button class="sm alt hide" id="tabM">Team</button><button class="sm alt" id="tabX">Mailbox<span class="mb-badge" id="mbb" style="display:none"></span></button><button class="sm alt" id="out">Sign out</button></div></div>
+  <div class="tabs"><button class="sm" id="tabT">Tickets</button><button class="sm alt hide" id="tabM">Team</button><button class="sm" id="msgSA" style="display:none">Message superadmin</button><button class="sm alt" id="tabX">Mailbox<span class="mb-badge" id="mbb" style="display:none"></span></button><button class="sm alt" id="out">Sign out</button></div></div>
  <div id="vT">
   <div class="stbar" id="stbar" role="status"></div>
   <div class="stats" id="stats" style="margin-top:16px"></div>
@@ -112,7 +112,7 @@ function enter(s){
  me=(s.user.email||'').toLowerCase();
  sb.rpc('nic_is_staff').then(function(r){
   if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This account does not have staff access.';return}
-  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');show(true);tabTo('T');load();beat();if(window.NICMail)NICMail.mount({sb:sb,me:me,role:owner?'owner':'staff',container:$('mbox'),badge:$('mbb')});clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load();if(window.NICMail)NICMail.tick()},20000)})})}
+  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');$('msgSA').style.display=owner?'none':'';show(true);tabTo('T');load();beat();if(window.NICMail)NICMail.mount({sb:sb,me:me,role:owner?'owner':'staff',container:$('mbox'),badge:$('mbb')});clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load();if(window.NICMail)NICMail.tick()},20000)})})}
 function setPres(on){var p=$('pres');if(!p)return;p.className='pres'+(on?' on':'');p.lastChild.textContent=on?'Online':'Offline'}
 function leave(){try{if(window.__tok)fetch(C.url+'/rest/v1/rpc/staff_signoff',{method:'POST',keepalive:true,headers:{apikey:C.anonKey,Authorization:'Bearer '+window.__tok,'Content-Type':'application/json'},body:'{}'})}catch(e){}}
 window.addEventListener('pagehide',leave);
@@ -120,6 +120,7 @@ function beat(){sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)})}
 $('out').onclick=function(){clearInterval(window.__hb);setPres(false);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){tickets=[];sel=null;me='';show(false);$('ap').value=''})};
 function tabTo(k){[['T','tabT'],['M','tabM'],['X','tabX']].forEach(function(x){$('v'+x[0]).classList.toggle('hide',x[0]!==k);$(x[1]).classList.toggle('alt',x[0]!==k)});if(window.NICMail)NICMail.show(k==='X');if(k==='M')loadTeam()}
 $('tabT').onclick=function(){tabTo('T')};$('tabM').onclick=function(){tabTo('M')};$('tabX').onclick=function(){tabTo('X')};
+$('msgSA').onclick=function(){tabTo('X');NICMail.openOwner('')};
 setInterval(function(){if(window.NICMail&&me&&!$('vX').classList.contains('hide'))NICMail.tick()},6000);
 function load(){
  sb.from('tickets').select('*').order('created_at',{ascending:false}).limit(1000).then(function(r){
@@ -171,6 +172,7 @@ function openT(id){
  var nl=el('label','','Internal notes (staff only)'),nt=el('textarea');nt.maxLength=5000;nt.value=t.internal_notes||'';nl.appendChild(nt);c.appendChild(nl);
  var nb=el('button','sm alt','Save notes');nb.onclick=function(){upd(t.id,{internal_notes:nt.value.trim()||null})};c.appendChild(nb);
  if(false){var db=el('button','sm danger','Delete ticket');db.onclick=function(){if(!confirm('Delete '+t.ticket_no+' permanently?'))return;sb.from('tickets').delete().eq('id',t.id).then(function(r){if(!r.error){sel=null;dv.textContent='';load()}})};c.appendChild(db)}
+ if(!owner){var ask=el('button','sm alt','Ask the superadmin about this ticket');ask.onclick=function(){tabTo('X');NICMail.openOwner('About '+t.ticket_no+' ('+t.subject+'): ')};c.appendChild(ask)}
  c.appendChild(el('h3','','Timeline'));var tlw=el('ol','tl');c.appendChild(tlw);tl(t.id,tlw);dv.appendChild(c)}
 function tl(id,ol){
  sb.from('ticket_updates').select('*').eq('ticket_id',id).order('created_at',{ascending:false}).order('id',{ascending:false}).then(function(r){

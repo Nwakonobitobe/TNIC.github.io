@@ -87,7 +87,13 @@ function loadThread(scroll){
   if(scroll||atBottom)p.msgs.scrollTop=p.msgs.scrollHeight;
   if(scroll)p.ta.focus();
   loadContacts()})}
+function openOwner(prefill){
+ var go=function(){var o=contacts.filter(function(c){return c.role==='owner'})[0];
+  if(!o){root._p.er.textContent='There is no superadmin to message yet.';return}
+  withE=o.email;lastSig='';root._p.w.classList.add('open');drawContacts();loadThread(true);
+  if(prefill){root._p.ta.value=prefill;setTimeout(function(){var t=root._p.ta;t.focus();t.setSelectionRange(t.value.length,t.value.length)},50)}};
+ if(contacts.length)go();else loadContacts().then(go)}
 function tick(){loadContacts();if(visible&&withE)loadThread(false)}
 function show(v){visible=v;if(v){drawContacts();loadContacts();if(withE)loadThread(true)}}
-window.NICMail={mount:mount,tick:tick,show:show};
+window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner};
 })();
