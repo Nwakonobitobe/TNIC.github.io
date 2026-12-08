@@ -19,6 +19,7 @@ var css='.mb{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);bo
 '.mb-m time{display:block;font-size:11px;opacity:.75;margin-top:4px}'+
 '.mb-day{align-self:center;font-size:12px;color:var(--soft,#5c5c5c);background:#f5f2ec;border-radius:999px;padding:2px 12px}'+
 '.mb-form{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line,#e4ded4);align-items:flex-end}.mb-form textarea{min-height:48px;max-height:180px;flex:1}'+
+'.mb-g{padding:10px 18px 6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#8f6d2c;background:#f5f2ec;border-bottom:1px solid var(--line,#e4ded4)}.mb-c.self{cursor:default;opacity:.75}.mb-c.self:hover{background:transparent}'+
 '.mb-empty{margin:auto;color:var(--soft,#5c5c5c);text-align:center;padding:40px 20px}'+
 '.mb-badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#c62828;color:#fff;font-size:12px;line-height:20px;text-align:center}'+
 '@media(max-width:760px){.mb{grid-template-columns:1fr}.mb.open .mb-side{display:none}.mb:not(.open) .mb-main{display:none}.mb-back{display:inline-flex}.mb-side{border-right:0}}';
@@ -29,10 +30,10 @@ function tm(s){return new Date(s).toLocaleTimeString('en-GB',{hour:'2-digit',min
 function dy(s){return new Date(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
 function roleName(r){return r==='owner'?'Superadmin':'Admin'}
 
-var sb,me,root,badge,visible=false,contacts=[],withE=null,lastSig='';
+var sb,me,myRole='staff',root,badge,visible=false,contacts=[],withE=null,lastSig='';
 
 function mount(o){
- sb=o.sb;me=o.me;root=o.container;badge=o.badge;root.textContent='';
+ sb=o.sb;me=o.me;myRole=o.role||'staff';root=o.container;badge=o.badge;root.textContent='';
  var w=el('div','mb');
  var side=el('div','mb-side');side.appendChild(el('div','mb-h','Mailbox'));var list=el('div','mb-list');side.appendChild(list);w.appendChild(side);
  var main=el('div','mb-main');var top=el('div','mb-top');var msgs=el('div','mb-msgs');
@@ -53,15 +54,21 @@ function loadContacts(){
   var tot=contacts.reduce(function(a,c){return a+(c.unread||0)},0);setBadge(tot);if(visible)drawContacts()})}
 function drawContacts(){
  var l=root._p.list;l.textContent='';
- if(!contacts.length){l.appendChild(el('p','mb-empty','No one else is on the team yet.'));return}
- contacts.forEach(function(c){
-  var b=el('button','mb-c'+(c.email===withE?' on':''));b.type='button';
-  b.appendChild(el('span','dot'+(c.online?' on':'')));
-  var nm=el('b','',c.email);var rl=el('span','mb-role',roleName(c.role));nm.appendChild(rl);b.appendChild(nm);
-  if(c.unread)b.appendChild(el('span','n',c.unread));else b.appendChild(el('span'));
-  b.appendChild(el('small','',c.last_body?(c.last_from_me?'You: ':'')+c.last_body:(c.online?'Online':'Offline')));
-  b.title=c.online?'Online':'Offline';
-  b.onclick=function(){withE=c.email;lastSig='';root._p.w.classList.add('open');loadThread(true);drawContacts()};l.appendChild(b)})}
+ var all=contacts.slice();all.push({email:me,role:myRole,online:true,self:true});
+ [['owner','Superadmin'],['staff','Admins']].forEach(function(g){
+  var rows=all.filter(function(c){return (c.role==='owner')===(g[0]==='owner')});
+  l.appendChild(el('div','mb-g',g[1]));
+  if(!rows.length){l.appendChild(el('p','mb-empty',g[0]==='owner'?'No superadmin yet.':'No admins yet.'));return}
+  rows.forEach(function(c){
+   var b=el('button','mb-c'+(c.self?' self':'')+(c.email===withE?' on':''));b.type='button';
+   b.appendChild(el('span','dot'+(c.online?' on':'')));
+   var nm=el('b','',c.email+(c.self?' (you)':''));b.appendChild(nm);
+   if(c.unread)b.appendChild(el('span','n',c.unread));else b.appendChild(el('span'));
+   b.appendChild(el('small','',c.self?'Signed in':c.last_body?(c.last_from_me?'You: ':'')+c.last_body:(c.online?'Online':'Offline')));
+   b.title=c.self?'This is you':(c.online?'Online':'Offline');
+   if(c.self)b.disabled=true;
+   else b.onclick=function(){withE=c.email;lastSig='';root._p.w.classList.add('open');loadThread(true);drawContacts()};
+   l.appendChild(b)})})}
 function loadThread(scroll){
  if(!withE)return;var p=root._p,c=contacts.filter(function(x){return x.email===withE})[0]||{email:withE,role:'staff'};
  p.top.textContent='';var bk=el('button','sm alt mb-back','← Back');bk.type='button';bk.onclick=function(){withE=null;root._p.w.classList.remove('open');drawEmpty();drawContacts()};p.top.appendChild(bk);

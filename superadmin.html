@@ -115,7 +115,7 @@ function enter(s){
  me=(s.user.email||'').toLowerCase();
  sb.rpc('nic_is_owner').then(function(r){
   if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This page is for the superadmin only.';return}
-  $('who').textContent=me;show(true);if(window.NICMail)NICMail.mount({sb:sb,me:me,container:$('mbox'),badge:$('mbb')});go('ov');sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});
+  $('who').textContent=me;show(true);if(window.NICMail)NICMail.mount({sb:sb,me:me,role:'owner',container:$('mbox'),badge:$('mbb')});go('ov');sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});
   clearInterval(timer);timer=setInterval(function(){sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});refresh();if(window.NICMail)NICMail.tick()},15000)})}
 $('out').onclick=function(){clearInterval(timer);setPres(false);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){me='';show(false);$('ap').value=''})};
 document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-tab'))}});

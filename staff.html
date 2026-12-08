@@ -112,7 +112,7 @@ function enter(s){
  me=(s.user.email||'').toLowerCase();
  sb.rpc('nic_is_staff').then(function(r){
   if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This account does not have staff access.';return}
-  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');show(true);tabTo('T');load();beat();if(window.NICMail)NICMail.mount({sb:sb,me:me,container:$('mbox'),badge:$('mbb')});clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load();if(window.NICMail)NICMail.tick()},20000)})})}
+  sb.rpc('nic_is_owner').then(function(o){owner=!!o.data;$('who').textContent=me;$('tabM').classList.add('hide');show(true);tabTo('T');load();beat();if(window.NICMail)NICMail.mount({sb:sb,me:me,role:owner?'owner':'staff',container:$('mbox'),badge:$('mbb')});clearInterval(window.__hb);window.__hb=setInterval(function(){beat();load();if(window.NICMail)NICMail.tick()},20000)})})}
 function setPres(on){var p=$('pres');if(!p)return;p.className='pres'+(on?' on':'');p.lastChild.textContent=on?'Online':'Offline'}
 function leave(){try{if(window.__tok)fetch(C.url+'/rest/v1/rpc/staff_signoff',{method:'POST',keepalive:true,headers:{apikey:C.anonKey,Authorization:'Bearer '+window.__tok,'Content-Type':'application/json'},body:'{}'})}catch(e){}}
 window.addEventListener('pagehide',leave);
