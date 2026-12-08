@@ -62,9 +62,11 @@ f.addEventListener('submit',function(e){
   if(!x.j){err.textContent='We could not find a ticket with those details. Check the number and email.';return}
   var t=x.j;document.getElementById('rno').textContent=t.ticket_no;
   var st=document.getElementById('rst');st.textContent=L[t.status]||t.status;st.className='pill s-'+t.status;
-  document.getElementById('rsub').textContent=t.subject+' · last updated '+d(t.updated_at);
+  var ups=(t.updates||[]).filter(function(u){return u.kind==='created'||u.kind==='note'||(u.kind==='status'&&L[u.status])});
+  var last=ups.length?ups[ups.length-1].at:t.created_at;
+  document.getElementById('rsub').textContent=t.subject+' · last updated '+d(last);
   var ol=document.getElementById('rtl');ol.textContent='';
-  t.updates.slice().reverse().forEach(function(u){
+  ups.slice().reverse().forEach(function(u){
    var li=document.createElement('li'),b=document.createElement('strong'),w=document.createElement('div');
    b.textContent=u.kind==='note'?'Message from our team':u.kind==='created'?'Request received':'Status: '+(L[u.status]||u.status);
    w.className='when';w.textContent=d(u.at);li.appendChild(b);li.appendChild(w);
