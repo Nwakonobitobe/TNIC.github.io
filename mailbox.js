@@ -93,6 +93,7 @@ function mount(o){
  f.addEventListener('submit',function(e){e.preventDefault();var v=ta.value.trim();if(!withE||!v)return;sbtn.disabled=true;
   sb.rpc('mail_send',{p_to:withE,p_body:v}).then(function(r){if(r.error){er.textContent=r.error.message||'Could not send.';sbtn.disabled=false;return}er.textContent='';ta.value='';grow();loadThread(true);loadContacts()})});
  withE=null;drawEmpty();tick();
+ sb.rpc('nic_is_owner').then(function(r){if(!r.error){var nr=r.data?'owner':'staff';if(nr!==myRole){myRole=nr;hp.lastChild.textContent=myRole==='owner'?'Private messages with your admins':'Private messages with the superadmin';if(visible)drawContacts();if(!withE)drawEmpty()}}});
 }
 function emptyBox(h,t){var e=el('div','mb-empty'),b=el('div','mb-big');b.appendChild(ic('mail'));e.appendChild(b);e.appendChild(el('h3','',h));e.appendChild(el('p','',t));return e}
 function drawEmpty(){var p=root._p;p.top.style.display='none';p.msgs.textContent='';p.f.style.display='none';
