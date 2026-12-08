@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Superadmin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%279%27%20fill%3D%27%23a9502f%27/%3E%3Cg%20transform%3D%27translate%284%204%29%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3.5%208l4.5%204%204-6.5%204%206.5%204.5-4-1.8%2010H5.3z%27/%3E%3Cpath%20d%3D%27M5.5%2021h13%27/%3E%3C/g%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>.pres{display:inline-flex;align-items:center;gap:7px;font:600 13px 'IBM Plex Sans',sans-serif;font-style:normal;margin-right:12px;padding:4px 12px;border-radius:999px;background:#fdecea;color:#c62828}.pres i{width:10px;height:10px;border-radius:50%;background:#c62828}.pres.on{background:#e6f4ea;color:#1e6b36}.pres.on i{background:#2e9e4f;box-shadow:0 0 0 3px #bfe5c9}
 :root{--ink:#232323;--soft:#5c5c5c;--line:#e4ded4;--field:#f5f2ec;--terra:#a9502f;--gold:#c9a05a;--bad:#b3261e}
@@ -53,8 +54,8 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 .int{background:#faf7f0;border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 8px 8px 0;white-space:pre-wrap}
 .tr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 </style>
-<link rel="stylesheet" href="admin-ui.css?v=2"></head><body>
-<div class="brand"><span>The Narrative Intelligence Company</span><span style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pres" id="pres"><i></i><b>Offline</b></span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></span></div>
+<link rel="stylesheet" href="admin-ui.css?v=4"></head><body>
+<div class="brand"><span><span class="bl"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.5 4 4-6.5 4 6.5 4.5-4-1.8 10H5.3z"/><path d="M5.5 21h13"/></svg></span></span><span class="bn">The Narrative Intelligence Company<small>Superadmin</small></span></span><span style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pres" id="pres"><i></i><b>Offline</b></span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></span></div>
 <main>
 <section id="auth" class="au">
  <div class="au-art" aria-hidden="true">
@@ -77,7 +78,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
  </div>
 </section>
 <section id="app" class="hide">
- <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center"><h1 style="font-size:clamp(32px,4vw,44px)">Superadmin</h1>
+ <div class="dh" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><div class="dh-t"><span class="dh-i"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.5 4 4-6.5 4 6.5 4.5-4-1.8 10H5.3z"/><path d="M5.5 21h13"/></svg></span></span><div><h1 style="font-size:clamp(32px,4vw,44px)">Superadmin</h1><p>Assign work, follow your admins and keep everyone in sync.</p></div></div>
   <div class="tabs"><button class="sm" data-tab="ov">Overview</button><button class="sm alt" data-tab="tk">Tasks</button><button class="sm alt" data-tab="ac">Activity</button><button class="sm alt" data-tab="tm">Admins</button><button class="sm alt" data-tab="mb">Mailbox<span class="mb-badge" id="mbb" style="display:none"></span></button><button class="sm alt" id="out">Sign out</button></div></div>
  <p class="err" id="gerr" role="alert"></p>
  <div id="v-ov"><div class="cards" id="cards"></div></div>
@@ -127,7 +128,7 @@ function enter(s){
  me=(s.user.email||'').toLowerCase();
  sb.rpc('nic_is_owner').then(function(r){
   if(r.error||!r.data){sb.auth.signOut();show(false);setMode('in');$('aerr').textContent='This page is for the superadmin only.';return}
-  $('who').textContent=me;show(true);if(window.NICMail)NICMail.mount({sb:sb,me:me,role:'owner',container:$('mbox'),badge:$('mbb')});go('ov');sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});
+  $('who').textContent=me;$('who').setAttribute('data-i',(me[0]||'?').toUpperCase()+((me.split('@')[0].replace(/[^a-z]/gi,'')[1])||'').toUpperCase());show(true);if(window.NICMail)NICMail.mount({sb:sb,me:me,role:'owner',container:$('mbox'),badge:$('mbb')});go('ov');sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});
   clearInterval(timer);timer=setInterval(function(){sb.rpc('staff_heartbeat').then(function(r){setPres(!r.error)});refresh();if(window.NICMail)NICMail.tick()},15000)})}
 $('out').onclick=function(){clearInterval(timer);setPres(false);sb.rpc('staff_signoff').then(function(){return sb.auth.signOut()}).then(function(){me='';show(false);$('ap').value=''})};
 document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){go(b.getAttribute('data-tab'))}});
@@ -152,7 +153,7 @@ function drawOv(){
  var c=$('cards');c.textContent='';
  team.forEach(function(a){
   var b=el('button','ac');b.onclick=function(){$('fa').value=a.email;go('tk')};
-  b.appendChild(el('div','em',a.email+(a.role==='owner'?'  ·  superadmin':'')));
+  var hh=el('div','ac-h'),av=el('span','ac-av'+(a.role==='owner'?' owner':''),(a.email[0]+(a.email.split('@')[0].replace(/[^a-z]/gi,'')[1]||'')).toUpperCase());hh.appendChild(av);var tx=el('div');tx.appendChild(el('div','em',a.email));tx.appendChild(el('span','rl'+(a.role==='owner'?' owner':''),a.role==='owner'?'Superadmin':'Admin'));hh.appendChild(tx);b.appendChild(hh);
   var p=el('div','prs'),dt=el('span','dot'+(a.online?' on':(a.account_created&&a.email_confirmed?' off':'')));p.appendChild(dt);p.appendChild(el('span','',a.online?'Online':!a.account_created?'No account yet':!a.email_confirmed?'Awaiting email confirmation':'Offline · last seen '+ago(a.last_seen)));b.appendChild(p);
   var l=liveOf(a),lv=el('div','live '+l[0],l[1]);if(l[2])lv.appendChild(el('small','',l[2]));b.appendChild(lv);
   var n=el('div','cnt');[['pending','Waiting'],['working','Working'],['suspended','Suspended'],['done','Done']].forEach(function(x){var s=el('span');s.appendChild(el('b','',a[x[0]]));s.appendChild(document.createTextNode(x[1]));n.appendChild(s)});b.appendChild(n);
