@@ -191,6 +191,47 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 #top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#232323;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:30;display:grid;place-items:center}
 #top.show{opacity:1;transform:none;pointer-events:auto}
 #top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.R{background:radial-gradient(700px 420px at 0 0,#f7f2cf 0,transparent 60%),radial-gradient(800px 500px at 100% 100%,#d6e8f7 0,transparent 60%),linear-gradient(135deg,#f1f9f5,#eaf5f9);padding:clamp(40px,6vw,84px) max(5vw,16px) clamp(28px,4vw,48px);color:#101b2b;overflow:hidden}
+.R-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.R h1{font-family:'IBM Plex Sans',system-ui,sans-serif;font-weight:700;font-size:clamp(32px,4.6vw,58px);line-height:1.1;letter-spacing:-.015em;margin:0 0 22px;color:#0b1624}.R h1 em{font-style:normal;color:#1f3a5a}
+.R-txt p{margin:0;font-size:clamp(16px,1.6vw,18.5px);color:#33445a;max-width:46ch}
+.R-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,3.4vw,34px)}
+.R-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 30px;border-radius:4px;font-weight:600;font-size:15.5px;text-decoration:none;color:#fff;border:2px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.R-b.navy{background:#1f3350}.R-b.green{background:#0f8a56}.R-b.line{background:transparent;color:#1f3350;border-color:#1f3350}
+.R-b:hover,.R-b:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px -12px rgba(15,40,70,.55)}.R-b:focus-visible{outline:3px solid #1f3350;outline-offset:3px}
+.R-vis{position:relative;padding:34px 0 84px}
+.R-card{background:#fff;border-radius:14px;box-shadow:0 22px 50px -22px rgba(30,60,100,.35),0 0 0 1px rgba(30,60,100,.06)}
+.R-main{padding:18px 20px 12px;margin-left:clamp(20px,6%,70px)}.R-chart{width:100%;height:auto;display:block}
+.R-skel{display:flex;gap:8px;margin-bottom:10px}.R-skel i{display:block;height:12px;width:84px;border-radius:8px;background:#e7ebf0}.R-skel i+i{width:44px}
+.R-mini{position:absolute;left:0;top:0;width:clamp(120px,28%,170px);padding:12px 12px 8px}.R-mini svg{width:100%;height:auto;display:block}.R-mini span{font-size:10px;color:#8b97a6}
+.R-line{position:absolute;right:-2%;bottom:0;width:clamp(150px,34%,210px);padding:10px 12px 8px}.R-line svg{width:100%;height:auto;display:block}.R-line p{margin:4px 0 0;font-size:10.5px;color:#5c6b7d;display:flex;align-items:center;gap:6px}.R-line b{width:8px;height:8px;border-radius:50%;background:#9b6bd6;display:inline-block}.R-line b.o{background:#f2994a;margin-left:6px}
+.bar{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:rb .9s cubic-bezier(.3,.9,.3,1) forwards}@keyframes rb{to{transform:scaleY(1)}}
+.rl{stroke-dasharray:900;stroke-dashoffset:900;animation:rd 2s ease .5s forwards}@keyframes rd{to{stroke-dashoffset:0}}
+.R-built{max-width:1240px;margin:clamp(30px,5vw,60px) auto 0;text-align:center}.R-built>p{margin:0 0 16px;font-weight:600;color:#0b1624;font-size:16px}
+.R-built ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px clamp(20px,3.6vw,48px);justify-content:center;align-items:center}
+.R-built a{text-decoration:none;color:#5d6e84;font-size:clamp(18px,2.2vw,26px);opacity:.85;transition:color .2s,opacity .2s}.R-built a:hover,.R-built a:focus-visible{color:#0f8a56;opacity:1}.R-built a:focus-visible{outline:3px solid #1f3350;outline-offset:3px}
+.w1{font-family:'IBM Plex Sans',sans-serif;font-weight:700;letter-spacing:-.01em}.w2{font-family:'IBM Plex Sans',sans-serif;font-weight:500;color:#33669a!important}.w3{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(24px,3vw,34px)!important}.w4{font-family:'IBM Plex Sans',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(15px,1.8vw,20px)!important}.w5{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:.02em}.w6{font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-style:italic}
+.D{background:#fff;color:#101b2b;padding:clamp(48px,7vw,100px) max(5vw,16px);border-top:1px solid #e3ebf1}.D2{background:#1f3350;color:#fff;border-top:0}.D3{background:linear-gradient(135deg,#f1f9f5,#e3f1f9)}
+.D-w{max-width:1240px;margin:0 auto}.D-k{margin:0 0 8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#0f8a56}
+.D h2{font-family:'IBM Plex Sans',sans-serif;font-size:clamp(28px,4.2vw,48px);line-height:1.1;margin:0 0 28px;color:#0b1624;font-weight:700;letter-spacing:-.01em}.D-p{margin:0 auto 4px;max-width:52ch;color:#33445a;font-size:18px}
+.D-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}.D-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.D-c{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:14px;text-decoration:none;color:#101b2b;background:#fff;border:1px solid #dfe8ef;box-shadow:0 14px 34px -24px rgba(30,60,100,.45);transition:transform .25s,border-color .25s,box-shadow .25s}
+.D-c:hover,.D-c:focus-visible{transform:translateY(-4px);border-color:#0f8a56;box-shadow:0 22px 44px -24px rgba(15,100,80,.5)}.D-c:focus-visible{outline:3px solid #1f3350;outline-offset:3px}
+.D-n{font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:700;color:#fff;background:#1f3350;border-radius:999px;padding:4px 12px;align-self:flex-start}.D-c h3{font-family:'IBM Plex Sans',sans-serif;font-size:23px;margin:0;color:#0b1624;font-weight:700}.D-c p{margin:0;color:#46586e;font-size:16px}.D-c em{font-style:normal;margin-top:auto;padding-top:8px;font-weight:600;color:#0f8a56}.D-c.sm{min-height:140px}
+.D-q{max-width:980px}.D-q q{display:block;font-family:'IBM Plex Sans',sans-serif;font-weight:600;font-size:clamp(24px,3.6vw,42px);line-height:1.2;color:#fff;quotes:"\201C" "\201D"}
+.D-who{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}.D-who>span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#f2b632;font-family:'IBM Plex Sans',sans-serif;font-size:20px;font-weight:700;color:#1f3350}
+.D-who p{margin:0;color:#b9c8d9;font-size:14.5px}.D-who b{display:block;color:#fff;font-size:16px}.D-who .R-b{margin-left:auto}.D2 .R-b.line{color:#fff;border-color:#fff}
+@media(max-width:900px){.R-in{grid-template-columns:1fr}.R-vis{padding-top:46px}}
+@media(max-width:600px){.D-who .R-b{margin-left:0}.R-main{margin-left:0}.R-mini{width:110px}.R-line{right:0}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none;transform:none}.rl{animation:none;stroke-dashoffset:0}}
+
+.A-founder{padding:22px 24px 20px;max-width:440px}.A-row{display:flex;align-items:center;gap:14px;margin:8px 0 12px}.A-av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#1f3350;color:#fff;font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:22px;flex:none}
+.A-row b{display:block;font-size:19px;color:#0b1624}.A-row span:not(.A-av){color:#6b7a8c;font-size:14px}.A-founder p{margin:0 0 14px;color:#46586e;font-size:15.5px}
+.A-li{display:inline-flex;font-weight:600;color:#0f8a56;text-decoration:none}.A-li:hover{text-decoration:underline}
+.A-loc{top:auto!important;bottom:4px;display:flex;flex-direction:column;gap:2px;width:auto!important;min-width:130px}.A-loc svg{width:22px;height:22px;fill:none;stroke:#0f8a56;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}.A-loc b{font-size:15px}.A-loc span{font-size:12px!important;color:#6b7a8c}
+.A-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.A-chips li{padding:9px 18px;border-radius:999px;background:#fff;border:1px solid #d6e3ea;color:#1f3350;font-weight:500;font-size:15px}
+.R-b.sm{min-height:42px;padding:0 20px;font-size:14.5px;align-self:flex-start;margin-top:auto}
+.R-line p{font-size:11px}.R-line b{background:#0f8a56}
 </style>
 </head>
 <body>
@@ -216,34 +257,48 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 </header>
 
 <main>
-<section class="band" id="home" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:clamp(48px,7vw,96px) 28px">
- <h1 style="font-size:clamp(38px,5vw,58px);font-style:italic;margin:0">About us</h1>
- <p style="margin:0;max-width:56ch;color:var(--soft);font-size:18px">The Narrative Intelligence Company builds narrative intelligence tools for African founders, helping them find the story inside their idea and tell it with clarity.</p>
- <div class="btns" style="justify-content:center"><a class="btn" href="#story">Our story</a></div>
- <a class="mouse" href="#story" aria-label="Scroll to our story"><span class="wheel"></span></a>
-</section>
-
-<section class="band alt-bg" id="story">
- <div class="wrap abt">
-  <div><h2>What we do</h2><p>We work with founders, incubators and partners at the earliest stages, when an idea is still taking shape. Our tools turn raw thinking into clear, structured analysis grounded in the realities of building in Nigeria and across Africa.</p></div>
-  <div><h2>Why narrative</h2><p>Every venture is a story before it is a business. When founders can see that story clearly, they make sharper decisions and earn the trust of customers, investors and teams.</p></div>
-  <div><h2>Where we are</h2><p>We are based in Lagos, Nigeria, at 5 Oyinkan Abayomi Dr, Ikoyi.</p></div>
+<section class="R" id="home">
+ <div class="R-in">
+  <div class="R-txt">
+   <h1>We help founders find the story inside their idea and <em>tell it with clarity</em></h1>
+   <p>The Narrative Intelligence Company builds narrative intelligence tools for African founders, from our home in Lagos, Nigeria.</p>
+   <div class="R-btns"><a class="R-b navy" href="#story">Our story</a><a class="R-b green" href="contact.html#contact-form">Get in touch</a></div>
+  </div>
+  <div class="R-vis">
+   <div class="R-card R-main A-founder"><div class="R-skel"><i></i><i></i></div>
+    <div class="A-row"><span class="A-av" aria-hidden="true">AA</span><div><b>Adebowale Adewole</b><span>Founder</span></div></div>
+    <p>A writer working across business writing and long-form narrative nonfiction, building tools that give founders clarity.</p>
+    <a class="A-li" href="https://www.linkedin.com/in/adebowale-adewole-88b140256/" target="_blank" rel="noopener">View LinkedIn &rarr;</a>
+   </div>
+   <div class="R-card R-mini A-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><b>Lagos</b><span>Ikoyi, Nigeria</span></div>
+   <div class="R-card R-line"><svg viewBox="0 0 200 60" role="img" aria-label="A tangled line becoming straight"><path class="rl" d="M6 30 C 20 6, 34 54, 50 30 S 78 8, 92 30 S 112 46, 126 30 S 146 30, 196 30" fill="none" stroke="#0f8a56" stroke-width="2.6" stroke-linecap="round"/></svg><p><b></b>Tangled idea &rarr; clear story</p></div>
+  </div>
+ </div>
+ <div class="R-built"><p>Who we work with</p>
+  <ul class="A-chips"><li>Idea-stage founders</li><li>Pre-seed startups</li><li>Incubators</li><li>Programme partners</li><li>Across Nigeria and Africa</li></ul>
  </div>
 </section>
 
-<section class="band" id="team">
- <div class="wrap">
-  <div class="head"><h2>Founder</h2><p>The person behind the company.</p></div>
-  <div class="card" style="max-width:640px"><span class="tag">Founder</span><h3>Adebowale Adewole</h3><p>Founder of The Narrative Intelligence Company and a writer working across business writing and long-form narrative nonfiction.</p><a class="more" href="https://www.linkedin.com/in/adebowale-adewole-88b140256/" target="_blank" rel="noopener">LinkedIn &rarr;</a></div>
+<section class="D" id="story">
+ <div class="D-w">
+  <p class="D-k">Our story</p><h2>Every venture is a story first</h2>
+  <div class="D-grid3">
+   <div class="D-c"><span class="D-n">01</span><h3>What we do</h3><p>We work with founders, incubators and partners at the earliest stages, when an idea is still taking shape. Our tools turn raw thinking into clear, structured analysis grounded in the realities of building in Nigeria and across Africa.</p></div>
+   <div class="D-c"><span class="D-n">02</span><h3>Why narrative</h3><p>Every venture is a story before it is a business. When founders can see that story clearly, they make sharper decisions and earn the trust of customers, investors and teams.</p></div>
+   <div class="D-c"><span class="D-n">03</span><h3>Where we are</h3><p>We are based in Lagos, Nigeria, at 5 Oyinkan Abayomi Dr, Ikoyi.</p><a class="R-b line sm" href="contact.html">Contact us</a></div>
+  </div>
  </div>
 </section>
 
-<section class="band alt-bg" id="reach">
- <div class="wrap" style="text-align:center">
-  <h2 style="font-size:clamp(30px,4vw,42px)">Want to work with us?</h2>
-  <p style="color:var(--soft);margin:0 auto 20px;max-width:52ch">Tell us what you're building.</p>
-  <a class="btn" href="contact.html#contact-form">Get in touch</a>
- </div>
+<section class="D D2" id="team">
+ <div class="D-w D-q"><p class="D-k" style="color:#f2b632">Founder</p>
+  <q>Founders arrive with tangled ideas. Our work is to turn that tangle into clear, structured thinking.</q>
+  <div class="D-who"><span>AA</span><p><b>Adebowale Adewole</b>Founder of The Narrative Intelligence Company and a writer working across business writing and long-form narrative nonfiction.</p><a class="R-b line" href="https://www.linkedin.com/in/adebowale-adewole-88b140256/" target="_blank" rel="noopener">LinkedIn</a></div></div>
+</section>
+
+<section class="D D3" id="reach">
+ <div class="D-w" style="text-align:center"><h2 style="font-size:clamp(30px,4.4vw,52px)">Want to work with us?</h2><p class="D-p">Tell us what you&rsquo;re building.</p>
+  <div class="R-btns" style="justify-content:center"><a class="R-b green" href="contact.html#contact-form">Get in touch</a><a class="R-b navy" href="products.html">Explore products</a></div></div>
 </section>
 </main>
 
