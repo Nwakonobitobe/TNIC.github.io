@@ -288,6 +288,48 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .ac2-src{margin:26px 0 0;font-size:13px;color:#8a8177}
 @media(max-width:980px){.ac2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ac2.wide{flex-direction:column}.ac2.wide .ac2-ph{aspect-ratio:16/9;min-height:0;flex:none}}
 @media(max-width:620px){.ac2-grid{grid-template-columns:1fr}.ac2.wide{grid-column:auto}.ac2.wide h3{font-size:24px}}
+.vd{background:radial-gradient(900px 420px at 100% 0,rgba(169,80,47,.35),transparent 60%),linear-gradient(160deg,#1d1612,#2a1d16);color:#f6efe6;padding:clamp(56px,8vw,96px) max(5vw,16px)}
+.vd h2{color:#fff;margin:0;font-size:clamp(32px,4.4vw,48px)}
+.vd-k{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e7a37f}
+.vd-live{width:8px;height:8px;border-radius:50%;background:#ff5a3c;box-shadow:0 0 0 0 rgba(255,90,60,.6);animation:vdp 1.8s infinite}@keyframes vdp{70%{box-shadow:0 0 0 9px rgba(255,90,60,0)}}
+.vd-sub{margin:10px 0 0;color:#cdbfb1;max-width:60ch}
+.vd-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 26px}
+.vd-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#eadfd3;font:500 15px 'IBM Plex Sans',sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.vd-tabs button:hover{background:rgba(255,255,255,.1)}
+.vd-tabs button[aria-selected=true]{background:#fff;color:#2a1d16;border-color:#fff}
+.vd-tabs button:focus-visible{outline:3px solid #e7a37f;outline-offset:2px}
+.vd-tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.vc{display:flex;flex-direction:column;gap:10px;text-align:left;background:none;border:0;padding:0;color:inherit;cursor:pointer;font:inherit}
+.vc.big{grid-column:span 2;grid-row:span 2}
+.vc-th{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#3a2a20;box-shadow:0 18px 36px -24px rgba(0,0,0,.8)}
+.vc-th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s,filter .3s}
+.vc:hover .vc-th img{transform:scale(1.05);filter:brightness(.8)}
+.vc-pl{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#a9502f;box-shadow:0 10px 24px -8px rgba(0,0,0,.6);transition:transform .2s}
+.vc.big .vc-pl{width:78px;height:78px;margin:-39px 0 0 -39px}
+.vc:hover .vc-pl{transform:scale(1.1)}
+.vc-pl svg{width:24px;height:24px;margin-left:4px;fill:currentColor}
+.vc-cat{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(20,14,10,.72);color:#fff;font:600 11.5px 'IBM Plex Sans',sans-serif;letter-spacing:.04em;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.vc h3{margin:0;color:#fff;font-size:18px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vc.big h3{font-size:clamp(24px,2.6vw,32px);-webkit-line-clamp:3}
+.vc-m{display:flex;gap:8px;flex-wrap:wrap;font:500 13px 'IBM Plex Sans',sans-serif;color:#bfae9e}.vc-m b{color:#e7a37f;font-weight:600}
+.vc:focus-visible{outline:3px solid #e7a37f;outline-offset:6px;border-radius:16px}
+.vc.sk{min-height:180px;border-radius:16px;background:linear-gradient(90deg,#33241b 0,#3f2d22 50%,#33241b 100%);background-size:200% 100%;animation:sk 1.4s infinite}.vc.sk.big{min-height:380px}
+.vd-msg{grid-column:1/-1;color:#cdbfb1;text-align:center;padding:40px 10px}
+.vd-msg button{margin-top:12px}
+.vd-src{margin:26px 0 0;font-size:13px;color:#a8988a}
+.vm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px}
+.vm[hidden]{display:none}
+.vm-bg{position:absolute;inset:0;background:rgba(10,7,5,.82);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.vm-box{position:relative;width:min(1040px,100%);background:#120d0a;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
+.vm-top{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 20px;color:#fff}
+.vm-top p{margin:0;flex:1;font:600 15px 'IBM Plex Sans',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vm-x{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer}.vm-x:hover{background:rgba(255,255,255,.2)}
+.vm-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.vm-fr{aspect-ratio:16/9;background:#000}.vm-fr iframe{width:100%;height:100%;border:0;display:block}
+.vm-yt{display:block;padding:12px 20px;color:#e7a37f;font:500 14px 'IBM Plex Sans',sans-serif;text-decoration:none}.vm-yt:hover{text-decoration:underline}
+@media(max-width:980px){.vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.vd-grid{grid-template-columns:1fr}.vc.big{grid-column:auto;grid-row:auto}.vd-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:0 4px 4px}.vd-tabs button{flex:none}}
 </style>
 </head>
 <body>
@@ -325,6 +367,25 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
   <div class="gz-foot"><span>Headlines link to their original publishers.</span></div>
  </div>
 </section>
+
+<section class="vd" id="watch" aria-labelledby="vd-h">
+ <div class="wrap">
+  <div class="vd-head">
+   <div><p class="vd-k"><span class="vd-live" aria-hidden="true"></span>Watch</p><h2 id="vd-h">Videos on AI and building</h2><p class="vd-sub">Interviews, founder discussions, AI explainers and short documentaries, updated from the channels below.</p></div>
+  </div>
+  <div class="vd-tabs" role="tablist" aria-label="Video categories">
+   <button role="tab" id="vt-int" aria-selected="true" aria-controls="vd-panel" data-c="int"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>Interviews</button>
+   <button role="tab" id="vt-fd" aria-selected="false" aria-controls="vd-panel" data-c="fd" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h10a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 14 14.5H9l-4 3.5v-3.5H4z"/><path d="M15.5 9H20a1.5 1.5 0 0 1 1.5 1.5v6A1.5 1.5 0 0 1 20 18h-1v3l-3.5-3H11"/></svg>Founder discussions</button>
+   <button role="tab" id="vt-ex" aria-selected="false" aria-controls="vd-panel" data-c="ex" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>AI explainers</button>
+   <button role="tab" id="vt-dc" aria-selected="false" aria-controls="vd-panel" data-c="dc" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg>Short documentaries</button>
+  </div>
+  <div id="vd-panel" role="tabpanel" aria-labelledby="vt-int" aria-live="polite">
+   <div class="vd-grid"><div class="vc sk big"></div><div class="vc sk"></div><div class="vc sk"></div><div class="vc sk"></div><div class="vc sk"></div></div>
+  </div>
+  <p class="vd-src" id="vd-src"></p>
+ </div>
+</section>
+<div class="vm" id="vm" hidden><div class="vm-bg" data-close></div><div class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-t"><div class="vm-top"><p id="vm-t"></p><button class="vm-x" type="button" data-close aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="vm-fr" id="vm-fr"></div><a class="vm-yt" id="vm-yt" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></div></div>
 
 <section class="band" id="reads">
  <div class="wrap">
@@ -413,6 +474,57 @@ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.set
 navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 }
 
+/* video section */
+(function(){
+ const panel=document.getElementById('vd-panel');if(!panel)return;
+ const CH={lex:['Lex Fridman','UCSHZKyawb77ixDdsGog4iWA'],dm:['Google DeepMind','UCP7jMXSY2xbc3KCAE0MHQ-A'],yc:['Y Combinator','UCcefcZRL2oaA_uBNeo5UOWg'],b3:['3Blue1Brown','UCYO_jab_esuFRV4b17AJtAw'],bo:['Bloomberg Originals','UCUMZ7gohGI9HcU9VNsr2FJQ'],dw:['DW Documentary','UCW39zufHfsuGgpLviKh297Q']};
+ const CAT={int:{n:'Interview',ch:['lex','dm'],kw:true},fd:{n:'Founder discussion',ch:['yc'],kw:false},ex:{n:'AI explainer',ch:['b3','dm'],kw:true},dc:{n:'Documentary',ch:['bo','dw'],kw:true}};
+ const AI=/\b(ai|a\.i\.|artificial|intelligen|machine learning|neural|robot|gpt|llm|model|chatgpt|openai|anthropic|claude|gemini|deepmind|alphafold|compute|chip|nvidia|data|algorithm|automation|tech|startup|founder|silicon|software|quantum|agent)/i;
+ const KEY='nic_vd_v1',TTL=30*60*1000;const cache={};let cur='int',loaded=false;
+ const idOf=u=>{const m=/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u||'');return m?m[1]:''};
+ const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ async function chan(k){
+  if(cache[k])return cache[k];
+  try{const c=JSON.parse(localStorage.getItem(KEY+k)||'null');if(c&&Date.now()-c.ts<TTL)return cache[k]=c.v}catch(e){}
+  const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id='+CH[k][1]));
+  if(!r.ok)throw 0;const j=await r.json();if(j.status!=='ok')throw 0;
+  const v=j.items.filter(i=>!/\/shorts\//.test(i.link||'')).map(i=>({id:idOf(i.link),title:String(i.title||'').trim(),t:new Date(String(i.pubDate).replace(' ','T')+'Z').getTime(),ch:CH[k][0]})).filter(i=>i.id&&i.title&&!isNaN(i.t));
+  try{localStorage.setItem(KEY+k,JSON.stringify({ts:Date.now(),v}))}catch(e){}
+  return cache[k]=v}
+ function card(v,big,cat){
+  const b=document.createElement('button');b.type='button';b.className='vc'+(big?' big':'');b.setAttribute('aria-label','Play: '+v.title);
+  const th=document.createElement('div');th.className='vc-th';const im=document.createElement('img');im.src='https://i.ytimg.com/vi/'+v.id+'/'+(big?'hqdefault':'mqdefault')+'.jpg';im.alt='';im.loading='lazy';im.decoding='async';th.appendChild(im);
+  const pl=document.createElement('span');pl.className='vc-pl';pl.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>';th.appendChild(pl);
+  const c=document.createElement('span');c.className='vc-cat';c.textContent=cat;th.appendChild(c);b.appendChild(th);
+  const h=document.createElement('h3');h.textContent=v.title;b.appendChild(h);
+  const m=document.createElement('div');m.className='vc-m';const s=document.createElement('b');s.textContent=v.ch;m.appendChild(s);const d=document.createElement('time');d.dateTime=new Date(v.t).toISOString();d.textContent=day(v.t);m.appendChild(d);b.appendChild(m);
+  b.onclick=()=>play(v,b);return b}
+ function msg(t,retry){panel.textContent='';const g=document.createElement('div');g.className='vd-grid';const p=document.createElement('div');p.className='vd-msg';p.textContent=t;if(retry){const r=document.createElement('button');r.className='btn';r.textContent='Try again';r.onclick=()=>show(cur);p.appendChild(document.createElement('br'));p.appendChild(r)}g.appendChild(p);panel.appendChild(g)}
+ async function show(k){
+  cur=k;const C=CAT[k];
+  document.getElementById('vd-src').textContent='From: '+C.ch.map(x=>CH[x][0]).join(' and ')+'. Videos play from YouTube and belong to their creators.';
+  if(!C.ch.every(x=>cache[x])){panel.innerHTML='<div class="vd-grid"><div class="vc sk big"></div><div class="vc sk"></div><div class="vc sk"></div><div class="vc sk"></div><div class="vc sk"></div></div>'}
+  const res=await Promise.allSettled(C.ch.map(chan));if(cur!==k)return;
+  let all=[];res.forEach(r=>{if(r.status==='fulfilled')all=all.concat(r.value)});
+  if(!all.length){msg('Videos could not be loaded right now.',true);return}
+  let list=C.kw?all.filter(v=>AI.test(v.title)):all;if(list.length<5)list=list.concat(all.filter(v=>list.indexOf(v)<0));
+  list.sort((a,b)=>b.t-a.t);const fit=[9,5,3].find(n=>n<=list.length);list=list.slice(0,fit||list.length);
+  panel.textContent='';const g=document.createElement('div');g.className='vd-grid';list.forEach((v,i)=>g.appendChild(card(v,i===0,C.n)));panel.appendChild(g)}
+ const tabs=[...document.querySelectorAll('.vd-tabs [role=tab]')];
+ tabs.forEach((t,i)=>{t.onclick=()=>sel(t);t.onkeydown=e=>{let n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(n){e.preventDefault();n.focus();sel(n)}}});
+ function sel(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});panel.setAttribute('aria-labelledby',t.id);show(t.dataset.c)}
+ /* player */
+ const vm=document.getElementById('vm'),fr=document.getElementById('vm-fr');let back=null;
+ function play(v,from){back=from;document.getElementById('vm-t').textContent=v.title+' · '+v.ch;document.getElementById('vm-yt').href='https://www.youtube.com/watch?v='+v.id;
+  fr.innerHTML='';const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0';f.title=v.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';fr.appendChild(f);
+  vm.hidden=false;document.body.style.overflow='hidden';vm.querySelector('.vm-x').focus()}
+ function close(){vm.hidden=true;fr.innerHTML='';document.body.style.overflow='';if(back)back.focus()}
+ vm.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
+ document.addEventListener('keydown',e=>{if(vm.hidden)return;if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...vm.querySelectorAll('button,a,iframe')];const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+ /* load when near view */
+ const go=()=>{if(loaded)return;loaded=true;show(cur)};
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();go()}},{rootMargin:'600px'});io.observe(panel)}else go();
+})();
 /* live AI news gazette */
 (function(){
  const body=document.getElementById('gz-body');if(!body)return;
