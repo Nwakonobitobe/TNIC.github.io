@@ -264,6 +264,30 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .news,.news p,.story .body,.nb{color:#232323!important}
 .story .by,.ns,.bhead span,.mside,.ebar,.story p{color:#3f3e3b!important}
 .story h2,.story h3,.brief b,.mast h1{color:#111!important}
+.ac2-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.ac2-k{margin:0 0 6px;font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a9502f}
+.ac2-head h2{margin:0;font-size:clamp(30px,4vw,44px)}.ac2-note{margin:0;color:var(--soft);font-size:14px}
+.ac2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ac2{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #ebe4d8;color:inherit;text-decoration:none;box-shadow:0 18px 40px -32px rgba(60,35,15,.55);transition:transform .2s,box-shadow .2s}
+.ac2:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(60,35,15,.6)}
+.ac2:focus-visible{outline:3px solid #8f6d2c;outline-offset:3px}
+.ac2-ph{position:relative;aspect-ratio:16/9;background:linear-gradient(145deg,#f3e2d3,#e7c9b1);overflow:hidden}
+.ac2-ph::before{content:attr(data-src);position:absolute;inset:0;display:grid;place-items:center;font:600 64px 'Cormorant Garamond',Georgia,serif;color:rgba(169,80,47,.35)}
+.ac2-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ac2:hover .ac2-ph img{transform:scale(1.04)}
+.ac2-tag{position:absolute;left:12px;top:12px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#232323;font:600 12px 'IBM Plex Sans',sans-serif;box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
+.ac2-b{display:flex;flex-direction:column;gap:10px;padding:18px 20px 18px;flex:1}
+.ac2-b h3{margin:0;font-size:22px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ac2-b p{margin:0;color:var(--soft);font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ac2-m{margin-top:auto;padding-top:12px;border-top:1px solid #efe8dd;display:flex;justify-content:space-between;gap:10px;font:500 13px 'IBM Plex Sans',sans-serif;color:#8a8177}
+.ac2-m span::before{content:"";display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+.ac2.wide{grid-column:span 2;flex-direction:row}.ac2.wide .ac2-ph{aspect-ratio:auto;flex:1.25;min-height:300px}.ac2.wide .ac2-b{flex:1;padding:26px}.ac2.wide h3{font-size:30px;-webkit-line-clamp:4}.ac2.wide p{-webkit-line-clamp:5}
+.ac2.sk{min-height:340px;background:linear-gradient(90deg,#f6f1ea 0,#fbf8f3 50%,#f6f1ea 100%);background-size:200% 100%;animation:sk 1.4s infinite;box-shadow:none}
+@keyframes sk{to{background-position:-200% 0}}
+.ac-empty{grid-column:1/-1;color:var(--soft);text-align:center;padding:30px}
+.ac2-src{margin:26px 0 0;font-size:13px;color:#8a8177}
+@media(max-width:980px){.ac2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ac2.wide{flex-direction:column}.ac2.wide .ac2-ph{aspect-ratio:16/9;min-height:0;flex:none}}
+@media(max-width:620px){.ac2-grid{grid-template-columns:1fr}.ac2.wide{grid-column:auto}.ac2.wide h3{font-size:24px}}
 </style>
 </head>
 <body>
@@ -302,6 +326,15 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
  </div>
 </section>
 
+<section class="band" id="reads">
+ <div class="wrap">
+  <div class="ac2-head"><div><p class="ac2-k">Latest stories</p><h2>Today in artificial intelligence</h2></div><p id="cards-note" class="ac2-note">Loading stories&hellip;</p></div>
+  <div class="ac2-grid" id="cards" aria-busy="true" aria-live="polite">
+   <div class="ac2 sk"></div><div class="ac2 sk"></div><div class="ac2 sk"></div><div class="ac2 sk"></div><div class="ac2 sk"></div><div class="ac2 sk"></div>
+  </div>
+  <p class="ac2-src">Stories, photographs and summaries belong to their original publishers. Each card opens the full article on the publisher&rsquo;s site. Reading times are estimated from the article&rsquo;s length.</p>
+ </div>
+</section>
 </main>
 
 <footer>
@@ -383,35 +416,52 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
 /* live AI news gazette */
 (function(){
  const body=document.getElementById('gz-body');if(!body)return;
- const FEEDS=[['TechCrunch','https://techcrunch.com/category/artificial-intelligence/feed/'],['The Verge','https://www.theverge.com/rss/ai-artificial-intelligence/index.xml'],['Google News','https://news.google.com/rss/search?q=artificial+intelligence+when:2d&hl=en-NG&gl=NG&ceid=NG:en']];
- const KEY='nic_gz_v1',TTL=10*60*1000;
+ const FEEDS=[['TechCrunch','https://techcrunch.com/category/artificial-intelligence/feed/'],['The Verge','https://www.theverge.com/rss/ai-artificial-intelligence/index.xml'],['MIT Technology Review','https://www.technologyreview.com/topic/artificial-intelligence/feed'],['Google News','https://news.google.com/rss/search?q=artificial+intelligence+when:2d&hl=en-NG&gl=NG&ceid=NG:en']];
+ const KEY='nic_gz_v2',TTL=10*60*1000;
  const dEl=document.getElementById('gz-date'),uEl=document.getElementById('gz-upd');
  dEl.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const txt=h=>{try{return (new DOMParser().parseFromString(h||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return''}};
  const cut=(t,n)=>t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'\u2026':t;
  const when=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
  const safe=u=>/^https?:\/\//i.test(u||'')?u:'#';
- async function feed(n,u){const r=await fetch('https://api.rss2json.com/v1/api.json?count=8&rss_url='+encodeURIComponent(u));if(!r.ok)throw 0;const j=await r.json();if(j.status!=='ok')throw 0;
-  return j.items.map(i=>({src:n==='Google News'?(i.author||'Google News'):n,title:txt(i.title).replace(/\s+-\s+[^-]+$/,n==='Google News'?'':'$&'),url:i.link,t:new Date(String(i.pubDate).replace(' ','T')+'Z').getTime(),sum:n==='Google News'?'':cut(txt(i.description),170)}))}
+ const imgOf=i=>{const c=[i.thumbnail,i.enclosure&&/image/i.test(i.enclosure.type||'image')?i.enclosure.link:''];const m=/<img[^>]+src=["']([^"']+)["']/i.exec((i.content||'')+(i.description||''));if(m)c.push(m[1]);return (c.find(x=>/^https:\/\//i.test(x||''))||'').replace(/&amp;/g,'&')};
+ async function feed(n,u){const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));if(!r.ok)throw 0;const j=await r.json();if(j.status!=='ok')throw 0;
+  return j.items.map(i=>{const g=n==='Google News',full=txt(i.content||''),w=full?full.split(' ').length:0;
+   return {src:g?(i.author||'Google News'):n,title:txt(i.title).replace(/\s+-\s+[^-]+$/,g?'':'$&'),url:i.link,t:new Date(String(i.pubDate).replace(' ','T')+'Z').getTime(),sum:g?'':cut(txt(i.description),170),img:g?'':imgOf(i),mins:w>=120?Math.max(1,Math.round(w/230)):0}})}
  async function hn(){const r=await fetch('https://hn.algolia.com/api/v1/search_by_date?query=artificial%20intelligence&tags=story&hitsPerPage=12');if(!r.ok)throw 0;const j=await r.json();
   return j.hits.filter(h=>h.title&&h.url).map(h=>({src:'Hacker News',title:h.title,url:h.url,t:new Date(h.created_at).getTime(),sum:''}))}
  async function fetchAll(){
   const res=await Promise.allSettled(FEEDS.map(f=>feed(f[0],f[1])));let items=[];res.forEach(r=>{if(r.status==='fulfilled')items=items.concat(r.value)});
   if(items.length<6){try{items=items.concat(await hn())}catch(e){}}
   const seen={};items=items.filter(i=>i.title&&i.t&&!isNaN(i.t)&&!seen[i.title.toLowerCase()]&&(seen[i.title.toLowerCase()]=1));
-  items.sort((a,b)=>b.t-a.t);return items.slice(0,10)}
+  items.sort((a,b)=>b.t-a.t);return items.slice(0,24)}
  function item(i,big){const d=document.createElement('div');d.className=big?'':'gz-item';
   const s=document.createElement('div');s.className='src';s.textContent=i.src;const w=document.createElement('span');w.className='when';w.textContent=' \u00b7 '+when(i.t);s.appendChild(w);
   const a=document.createElement('a');a.className='hd';a.href=safe(i.url);a.target='_blank';a.rel='noopener';a.textContent=i.title;d.appendChild(s);d.appendChild(a);
   if(i.sum){const p=document.createElement('p');p.textContent=i.sum;d.appendChild(p)}return d}
  function draw(items,ts){
   body.textContent='';
-  if(!items.length){const e=document.createElement('div');e.className='gz-err';e.textContent='Today\u2019s headlines could not be loaded right now.';const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>load(true);e.appendChild(document.createElement('br'));e.appendChild(b);body.appendChild(e);uEl.textContent='Offline';return}
+  if(!items.length){cards([]);const e=document.createElement('div');e.className='gz-err';e.textContent='Today\u2019s headlines could not be loaded right now.';const b=document.createElement('button');b.textContent='Try again';b.onclick=()=>load(true);e.appendChild(document.createElement('br'));e.appendChild(b);body.appendChild(e);uEl.textContent='Offline';return}
   const lead=document.createElement('div');lead.className='gz-lead';lead.appendChild(item(items[0],true));
   const cols=document.createElement('div');cols.className='gz-cols';items.slice(1,4).forEach(i=>cols.appendChild(item(i)));
   body.appendChild(lead);body.appendChild(cols);
   if(items.length>4){const m=document.createElement('div');m.className='gz-more';items.slice(4,7).forEach(i=>m.appendChild(item(i)));body.appendChild(m)}
+  cards(items);
   uEl.textContent='Updated '+new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
+ const grid=document.getElementById('cards'),cnote=document.getElementById('cards-note');
+ const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ function cards(items){if(!grid)return;grid.textContent='';grid.removeAttribute('aria-busy');
+  let list=items.filter(i=>i.img).concat(items.filter(i=>!i.img&&i.sum)).slice(0,12);if(list.length<6)list=items.slice(0,12);const fit=[11,5,2].find(n=>n<=list.length);if(fit)list=list.slice(0,fit);
+  if(!list.length){const e=document.createElement('p');e.className='ac-empty';e.textContent='Stories could not be loaded right now. Please try again in a moment.';grid.appendChild(e);return}
+  list.forEach((i,k)=>{const a=document.createElement('a');a.className='ac2'+(k===0?' wide':'');a.href=safe(i.url);a.target='_blank';a.rel='noopener';
+   const f=document.createElement('div');f.className='ac2-ph';f.setAttribute('data-src',i.src.charAt(0));
+   if(i.img){const im=document.createElement('img');im.src=i.img;im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=function(){this.remove()};f.appendChild(im)}
+   const tg=document.createElement('span');tg.className='ac2-tag';tg.textContent=i.src;f.appendChild(tg);a.appendChild(f);
+   const b=document.createElement('div');b.className='ac2-b';const h=document.createElement('h3');h.textContent=i.title;b.appendChild(h);
+   if(i.sum){const p=document.createElement('p');p.textContent=i.sum;b.appendChild(p)}
+   const m=document.createElement('div');m.className='ac2-m';const d=document.createElement('time');d.dateTime=new Date(i.t).toISOString();d.textContent=day(i.t);m.appendChild(d);
+   const r=document.createElement('span');r.textContent=i.mins?i.mins+' min read':'Read at source';m.appendChild(r);b.appendChild(m);a.appendChild(b);grid.appendChild(a)});
+  if(cnote)cnote.textContent=list.length+' stories \u00b7 refreshed every 10 minutes'}
  async function load(force){
   if(!force){try{const c=JSON.parse(sessionStorage.getItem(KEY)||'null');if(c&&Date.now()-c.ts<TTL){draw(c.items,c.ts);return}}catch(e){}}
   try{const items=await fetchAll();const ts=Date.now();if(items.length)try{sessionStorage.setItem(KEY,JSON.stringify({ts,items}))}catch(e){}draw(items,ts)}catch(e){draw([],0)}}
