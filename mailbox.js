@@ -160,7 +160,7 @@ window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner};
 })();
 
 /* Auto-update: reload open admin pages when a new version is published */
-(function(){var V='13';
+(function(){var V='14';
  function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
  function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
   if(!t||t.trim()===V)return;

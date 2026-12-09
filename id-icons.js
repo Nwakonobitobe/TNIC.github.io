@@ -9,38 +9,17 @@ function svg(role,title,key){
  n++;var g='idg'+n,s=role==='owner',P=pal(role,key);
  var a=P[0],b=P[1],ink=P[2];
  var t=title?'<title>'+title+'</title>':'';
- if(!s){var c='idc'+n,sh='ids'+n;
+ if(!s){
   return '<svg class="idi" viewBox="0 0 32 32" role="img" aria-label="Admin ID" xmlns="http://www.w3.org/2000/svg">'+t+
-  '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient>'+
-  '<linearGradient id="'+sh+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
-  '<clipPath id="'+c+'"><rect x="2.5" y="7" width="27" height="21" rx="4"/></clipPath></defs>'+
-  /* lanyard ring + clip */
-  '<rect x="13.2" y="1.2" width="5.6" height="5.2" rx="2.4" fill="none" stroke="#9aa3ad" stroke-width="1.4"/>'+
-  '<rect x="11.5" y="5" width="9" height="3.4" rx="1.3" fill="#c9ced4" stroke="#7d868f" stroke-width=".8"/>'+
-  /* card */
-  '<rect x="2.5" y="7" width="27" height="21" rx="4" fill="url(#'+g+')"/>'+
-  '<g clip-path="url(#'+c+')">'+
-   '<rect x="2.5" y="7" width="27" height="5" fill="'+ink+'" fill-opacity=".55"/>'+
-   '<path d="M8 7h6L6 28H0z" fill="url(#'+sh+')"/>'+
-   '<circle cx="5.6" cy="9.5" r="1" fill="#fff"/><rect x="8" y="8.8" width="9" height="1.4" rx=".7" fill="#fff" fill-opacity=".85"/>'+
-   '<rect x="21.5" y="8.6" width="5.5" height="1.8" rx=".9" fill="#f2c94c"/>'+
-  '</g>'+
-  '<rect x="2.5" y="7" width="27" height="21" rx="4" fill="none" stroke="#fff" stroke-opacity=".4"/>'+
-  /* photo */
-  '<rect x="5" y="14" width="8.6" height="10.4" rx="2" fill="#fff"/>'+
-  '<rect x="5.8" y="14.8" width="7" height="8.8" rx="1.4" fill="'+a+'" fill-opacity=".35"/>'+
-  '<circle cx="9.3" cy="17.6" r="2" fill="'+b+'"/>'+
-  '<path d="M6.3 23.2c.6-2.1 1.6-3 3-3s2.4.9 3 3" fill="'+b+'"/>'+
-  /* details */
-  '<rect x="16" y="14.2" width="10.5" height="1.7" rx=".85" fill="#fff"/>'+
-  '<rect x="16" y="17.1" width="7" height="1.5" rx=".75" fill="#fff" fill-opacity=".75"/>'+
-  /* barcode */
-  '<g fill="#fff" fill-opacity=".9"><rect x="16" y="20.6" width=".7" height="3.8"/><rect x="17.3" y="20.6" width="1.2" height="3.8"/><rect x="19.1" y="20.6" width=".5" height="3.8"/><rect x="20.2" y="20.6" width="1" height="3.8"/></g>'+
-  /* medallion with ribbon */
-  '<path d="M23.3 27.2l-1.2 4.2 2-1 1.4 1.6.9-4.3zM27.9 27.2l1.2 4.2-2-1-1.4 1.6-.9-4.3z" fill="'+ink+'"/>'+
-  '<circle cx="25.6" cy="24.2" r="4.3" fill="#f2c94c" stroke="'+ink+'" stroke-width="1.1"/>'+
-  '<circle cx="25.6" cy="24.2" r="3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".6"/>'+
-  '<path d="M25.6 21.9l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1.1 1.5-.2z" fill="'+ink+'"/>'+
+  '<defs><linearGradient id="'+g+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs>'+
+  '<rect x="2.5" y="5" width="27" height="22" rx="4" fill="url(#'+g+')"/>'+
+  '<rect x="5" y="8" width="9" height="11" rx="2" fill="#fff"/>'+
+  '<circle cx="9.5" cy="11.94" r="1.7" fill="'+b+'"/>'+
+  '<path d="M6.95 16.36c.6-2.1 1.6-3 2.55-3s2.4.9 2.55 3z" fill="'+b+'"/>'+
+  '<rect x="16.5" y="8.6" width="10" height="1.7" rx=".85" fill="#fff"/>'+
+  '<rect x="16.5" y="11.6" width="7" height="1.4" rx=".7" fill="#fff" fill-opacity=".8"/>'+
+  '<path d="M17 16.4l4.5 2.4 4.5-2.4M17 19.4l4.5 2.4 4.5-2.4M17 22.4l4.5 2.4 4.5-2.4" fill="none" stroke="#f2c94c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>'+
+  '<rect x="5" y="21.4" width="9" height="2.6" rx="1.3" fill="'+ink+'"/>'+
   '</svg>'}
  var c2='idc'+n,sh2='ids'+n;
  return '<svg class="idi" viewBox="0 0 32 32" role="img" aria-label="Superadmin ID" xmlns="http://www.w3.org/2000/svg">'+t+
