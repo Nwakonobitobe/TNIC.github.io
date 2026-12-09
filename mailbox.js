@@ -26,7 +26,7 @@ var css=''+
 '.mb-c:hover{background:#fff;border-color:var(--mb-l)}.mb-c.on{background:#fff;border-color:#e7c9b6;box-shadow:0 6px 18px -10px rgba(169,80,47,.55)}'+
 '.mb-c.self{cursor:default;opacity:.7}.mb-c.self:hover{background:transparent;border-color:transparent}'+
 '.mb-av{position:relative;grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 15px "IBM Plex Sans",sans-serif;color:#fff;background:linear-gradient(145deg,#c97a55,#a9502f);letter-spacing:.02em}'+
-'.mb-av.owner{background:linear-gradient(145deg,#d9b46d,#a77f36)}'+
+'.mb-av.owner{background:linear-gradient(145deg,#d9b46d,#a77f36)}'+'.mb-av.idav{background:#fff!important;border:1px solid #ecdcc0;box-shadow:0 4px 10px -6px rgba(169,80,47,.6)}.mb-av.idav.owner{border-color:#e8d39f;background:#fffaf0!important}.mb-idi{display:block;width:72%;height:72%}'+
 '.mb-idc{right:auto!important;left:-5px;bottom:-5px!important;width:18px!important;height:18px!important}.mb-av i{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;border-radius:50%;background:#c62828;border:2.5px solid #fff}.mb-av i.on{background:#2e9e4f}'+
 '.mb-nm{display:flex;align-items:baseline;gap:8px;min-width:0}.mb-nm b{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
 '.mb-when{font-size:11.5px;color:#9b9287;white-space:nowrap;justify-self:end}'+
@@ -63,9 +63,10 @@ function tm(s){return new Date(s).toLocaleTimeString('en-GB',{hour:'2-digit',min
 function dy(s){var d=new Date(s),t=new Date(),y=new Date(Date.now()-864e5);if(d.toDateString()===t.toDateString())return 'Today';if(d.toDateString()===y.toDateString())return 'Yesterday';return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}
 function when(s){if(!s)return '';var d=new Date(s);return d.toDateString()===new Date().toDateString()?tm(s):d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
 function roleName(r){return r==='owner'?'Superadmin':'Admin'}
-function nameOf(e){var n=(e||'').split('@')[0].replace(/[._-]+/g,' ').trim();return n?n.replace(/\b\w/g,function(c){return c.toUpperCase()}):e}
+var KNOWN={'adebowaleadewole@thenarrativeintelligencecompany.ai':'Adebowale Adewole'};
+function nameOf(e){if(KNOWN[(e||'').toLowerCase()])return KNOWN[(e||'').toLowerCase()];var n=(e||'').split('@')[0].replace(/[._-]+/g,' ').trim();return n?n.replace(/\b\w/g,function(c){return c.toUpperCase()}):e}
 function ini(e){var p=nameOf(e).split(' ').filter(Boolean);return ((p[0]||'?')[0]+(p[1]?p[1][0]:(p[0]||'')[1]||'')).toUpperCase()}
-function avatar(c){var a=el('span','mb-av'+(c.role==='owner'?' owner':''),ini(c.email));var i=el('i',c.online?'on':'');a.appendChild(i);var k=el('span','id-corner mb-idc');k.setAttribute('data-idi',c.role==='owner'?'owner':'staff');a.appendChild(k);a.title=c.online?'Online':'Offline';return a}
+function avatar(c){var a=el('span','mb-av idav'+(c.role==='owner'?' owner':''));var k=el('span','mb-idi');k.setAttribute('data-idi',c.role==='owner'?'owner':'staff');a.appendChild(k);var i=el('i',c.online?'on':'');a.appendChild(i);a.title=c.online?'Online':'Offline';return a}
 
 var sb,me,myRole='staff',root,badge,visible=false,contacts=[],withE=null,lastSig='',q='';
 
@@ -159,7 +160,7 @@ window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner};
 })();
 
 /* Auto-update: reload open admin pages when a new version is published */
-(function(){var V='8';
+(function(){var V='9';
  function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
  function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
   if(!t||t.trim()===V)return;

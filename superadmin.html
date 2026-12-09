@@ -83,7 +83,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 .int{background:#faf7f0;border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 8px 8px 0;white-space:pre-wrap}
 .tr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 </style>
-<link rel="stylesheet" href="admin-ui.css?v=5"></head><body>
+<link rel="stylesheet" href="admin-ui.css?v=7"></head><body>
 <div class="brand"><span><span class="bl idt" data-idi="owner"></span><span class="bn">The Narrative Intelligence Company<small>Superadmin</small></span></span><span style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pres" id="pres"><i></i><b>Offline</b></span><span class="idb" id="whoid" data-idi="owner" title="Superadmin ID"></span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></span></div>
 <main>
 <section id="auth" class="au">
@@ -134,7 +134,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 </main>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s)"></script>
-<script src="mailbox.js?v=8"></script>
+<script src="mailbox.js?v=9"></script>
 <script>
 (function(){
 var C=window.NIC_SUPABASE||{},sb,me='',mode='in',tab='ov',team=[],tickets=[],sel=null,timer=null;
@@ -200,7 +200,7 @@ function drawOv(){
  var c=$('cards');c.textContent='';
  team.forEach(function(a){
   var b=el('button','ac');b.onclick=function(){$('fa').value=a.email;go('tk')};
-  var hh=el('div','ac-h'),av=el('span','ac-av'+(a.role==='owner'?' owner':''),(a.email[0]+(a.email.split('@')[0].replace(/[^a-z]/gi,'')[1]||'')).toUpperCase());var ic=el('span','id-corner');ic.setAttribute('data-idi',a.role==='owner'?'owner':'staff');av.appendChild(ic);hh.appendChild(av);var tx=el('div');tx.appendChild(el('div','em',a.email));tx.appendChild(el('span','rl'+(a.role==='owner'?' owner':''),a.role==='owner'?'Superadmin':'Admin'));hh.appendChild(tx);b.appendChild(hh);
+  var hh=el('div','ac-h'),av=el('span','ac-av idav'+(a.role==='owner'?' owner':''));var ic=el('span','ac-idi');ic.setAttribute('data-idi',a.role==='owner'?'owner':'staff');av.appendChild(ic);hh.appendChild(av);var tx=el('div');var KN={'adebowaleadewole@thenarrativeintelligencecompany.ai':'Adebowale Adewole'};if(KN[a.email]){tx.appendChild(el('div','em',KN[a.email]));var sm=el('small','muted',a.email);sm.style.cssText='display:block;font-size:12.5px';tx.appendChild(sm)}else tx.appendChild(el('div','em',a.email));tx.appendChild(el('span','rl'+(a.role==='owner'?' owner':''),a.role==='owner'?'Superadmin':'Admin'));hh.appendChild(tx);b.appendChild(hh);
   var p=el('div','prs'),dt=el('span','dot'+(a.online?' on':(a.account_created&&a.email_confirmed?' off':'')));p.appendChild(dt);p.appendChild(el('span','',a.online?'Online':!a.account_created?'No account yet':!a.email_confirmed?'Awaiting email confirmation':'Offline · last seen '+ago(a.last_seen)));b.appendChild(p);
   var l=liveOf(a),lv=el('div','live '+l[0],l[1]);if(l[2])lv.appendChild(el('small','',l[2]));b.appendChild(lv);
   var n=el('div','cnt');[['pending','Waiting'],['working','Working'],['suspended','Suspended'],['done','Done']].forEach(function(x){var s=el('span');s.appendChild(el('b','',a[x[0]]));s.appendChild(document.createTextNode(x[1]));n.appendChild(s)});b.appendChild(n);
@@ -239,7 +239,7 @@ function drawFeed(){
  groups.forEach(function(g,gi){
   var dt=el('details','ag-g card');if(gi<3)dt.open=true;var sm=el('summary');
   var h=el('div','ag-h');
-  if(grp==='type')h.appendChild(aico(g.items[0].kind));else{var av=el('span','ag-av',grp==='day'?'':(g.name[0]||'?').toUpperCase());if(grp==='day'){av.className='ag-av cal';av.textContent=new Date(g.items[0].created_at).getDate()}if(grp==='ticket')av.className='ag-av tk';h.appendChild(av)}
+  if(grp==='type')h.appendChild(aico(g.items[0].kind));else{var av=el('span','ag-av',grp==='day'?'':(g.name[0]||'?').toUpperCase());if(grp==='day'){av.className='ag-av cal';av.textContent=new Date(g.items[0].created_at).getDate()}if(grp==='ticket')av.className='ag-av tk';if(grp==='admin'){var mem=(team||[]).filter(function(m){return m.email===g.name})[0];av.className='ag-av idav';av.textContent='';var ii=el('span','ac-idi');ii.setAttribute('data-idi',mem&&mem.role==='owner'?'owner':'staff');av.appendChild(ii)}h.appendChild(av)}
   var tt=el('div');tt.appendChild(el('strong','',g.name));
   var sub=grp==='ticket'&&tickets?(tickets.filter(function(t){return g.items[0].tickets&&t.ticket_no===g.name})[0]||{}).subject:'';
   var kinds={};g.items.forEach(function(u){kinds[u.kind]=(kinds[u.kind]||0)+1});

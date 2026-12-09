@@ -131,3 +131,11 @@ body:not(.signin){background:linear-gradient(180deg,#fbf6ef 0,#fff 420px) no-rep
 .au-badge.idt{background:#fff!important;padding:9px}
 .ac-av{overflow:visible}
 #whoid{width:26px;height:26px;margin-right:6px}
+
+/* ID icons replace initials */
+#who::before{display:none!important}
+#who{padding-left:12px!important}
+.ac-av.idav,.ag-av.idav{background:#fff!important;border:1px solid #ecdcc0;box-shadow:0 4px 10px -6px rgba(169,80,47,.6)}
+.ac-av.idav.owner{background:#fffaf0!important;border-color:#e8d39f}
+.ac-idi{display:block;width:74%;height:74%}
+.ac-h>div{min-width:0;flex:1}.ac-h .em,.ac-h small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
