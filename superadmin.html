@@ -89,13 +89,16 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
  <div id="v-ac" class="hide"><div class="bar"><select id="fp" aria-label="Admin"></select></div><div class="card"><ol class="tl" id="feed"></ol></div></div>
  <div id="v-tm" class="hide" style="margin-top:16px"><div class="card"><h2 style="font-size:28px">Admins</h2><div id="team" style="display:grid;gap:8px"></div>
   <form id="tf2" class="addf" novalidate><span class="ib"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 20c.9-3.6 3.5-5.5 6.5-5.5 1.6 0 3.1.5 4.3 1.5"/><path d="M18 14v6M15 17h6"/></svg></span><input id="tem" type="email" placeholder="admin@email.com" aria-label="Admin email"></span><button class="sm" type="submit">Add admin</button></form><p class="err" id="terr" role="alert"></p>
-  <p class="muted" style="font-size:14px">After you add an email, that person opens the Staff Admin page, chooses Create an account with the same email and confirms it.</p></div></div>
+  <p class="muted" style="font-size:14px">After you add an email, that person opens the Staff Admin page, chooses Create an account with the same email and confirms it.</p></div>
+  <div class="card" style="margin-top:16px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h2 style="font-size:28px">Newsletter subscribers <span id="subn" class="pill"></span></h2><button type="button" class="sm alt" id="subcsv">Download CSV</button></div>
+  <p class="muted" style="font-size:14px">People who subscribed on the Editorials page. Only the superadmin can see this list.</p>
+  <div id="subs" style="display:grid;gap:6px;max-height:360px;overflow:auto"></div></div></div>
 <div id="v-mb" class="hide"><div id="mbox"></div></div>
 </section>
 </main>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s)"></script>
-<script src="mailbox.js?v=5"></script>
+<script src="mailbox.js?v=6"></script>
 <script>
 (function(){
 var C=window.NIC_SUPABASE||{},sb,me='',mode='in',tab='ov',team=[],tickets=[],sel=null,timer=null;
@@ -139,7 +142,7 @@ function refresh(){
  sb.rpc('owner_overview').then(function(r){
   if(r.error){$('gerr').textContent='Could not load data.';return}$('gerr').textContent='';team=r.data;
   fillSel('fa','Every admin');fillSel('fp','Every admin');
-  if(tab==='ov')drawOv();if(tab==='tm')drawTeam();
+  if(tab==='ov')drawOv();if(tab==='tm'){drawTeam();loadSubs()}
   if(tab==='tk'||tab==='ac')loadTk()})}
 function fillSel(id,first){var s=$(id),v=s.value;s.textContent='';var o=el('option','',first);o.value='';s.appendChild(o);
  if(id==='fa'){var o2=el('option','','Unassigned');o2.value='__none';s.appendChild(o2)}
@@ -149,6 +152,14 @@ function liveOf(a){
  if(a.suspended)return['grey',a.suspended+' task'+(a.suspended>1?'s':'')+' suspended',''];
  if(a.done&&!a.pending)return['green','All assigned tasks done',''];
  return['',a.pending?a.pending+' waiting to start':'No tasks assigned',''] }
+var subs=[];
+function loadSubs(){sb.rpc('owner_subscribers').then(function(r){var c=$('subs');if(!c)return;c.textContent='';if(r.error){c.appendChild(el('p','muted','Could not load subscribers.'));return}
+ subs=r.data||[];$('subn').textContent=subs.length;
+ if(!subs.length){c.appendChild(el('p','muted','No subscribers yet.'));return}
+ subs.forEach(function(x){var row=el('div','tr');row.appendChild(el('span','',x.email));row.appendChild(el('small','muted',new Date(x.created_at).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})));c.appendChild(row)})})}
+$('subcsv').onclick=function(){var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'};
+ var csv='email,source,subscribed_at\n'+subs.map(function(x){return [x.email,x.source,x.created_at].map(q).join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='newsletter-subscribers.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
 function drawOv(){
  var c=$('cards');c.textContent='';
  team.forEach(function(a){
