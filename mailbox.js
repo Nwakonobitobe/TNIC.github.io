@@ -66,7 +66,7 @@ function roleName(r){return r==='owner'?'Superadmin':'Admin'}
 var KNOWN={'adebowaleadewole@thenarrativeintelligencecompany.ai':'Adebowale Adewole'};
 function nameOf(e){if(KNOWN[(e||'').toLowerCase()])return KNOWN[(e||'').toLowerCase()];var n=(e||'').split('@')[0].replace(/[._-]+/g,' ').trim();return n?n.replace(/\b\w/g,function(c){return c.toUpperCase()}):e}
 function ini(e){var p=nameOf(e).split(' ').filter(Boolean);return ((p[0]||'?')[0]+(p[1]?p[1][0]:(p[0]||'')[1]||'')).toUpperCase()}
-function avatar(c){var a=el('span','mb-av idav'+(c.role==='owner'?' owner':''));var k=el('span','mb-idi');k.setAttribute('data-idi',c.role==='owner'?'owner':'staff');a.appendChild(k);var i=el('i',c.online?'on':'');a.appendChild(i);a.title=c.online?'Online':'Offline';return a}
+function avatar(c){var a=el('span','mb-av idav'+(c.role==='owner'?' owner':''));var k=el('span','mb-idi');k.setAttribute('data-idi',c.role==='owner'?'owner':'staff');k.setAttribute('data-idk',c.email);a.appendChild(k);var i=el('i',c.online?'on':'');a.appendChild(i);a.title=c.online?'Online':'Offline';return a}
 
 var sb,me,myRole='staff',root,badge,visible=false,contacts=[],withE=null,lastSig='',q='';
 
@@ -127,7 +127,7 @@ function drawTop(c){
  var bk=el('button','mb-back');bk.type='button';bk.setAttribute('aria-label','Back to people');bk.appendChild(ic('back'));
  bk.onclick=function(){withE=null;root._p.w.classList.remove('open');drawEmpty();drawContacts()};p.top.appendChild(bk);
  p.top.appendChild(avatar(c));
- var t=el('div');var b=el('b','',nameOf(c.email));var rc=el('span','mb-role'+(c.role==='owner'?' owner':''));var ri=el('span','idb');ri.setAttribute('data-idi',c.role==='owner'?'owner':'staff');ri.style.cssText='width:15px;height:15px;margin-right:4px;vertical-align:-3px';rc.appendChild(ri);rc.appendChild(document.createTextNode(roleName(c.role)));b.appendChild(rc);t.appendChild(b);
+ var t=el('div');var b=el('b','',nameOf(c.email));var rc=el('span','mb-role'+(c.role==='owner'?' owner':''));var ri=el('span','idb');ri.setAttribute('data-idi',c.role==='owner'?'owner':'staff');ri.setAttribute('data-idk',c.email);ri.style.cssText='width:15px;height:15px;margin-right:4px;vertical-align:-3px';rc.appendChild(ri);rc.appendChild(document.createTextNode(roleName(c.role)));b.appendChild(rc);t.appendChild(b);
  t.appendChild(el('small','',c.email+' · '+(c.online?'Online now':'Offline')));p.top.appendChild(t)}
 function loadThread(scroll){
  if(!withE)return;var p=root._p,c=contacts.filter(function(x){return x.email===withE})[0]||{email:withE,role:'staff'};
@@ -160,7 +160,7 @@ window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner};
 })();
 
 /* Auto-update: reload open admin pages when a new version is published */
-(function(){var V='9';
+(function(){var V='10';
  function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
  function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
   if(!t||t.trim()===V)return;
