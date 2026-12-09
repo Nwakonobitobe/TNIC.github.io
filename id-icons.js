@@ -15,8 +15,8 @@ function svg(role,title,key){
   '<linearGradient id="'+sh+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'+
   '<clipPath id="'+c+'"><rect x="2.5" y="7" width="27" height="21" rx="4"/></clipPath></defs>'+
   /* lanyard ring + clip */
-  '<rect x="13.2" y="1.2" width="5.6" height="5.2" rx="2.4" fill="none" stroke="#141414" stroke-width="2.2"/><rect x="13.2" y="1.2" width="5.6" height="5.2" rx="2.4" fill="none" stroke="#b5bcc4" stroke-width="1"/>'+
-  '<rect x="11.5" y="5" width="9" height="3.4" rx="1.3" fill="#c9ced4" stroke="#141414" stroke-width="1"/>'+
+  '<rect x="13.2" y="1.2" width="5.6" height="5.2" rx="2.4" fill="none" stroke="#9aa3ad" stroke-width="1.4"/>'+
+  '<rect x="11.5" y="5" width="9" height="3.4" rx="1.3" fill="#c9ced4" stroke="#7d868f" stroke-width=".8"/>'+
   /* card */
   '<rect x="2.5" y="7" width="27" height="21" rx="4" fill="url(#'+g+')"/>'+
   '<g clip-path="url(#'+c+')">'+
@@ -25,22 +25,22 @@ function svg(role,title,key){
    '<circle cx="5.6" cy="9.5" r="1" fill="#fff"/><rect x="8" y="8.8" width="9" height="1.4" rx=".7" fill="#fff" fill-opacity=".85"/>'+
    '<rect x="21.5" y="8.6" width="5.5" height="1.8" rx=".9" fill="#f2c94c"/>'+
   '</g>'+
-  '<rect x="3.1" y="7.6" width="25.8" height="19.8" rx="3.4" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6"/><rect x="2.5" y="7" width="27" height="21" rx="4" fill="none" stroke="#141414" stroke-width="1.2"/>'+
+  '<rect x="2.5" y="7" width="27" height="21" rx="4" fill="none" stroke="#fff" stroke-opacity=".4"/>'+
   /* photo */
-  '<rect x="5" y="14" width="8.6" height="10.4" rx="2" fill="#fff" stroke="#141414" stroke-width=".9"/>'+
+  '<rect x="5" y="14" width="8.6" height="10.4" rx="2" fill="#fff"/>'+
   '<rect x="5.8" y="14.8" width="7" height="8.8" rx="1.4" fill="'+a+'" fill-opacity=".35"/>'+
-  '<circle cx="9.3" cy="17.6" r="2" fill="'+b+'" stroke="#141414" stroke-width=".6"/>'+
-  '<path d="M6.3 23.2c.6-2.1 1.6-3 3-3s2.4.9 3 3z" fill="'+b+'" stroke="#141414" stroke-width=".6" stroke-linejoin="round"/>'+
+  '<circle cx="9.3" cy="17.6" r="2" fill="'+b+'"/>'+
+  '<path d="M6.3 23.2c.6-2.1 1.6-3 3-3s2.4.9 3 3" fill="'+b+'"/>'+
   /* details */
   '<rect x="16" y="14.2" width="10.5" height="1.7" rx=".85" fill="#fff"/>'+
   '<rect x="16" y="17.1" width="7" height="1.5" rx=".75" fill="#fff" fill-opacity=".75"/>'+
   /* barcode */
   '<g fill="#fff" fill-opacity=".9"><rect x="16" y="20.6" width=".7" height="3.8"/><rect x="17.3" y="20.6" width="1.2" height="3.8"/><rect x="19.1" y="20.6" width=".5" height="3.8"/><rect x="20.2" y="20.6" width="1" height="3.8"/></g>'+
   /* medallion with ribbon */
-  '<path d="M23.3 27.2l-1.2 4.2 2-1 1.4 1.6.9-4.3zM27.9 27.2l1.2 4.2-2-1-1.4 1.6-.9-4.3z" fill="'+ink+'" stroke="#141414" stroke-width=".7" stroke-linejoin="round"/>'+
-  '<circle cx="25.6" cy="24.2" r="4.3" fill="#f2c94c" stroke="#141414" stroke-width="1.2"/>'+
+  '<path d="M23.3 27.2l-1.2 4.2 2-1 1.4 1.6.9-4.3zM27.9 27.2l1.2 4.2-2-1-1.4 1.6-.9-4.3z" fill="'+ink+'"/>'+
+  '<circle cx="25.6" cy="24.2" r="4.3" fill="#f2c94c" stroke="'+ink+'" stroke-width="1.1"/>'+
   '<circle cx="25.6" cy="24.2" r="3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".6"/>'+
-  '<path d="M25.6 21.9l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1.1 1.5-.2z" fill="#141414"/>'+
+  '<path d="M25.6 21.9l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1.1 1.5-.2z" fill="'+ink+'"/>'+
   '</svg>'}
  var c2='idc'+n,sh2='ids'+n;
  return '<svg class="idi" viewBox="0 0 32 32" role="img" aria-label="Superadmin ID" xmlns="http://www.w3.org/2000/svg">'+t+
