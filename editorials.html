@@ -272,7 +272,8 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .ac2:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(60,35,15,.6)}
 .ac2:focus-visible{outline:3px solid #8f6d2c;outline-offset:3px}
 .ac2-ph{position:relative;aspect-ratio:16/9;background:linear-gradient(145deg,#f3e2d3,#e7c9b1);overflow:hidden}
-.ac2-ph::before{content:attr(data-src);position:absolute;inset:0;display:grid;place-items:center;font:600 64px 'Cormorant Garamond',Georgia,serif;color:rgba(169,80,47,.35)}
+.ac2-art{position:absolute;inset:0;width:100%;height:100%}
+.ac2-ph::before{content:none;position:absolute;inset:0;display:grid;place-items:center;font:600 64px 'Cormorant Garamond',Georgia,serif;color:rgba(169,80,47,.35)}
 .ac2-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .ac2:hover .ac2-ph img{transform:scale(1.04)}
 .ac2-tag{position:absolute;left:12px;top:12px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.92);color:#232323;font:600 12px 'IBM Plex Sans',sans-serif;box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
@@ -708,14 +709,16 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
 (function(){
  const body=document.getElementById('gz-body');if(!body)return;
  const FEEDS=[['TechCrunch','https://techcrunch.com/category/artificial-intelligence/feed/'],['The Verge','https://www.theverge.com/rss/ai-artificial-intelligence/index.xml'],['MIT Technology Review','https://www.technologyreview.com/topic/artificial-intelligence/feed'],['Google News','https://news.google.com/rss/search?q=artificial+intelligence+when:2d&hl=en-NG&gl=NG&ceid=NG:en']];
- const KEY='nic_gz_v2',TTL=10*60*1000;
+ const KEY='nic_gz_v3',TTL=10*60*1000;
  const dEl=document.getElementById('gz-date'),uEl=document.getElementById('gz-upd');
  dEl.textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const txt=h=>{try{return (new DOMParser().parseFromString(h||'','text/html').body.textContent||'').replace(/\s+/g,' ').trim()}catch(e){return''}};
  const cut=(t,n)=>t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'\u2026':t;
  const when=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
  const safe=u=>/^https?:\/\//i.test(u||'')?u:'#';
- const imgOf=i=>{const c=[i.thumbnail,i.enclosure&&/image/i.test(i.enclosure.type||'image')?i.enclosure.link:''];const m=/<img[^>]+src=["']([^"']+)["']/i.exec((i.content||'')+(i.description||''));if(m)c.push(m[1]);return (c.find(x=>/^https:\/\//i.test(x||''))||'').replace(/&amp;/g,'&')};
+ const imgOf=i=>{const h=(i.content||'')+(i.description||''),c=[i.thumbnail,i.enclosure&&/image/i.test(i.enclosure.type||'image')?i.enclosure.link:''];
+  [/<img[^>]+(?:data-src|data-lazy-src)=["']([^"']+)["']/i,/<img[^>]+src=["']([^"']+)["']/i,/<img[^>]+srcset=["']([^"'\s,]+)/i,/<source[^>]+srcset=["']([^"'\s,]+)/i,/(https:\/\/[^"'\s<>]+\.(?:jpe?g|png|webp)(?:\?[^"'\s<>]*)?)/i].forEach(r=>{const m=r.exec(h);if(m)c.push(m[1])});
+  return (c.find(x=>/^https:\/\//i.test(x||'')&&!/(feeds\.|pixel|tracking|1x1|gravatar|emoji|\.gif)/i.test(x))||'').replace(/&amp;/g,'&')};
  async function feed(n,u){const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));if(!r.ok)throw 0;const j=await r.json();if(j.status!=='ok')throw 0;
   return j.items.map(i=>{const g=n==='Google News',full=txt(i.content||''),w=full?full.split(' ').length:0;
    return {src:g?(i.author||'Google News'):n,title:txt(i.title).replace(/\s+-\s+[^-]+$/,g?'':'$&'),url:i.link,t:new Date(String(i.pubDate).replace(' ','T')+'Z').getTime(),sum:g?'':cut(txt(i.description),170),img:g?'':imgOf(i),mins:w>=120?Math.max(1,Math.round(w/230)):0}})}
@@ -752,13 +755,26 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
  function setTopic(k){topic=k;document.querySelectorAll('.tc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===k));
   const ch=document.getElementById('tc-chip');if(ch){ch.hidden=!k;ch.textContent='';if(k){ch.appendChild(document.createTextNode(TOP[k].n));const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Clear topic filter');x.textContent='×';x.onclick=()=>setTopic('');ch.appendChild(x)}}
   render()}
+ const ART={ai:['#1f3a5f','#3b6aa0','<rect x="-14" y="-14" width="28" height="28" rx="6"/><rect x="-6" y="-6" width="12" height="12" rx="2"/><path d="M-7 -21v7M7 -21v7M-7 14v7M7 14v7M-21 -7h7M-21 7h7M14 -7h7M14 7h7"/>'],
+  inn:['#8a5a12','#d39a2c','<path d="M0 -20l4.5 11.5L16 -4l-11.5 4.5L0 12l-4.5-11.5L-16 -4l11.5-4.5z"/>'],
+  fs:['#8f3d22','#c76a43','<circle cx="0" cy="-8" r="8"/><path d="M-16 20c2-9 8.5-14 16-14s14 5 16 14"/>'],
+  bs:['#1e5c46','#3a8f6e','<path d="M-18 18V2M-6 18V-12M6 18V-2M18 18V-18M-22 18h44"/>'],
+  ni:['#4b2e63','#7d55a0','<path d="M-20 -14a3 3 0 0 1 3-3h13v34h-13a3 3 0 0 1-3-3z"/><path d="M20 -14a3 3 0 0 0-3-3H4v34h13a3 3 0 0 0 3-3z"/>']};
+ const hsh=t=>{let h=0;for(let k=0;k<t.length;k++)h=(h*31+t.charCodeAt(k))|0;return Math.abs(h)};
+ function cover(i){const k=['ni','fs','bs','inn'].find(x=>inTop(i,x))||'ai',[a,b,ic]=ART[k],h=hsh(i.title),v=h%4,id='g'+h;
+  let pat='';
+  if(v===0)for(let n=0;n<7;n++){const x=(h>>n)%400,y=(h>>(n+3))%225,r=20+(h>>(n+5))%70;pat+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity="${(.05+n%3*.04).toFixed(2)}"/>`}
+  if(v===1)for(let n=0;n<9;n++)pat+=`<path d="M-20 ${30+n*24} C 90 ${n*24}, 220 ${60+n*24}, 420 ${20+n*24}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>`;
+  if(v===2)for(let x=20;x<400;x+=28)for(let y=18;y<225;y+=28)pat+=`<circle cx="${x}" cy="${y}" r="${(x+y+h)%3===0?3:1.6}" fill="#fff" fill-opacity=".22"/>`;
+  if(v===3)for(let n=0;n<12;n++)pat+=`<path d="M200 112 L ${200+Math.cos(n*.52+h%7)*420} ${112+Math.sin(n*.52+h%7)*420}" stroke="#fff" stroke-opacity=".1" stroke-width="${18+n%3*10}"/>`;
+  return `<svg class="ac2-art" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b}"/><stop offset="1" stop-color="${a}"/></linearGradient></defs><rect width="400" height="225" fill="url(#${id})"/>${pat}<g transform="translate(200 104)"><circle r="44" fill="#fff" fill-opacity=".16"/><circle r="44" fill="none" stroke="#fff" stroke-opacity=".35"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${ic}</g></g><text x="200" y="188" text-anchor="middle" fill="#fff" fill-opacity=".85" style="font:600 13px 'IBM Plex Sans',sans-serif;letter-spacing:.14em">${TOP[k].n.toUpperCase().replace(/&/g,'&amp;')}</text></svg>`}
  function cards(items){allItems=items;counts();render()}
  function render(){const items=topic?allItems.filter(i=>inTop(i,topic)):allItems;
   if(!grid)return;grid.textContent='';grid.removeAttribute('aria-busy');
   let list=items.filter(i=>i.img).concat(items.filter(i=>!i.img&&i.sum)).slice(0,12);if(list.length<6)list=items.slice(0,12);const fit=[11,5,2].find(n=>n<=list.length);if(fit)list=list.slice(0,fit);
   if(!list.length){const e=document.createElement('p');e.className='ac-empty';e.textContent=topic&&allItems.length?'No '+TOP[topic].n+' stories today yet. Try another topic.':'Stories could not be loaded right now. Please try again in a moment.';grid.appendChild(e);if(cnote)cnote.textContent='';return}
   list.forEach((i,k)=>{const a=document.createElement('a');a.className='ac2'+(k===0?' wide':'');a.href=safe(i.url);a.target='_blank';a.rel='noopener';
-   const f=document.createElement('div');f.className='ac2-ph';f.setAttribute('data-src',i.src.charAt(0));
+   const f=document.createElement('div');f.className='ac2-ph';f.innerHTML=cover(i);
    if(i.img){const im=document.createElement('img');im.src=i.img;im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=function(){this.remove()};f.appendChild(im)}
    const tg=document.createElement('span');tg.className='ac2-tag';tg.textContent=i.src;f.appendChild(tg);a.appendChild(f);
    const b=document.createElement('div');b.className='ac2-b';const h=document.createElement('h3');h.textContent=i.title;b.appendChild(h);
