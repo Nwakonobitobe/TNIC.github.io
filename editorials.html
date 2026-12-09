@@ -330,6 +330,27 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .vm-yt{display:block;padding:12px 20px;color:#e7a37f;font:500 14px 'IBM Plex Sans',sans-serif;text-decoration:none}.vm-yt:hover{text-decoration:underline}
 @media(max-width:980px){.vd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.vd-grid{grid-template-columns:1fr}.vc.big{grid-column:auto;grid-row:auto}.vd-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:0 4px 4px}.vd-tabs button{flex:none}}
+.tc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.tc{--a:#a9502f;--b:#c4693f;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:250px;padding:22px 20px 20px;border:0;border-radius:22px;text-align:left;color:#fff;cursor:pointer;overflow:hidden;font:inherit;background:linear-gradient(155deg,var(--b),var(--a));box-shadow:0 20px 40px -26px var(--a);transition:transform .2s,box-shadow .2s}
+.tc::before{content:"";position:absolute;right:-60px;bottom:-60px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.1);transition:transform .4s}
+.tc::after{content:"";position:absolute;right:-20px;bottom:-20px;width:110px;height:110px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.tc:hover{transform:translateY(-4px);box-shadow:0 28px 50px -26px var(--a)}.tc:hover::before{transform:scale(1.15)}
+.tc:focus-visible{outline:3px solid #8f6d2c;outline-offset:3px}
+.tc[aria-pressed=true]{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--a),0 24px 44px -24px var(--a)}
+.tc-ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);position:relative;z-index:1}
+.tc-ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tc-t{font:600 25px/1.1 'Cormorant Garamond',Georgia,serif;margin-top:8px;position:relative;z-index:1}
+.tc-d{font-size:14px;line-height:1.45;opacity:.88;position:relative;z-index:1}
+.tc-n{margin-top:auto;font:600 12.5px 'IBM Plex Sans',sans-serif;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;z-index:1}
+.tc-ar{position:absolute;right:18px;top:20px;font-size:20px;opacity:.7;transition:transform .2s;z-index:1}.tc:hover .tc-ar{transform:translateX(4px);opacity:1}
+.tc-ai{--a:#1f3a5f;--b:#3b6aa0}.tc-inn{--a:#8a5a12;--b:#d39a2c}.tc-fs{--a:#8f3d22;--b:#c76a43}.tc-bs{--a:#1e5c46;--b:#3a8f6e}.tc-ni{--a:#4b2e63;--b:#7d55a0}
+.ac2-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tc-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:999px;background:#232323;color:#fff;font:600 13px 'IBM Plex Sans',sans-serif}
+.tc-chip[hidden]{display:none}
+.tc-chip button{width:24px;height:24px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center}
+@media(max-width:1100px){.tc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.tc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tc{min-height:210px;padding:18px 16px}.tc-t{font-size:22px}.tc-d{font-size:13px}}
+@media(max-width:420px){.tc-grid{grid-template-columns:1fr}.tc{min-height:0}}
 </style>
 </head>
 <body>
@@ -368,6 +389,12 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
  </div>
 </section>
 
+<section class="band" id="topics" aria-labelledby="tc-h">
+ <div class="wrap">
+  <div class="ac2-head"><div><p class="ac2-k">Explore by topic</p><h2 id="tc-h">Find stories that matter to you</h2></div><p class="ac2-note">Choose a topic to filter today&rsquo;s stories.</p></div>
+  <div class="tc-grid"><button type="button" class="tc tc-ai" data-cat="ai" aria-pressed="false"><span class="tc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><span class="tc-t">AI &amp; Technology</span><span class="tc-d">Models, chips, research and the tools reshaping work.</span><span class="tc-n" data-n="ai">&nbsp;</span><span class="tc-ar" aria-hidden="true">&rarr;</span></button><button type="button" class="tc tc-inn" data-cat="inn" aria-pressed="false"><span class="tc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM5.5 16l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></span><span class="tc-t">Innovation</span><span class="tc-d">Breakthroughs, launches and ideas worth watching.</span><span class="tc-n" data-n="inn">&nbsp;</span><span class="tc-ar" aria-hidden="true">&rarr;</span></button><button type="button" class="tc tc-fs" data-cat="fs" aria-pressed="false"><span class="tc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20.5c.9-3.8 3.7-6 7-6s6.1 2.2 7 6"/><path d="M17.5 4.5l1.5-1.5M19.5 8H21"/></svg></span><span class="tc-t">Founder Stories</span><span class="tc-d">The people building companies and what they learned.</span><span class="tc-n" data-n="fs">&nbsp;</span><span class="tc-ar" aria-hidden="true">&rarr;</span></button><button type="button" class="tc tc-bs" data-cat="bs" aria-pressed="false"><span class="tc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/><path d="M4 7l6-4 6 6 5-3"/></svg></span><span class="tc-t">Business Strategy</span><span class="tc-d">Funding, markets, pricing and the moves that matter.</span><span class="tc-n" data-n="bs">&nbsp;</span><span class="tc-ar" aria-hidden="true">&rarr;</span></button><button type="button" class="tc tc-ni" data-cat="ni" aria-pressed="false"><span class="tc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15.5H5.5A1.5 1.5 0 0 1 4 18z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15.5h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 8h2.5M6.5 11h2.5M15 8h2.5M15 11h2.5"/></svg></span><span class="tc-t">Narrative Intelligence</span><span class="tc-d">How stories, media and AI shape what people believe.</span><span class="tc-n" data-n="ni">&nbsp;</span><span class="tc-ar" aria-hidden="true">&rarr;</span></button></div>
+ </div>
+</section>
 <section class="vd" id="watch" aria-labelledby="vd-h">
  <div class="wrap">
   <div class="vd-head">
@@ -389,7 +416,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 
 <section class="band" id="reads">
  <div class="wrap">
-  <div class="ac2-head"><div><p class="ac2-k">Latest stories</p><h2>Today in artificial intelligence</h2></div><p id="cards-note" class="ac2-note">Loading stories&hellip;</p></div>
+  <div class="ac2-head"><div><p class="ac2-k">Latest stories</p><h2>Today in artificial intelligence</h2></div><div class="ac2-side"><span class="tc-chip" id="tc-chip" hidden></span><p id="cards-note" class="ac2-note">Loading stories&hellip;</p></div></div>
   <div class="ac2-grid" id="cards" aria-busy="true" aria-live="polite">
    <div class="ac2 sk"></div><div class="ac2 sk"></div><div class="ac2 sk"></div><div class="ac2 sk"></div><div class="ac2 sk"></div><div class="ac2 sk"></div>
   </div>
@@ -562,9 +589,22 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
   uEl.textContent='Updated '+new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
  const grid=document.getElementById('cards'),cnote=document.getElementById('cards-note');
  const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- function cards(items){if(!grid)return;grid.textContent='';grid.removeAttribute('aria-busy');
+ const TOP={ai:{n:'AI & Technology',re:/./},inn:{n:'Innovation',re:/\b(launch|launches|new|unveil|introduc|breakthrough|research|first|debut|release|announce|prototype|invent|discover|open.?source|robot|world model)/i},
+  fs:{n:'Founder Stories',re:/\b(founder|co-?founder|ceo|startup|start-up|entrepreneur|built|building|raises|bootstrapp|y combinator|seed|series [a-d]|team)/i},
+  bs:{n:'Business Strategy',re:/\b(funding|invest|valuation|revenue|profit|market|pricing|price|deal|acqui|merger|ipo|strategy|layoff|partnership|billion|million|growth|customers|enterprise|antitrust|regulat|policy|stock|shares)/i},
+  ni:{n:'Narrative Intelligence',re:/\b(narrative|storytell|media|journalis|newsroom|content|writer|writing|book|film|creator|misinformation|disinformation|deepfake|propaganda|trust|brand|communicat|language|publish|advert|marketing|persuasi|influence)/i}};
+ let allItems=[],topic='';
+ const inTop=(i,k)=>TOP[k].re.test(i.title);
+ function counts(){Object.keys(TOP).forEach(k=>{const el=document.querySelector('[data-n="'+k+'"]');if(el){const n=allItems.filter(i=>inTop(i,k)).length;el.textContent=allItems.length?n+(n===1?' story':' stories')+' today':'Loading…'}})}
+ document.querySelectorAll('.tc').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.cat;setTopic(topic===k?'':k);if(topic){const r=document.getElementById('reads');if(r)r.scrollIntoView({behavior:'smooth'})}}));
+ function setTopic(k){topic=k;document.querySelectorAll('.tc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===k));
+  const ch=document.getElementById('tc-chip');if(ch){ch.hidden=!k;ch.textContent='';if(k){ch.appendChild(document.createTextNode(TOP[k].n));const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Clear topic filter');x.textContent='×';x.onclick=()=>setTopic('');ch.appendChild(x)}}
+  render()}
+ function cards(items){allItems=items;counts();render()}
+ function render(){const items=topic?allItems.filter(i=>inTop(i,topic)):allItems;
+  if(!grid)return;grid.textContent='';grid.removeAttribute('aria-busy');
   let list=items.filter(i=>i.img).concat(items.filter(i=>!i.img&&i.sum)).slice(0,12);if(list.length<6)list=items.slice(0,12);const fit=[11,5,2].find(n=>n<=list.length);if(fit)list=list.slice(0,fit);
-  if(!list.length){const e=document.createElement('p');e.className='ac-empty';e.textContent='Stories could not be loaded right now. Please try again in a moment.';grid.appendChild(e);return}
+  if(!list.length){const e=document.createElement('p');e.className='ac-empty';e.textContent=topic&&allItems.length?'No '+TOP[topic].n+' stories today yet. Try another topic.':'Stories could not be loaded right now. Please try again in a moment.';grid.appendChild(e);if(cnote)cnote.textContent='';return}
   list.forEach((i,k)=>{const a=document.createElement('a');a.className='ac2'+(k===0?' wide':'');a.href=safe(i.url);a.target='_blank';a.rel='noopener';
    const f=document.createElement('div');f.className='ac2-ph';f.setAttribute('data-src',i.src.charAt(0));
    if(i.img){const im=document.createElement('img');im.src=i.img;im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=function(){this.remove()};f.appendChild(im)}
