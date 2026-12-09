@@ -26,6 +26,33 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .tl li{position:relative;padding:0 0 18px 26px;border-left:2px solid var(--line);margin-left:6px}
 .tl li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--terra)}
+.agb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 12px}
+.agb .bar{display:flex!important;gap:8px;flex-wrap:wrap;grid-template-columns:none!important}.agb .bar select{width:auto!important;min-width:170px;flex:1}
+.seg{display:inline-flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.seg-l{font-size:13px;color:var(--soft);padding:0 8px 0 10px}
+.seg button{min-height:34px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#5a524a;font-size:14px;font-weight:600}
+.seg button:hover{background:#f6efe6}
+.seg button[aria-pressed=true]{background:#232323;color:#fff}
+.ag-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.ag-chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#232323;font-weight:500;font-size:14px}
+.ag-chip b{font-size:15px}.ag-chip.on{border-color:#232323;box-shadow:0 0 0 2px #232323}
+.ag-i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}
+.ag-i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ag-list{display:grid;gap:12px}
+.ag-g{padding:0!important;overflow:hidden}
+.ag-g summary{list-style:none;cursor:pointer;padding:16px 20px}.ag-g summary::-webkit-details-marker{display:none}
+.ag-g[open] summary{border-bottom:1px solid var(--line)}
+.ag-h{display:flex;align-items:center;gap:14px}.ag-h>div{flex:1;min-width:0}.ag-h strong{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ag-h small{display:block;font-size:13px}
+.ag-h::after{content:"";width:10px;height:10px;border-right:2px solid #8a8177;border-bottom:2px solid #8a8177;transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .2s;flex:none}
+.ag-g[open] .ag-h::after{transform:rotate(225deg);margin-top:4px}
+.ag-av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:700;color:#fff;background:linear-gradient(145deg,#c97a55,#a9502f)}
+.ag-av.cal{background:#fff;color:#a9502f;border:1px solid #ecd2c2;font-size:17px;box-shadow:inset 0 5px 0 #a9502f}
+.ag-av.tk{background:linear-gradient(145deg,#4f74b4,#3164b5);font-size:13px}
+.ag-mini{display:flex;gap:4px}.ag-dot{width:9px;height:9px;border-radius:50%}
+.ag-n{font-size:13px;font-weight:600;color:#5a524a;background:#f6efe6;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.ag-tl{padding:18px 20px 4px!important}
+.ag-tl li::before{background:var(--c,var(--terra))!important}
+@media(max-width:640px){.seg-l{display:none}.ag-sum{gap:6px}.ag-chip{min-height:34px;font-size:12.5px;padding:0 10px 0 4px;gap:6px}.ag-chip .ag-i{width:24px;height:24px}.ag-chip .ag-i svg{width:13px;height:13px}.ag-mini{display:none}.seg{width:100%;overflow-x:auto}.ag-h strong{white-space:normal}}
 .tl li:last-child{border-left-color:transparent}.tl .when{font-size:13px;color:var(--soft)}
 .card>button{justify-self:start}
 .hp{position:absolute;left:-9999px}
@@ -86,7 +113,14 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
   <div class="bar"><span class="ib"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><input id="q" placeholder="Search ticket, client, subject" aria-label="Search"></span><select id="fa" aria-label="Admin"></select><select id="fw" aria-label="Work state"><option value="">Any work state</option><option value="pending">Not started</option><option value="working">Working (red)</option><option value="suspended">Suspended (grey)</option><option value="done">Done (green)</option></select></div>
   <div class="grid"><div class="list" id="list"></div><div id="detail"></div></div>
  </div>
- <div id="v-ac" class="hide"><div class="bar"><select id="fp" aria-label="Admin"></select></div><div class="card"><ol class="tl" id="feed"></ol></div></div>
+ <div id="v-ac" class="hide">
+  <div class="agb">
+   <div class="seg" role="group" aria-label="Group activity by"><span class="seg-l">Group by</span><button type="button" data-g="day" aria-pressed="true">Day</button><button type="button" data-g="admin" aria-pressed="false">Admin</button><button type="button" data-g="ticket" aria-pressed="false">Ticket</button><button type="button" data-g="type" aria-pressed="false">Type</button></div>
+   <div class="bar" style="margin:0"><select id="fp" aria-label="Filter by admin"></select><select id="fk" aria-label="Filter by type"><option value="">All types</option></select></div>
+  </div>
+  <div class="ag-sum" id="agsum"></div>
+  <div id="feed" class="ag-list"></div>
+ </div>
  <div id="v-tm" class="hide" style="margin-top:16px"><div class="card"><h2 style="font-size:28px">Admins</h2><div id="team" style="display:grid;gap:8px"></div>
   <form id="tf2" class="addf" novalidate><span class="ib"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="8.5" r="3.5"/><path d="M3.5 20c.9-3.6 3.5-5.5 6.5-5.5 1.6 0 3.1.5 4.3 1.5"/><path d="M18 14v6M15 17h6"/></svg></span><input id="tem" type="email" placeholder="admin@email.com" aria-label="Admin email"></span><button class="sm" type="submit">Add admin</button></form><p class="err" id="terr" role="alert"></p>
   <p class="muted" style="font-size:14px">After you add an email, that person opens the Staff Admin page, chooses Create an account with the same email and confirms it.</p></div>
@@ -98,7 +132,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 </main>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s)"></script>
-<script src="mailbox.js?v=6"></script>
+<script src="mailbox.js?v=7"></script>
 <script>
 (function(){
 var C=window.NIC_SUPABASE||{},sb,me='',mode='in',tab='ov',team=[],tickets=[],sel=null,timer=null;
@@ -186,6 +220,32 @@ function drawTk(){
   b.onclick=function(){openT(t.id)};ls.appendChild(b)})}
 ['q','fa','fw'].forEach(function(i){$(i).addEventListener(i==='q'?'input':'change',function(){if(tab==='tk')drawTk()})});
 $('fp').addEventListener('change',loadFeed);
+var AK={work:['Work progress','#c62828','M12 3v4M12 17v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M3 12h4M17 12h4'],status:['Status changes','#3164b5','M5 12l4 4 10-10'],note:['Messages to clients','#2e8a45','M4 5.5h16v10H9l-5 4z'],assign:['Assignments','#a9502f','M9 8.5a3.2 3.2 0 1 0 0-.01M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M18 8v6M15 11h6'],priority:['Priority changes','#c08a12','M5 21V4h11l-2 4 2 4H5'],internal_note:['Internal notes','#6b6b6b','M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h4']};
+var grp='day',feedRows=[];
+(function(){var fk=$('fk');Object.keys(AK).forEach(function(k){var o=el('option','',AK[k][0]);o.value=k;fk.appendChild(o)});fk.addEventListener('change',drawFeed)})();
+document.querySelectorAll('.seg [data-g]').forEach(function(b){b.onclick=function(){grp=b.getAttribute('data-g');document.querySelectorAll('.seg [data-g]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});drawFeed()}});
+function aico(k){var a=AK[k]||['Other','#888','M12 12h.01'],s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var pth=document.createElementNS('http://www.w3.org/2000/svg','path');pth.setAttribute('d',a[2]);s.appendChild(pth);var w=el('span','ag-i');w.style.setProperty('--c',a[1]);w.appendChild(s);return w}
+function dayName(t){var x=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);if(x.toDateString()===n.toDateString())return 'Today';if(x.toDateString()===y.toDateString())return 'Yesterday';return x.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+function drawFeed(){
+ var box=$('feed'),sum=$('agsum');box.textContent='';sum.textContent='';
+ var k=$('fk').value,rows=feedRows.filter(function(u){return !k||u.kind===k});
+ var cnt={};feedRows.forEach(function(u){cnt[u.kind]=(cnt[u.kind]||0)+1});
+ Object.keys(AK).forEach(function(x){if(!cnt[x])return;var c=el('button','ag-chip'+(k===x?' on':''));c.type='button';c.appendChild(aico(x));c.appendChild(el('b','',cnt[x]));c.appendChild(el('span','',AK[x][0]));c.onclick=function(){$('fk').value=k===x?'':x;drawFeed()};sum.appendChild(c)});
+ if(!rows.length){box.appendChild(el('div','card muted','No activity matches.'));return}
+ var keyOf={day:function(u){return dayName(u.created_at)},admin:function(u){return u.author_email||'System'},ticket:function(u){return u.tickets?u.tickets.ticket_no:'Deleted ticket'},type:function(u){return (AK[u.kind]||['Other'])[0]}}[grp];
+ var groups=[],map={};rows.forEach(function(u){var g=keyOf(u);if(!map[g]){map[g]={name:g,items:[]};groups.push(map[g])}map[g].items.push(u)});
+ groups.forEach(function(g,gi){
+  var dt=el('details','ag-g card');if(gi<3)dt.open=true;var sm=el('summary');
+  var h=el('div','ag-h');
+  if(grp==='type')h.appendChild(aico(g.items[0].kind));else{var av=el('span','ag-av',grp==='day'?'':(g.name[0]||'?').toUpperCase());if(grp==='day'){av.className='ag-av cal';av.textContent=new Date(g.items[0].created_at).getDate()}if(grp==='ticket')av.className='ag-av tk';h.appendChild(av)}
+  var tt=el('div');tt.appendChild(el('strong','',g.name));
+  var sub=grp==='ticket'&&tickets?(tickets.filter(function(t){return g.items[0].tickets&&t.ticket_no===g.name})[0]||{}).subject:'';
+  var kinds={};g.items.forEach(function(u){kinds[u.kind]=(kinds[u.kind]||0)+1});
+  tt.appendChild(el('small','muted',(sub?sub+' · ':'')+'Latest '+d(g.items[0].created_at)));h.appendChild(tt);
+  var mini=el('span','ag-mini');Object.keys(kinds).forEach(function(x){var m=el('span','ag-dot');m.style.background=(AK[x]||['','#888'])[1];m.title=(AK[x]||['Other'])[0]+': '+kinds[x];mini.appendChild(m)});h.appendChild(mini);
+  h.appendChild(el('span','ag-n',g.items.length+(g.items.length===1?' event':' events')));
+  sm.appendChild(h);dt.appendChild(sm);
+  var ol=el('ol','tl ag-tl');g.items.forEach(function(u){var li=entry(u,grp==='ticket'?null:u.tickets);li.style.setProperty('--c',(AK[u.kind]||['','#888'])[1]);ol.appendChild(li)});dt.appendChild(ol);box.appendChild(dt)})}
 function openT(id,keep){
  sel=id;if(!keep)drawTk();var t=tickets.filter(function(x){return x.id===id})[0],dv=$('detail');dv.textContent='';if(!t)return;
  var c=el('div','card'),h=el('div');h.style.cssText='display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center';h.appendChild(el('h2','',t.ticket_no));h.appendChild(el('span','wp '+t.work_state,WL[t.work_state]));c.appendChild(h);
@@ -209,9 +269,8 @@ function upd(id,patch){sb.from('tickets').update(patch).eq('id',id).then(functio
 function loadFeed(){
  var q=sb.from('ticket_updates').select('*, tickets(ticket_no)').neq('kind','created').order('created_at',{ascending:false}).limit(150);
  if($('fp').value)q=q.eq('author_email',$('fp').value);
- q.then(function(r){var ol=$('feed');ol.textContent='';if(r.error){$('gerr').textContent='Could not load activity.';return}
-  if(!r.data.length)ol.appendChild(el('li','','No activity yet.'));
-  r.data.forEach(function(u){ol.appendChild(entry(u,u.tickets))})})}
+ q.then(function(r){var ol=$('feed');ol.textContent='';$('agsum').textContent='';if(r.error){$('gerr').textContent='Could not load activity.';return}
+  feedRows=r.data||[];if(!feedRows.length){ol.appendChild(el('div','card muted','No activity yet.'));return}drawFeed()})}
 function drawTeam(){
  var t=$('team');t.textContent='';
  team.forEach(function(a){
