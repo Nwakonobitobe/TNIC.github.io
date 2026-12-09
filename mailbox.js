@@ -157,3 +157,15 @@ function tick(){loadContacts();if(visible&&withE)loadThread(false)}
 function show(v){visible=v;if(v){drawContacts();loadContacts();if(withE)loadThread(true)}}
 window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner};
 })();
+
+/* Auto-update: reload open admin pages when a new version is published */
+(function(){var V='5';
+ function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
+ function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
+  if(!t||t.trim()===V)return;
+  if(!busy()){location.reload();return}
+  if(document.getElementById('nic-upd'))return;
+  var b=document.createElement('div');b.id='nic-upd';b.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:99;background:#232323;color:#fff;padding:10px 12px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;font:500 14px "IBM Plex Sans",sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)';
+  b.textContent='A new version of this page is ready.';var k=document.createElement('button');k.textContent='Reload';k.style.cssText='min-height:34px;padding:0 16px;font-size:14px';k.onclick=function(){location.reload()};b.appendChild(k);document.body.appendChild(b)}).catch(function(){})}
+ setInterval(check,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});
+})();
