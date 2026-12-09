@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Superadmin</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%279%27%20fill%3D%27%23a9502f%27/%3E%3Cg%20transform%3D%27translate%284%204%29%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3.5%208l4.5%204%204-6.5%204%206.5%204.5-4-1.8%2010H5.3z%27/%3E%3Cpath%20d%3D%27M5.5%2021h13%27/%3E%3C/g%3E%3C/svg%3E">
+<meta name="nic-role" content="owner">
+<script src="id-icons.js?v=1"></script>
+
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>.pres{display:inline-flex;align-items:center;gap:7px;font:600 13px 'IBM Plex Sans',sans-serif;font-style:normal;margin-right:12px;padding:4px 12px;border-radius:999px;background:#fdecea;color:#c62828}.pres i{width:10px;height:10px;border-radius:50%;background:#c62828}.pres.on{background:#e6f4ea;color:#1e6b36}.pres.on i{background:#2e9e4f;box-shadow:0 0 0 3px #bfe5c9}
 :root{--ink:#232323;--soft:#5c5c5c;--line:#e4ded4;--field:#f5f2ec;--terra:#a9502f;--gold:#c9a05a;--bad:#b3261e}
@@ -81,12 +83,12 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 .int{background:#faf7f0;border-left:3px solid var(--gold);padding:6px 10px;border-radius:0 8px 8px 0;white-space:pre-wrap}
 .tr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 </style>
-<link rel="stylesheet" href="admin-ui.css?v=4"></head><body>
-<div class="brand"><span><span class="bl"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.5 4 4-6.5 4 6.5 4.5-4-1.8 10H5.3z"/><path d="M5.5 21h13"/></svg></span></span><span class="bn">The Narrative Intelligence Company<small>Superadmin</small></span></span><span style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pres" id="pres"><i></i><b>Offline</b></span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></span></div>
+<link rel="stylesheet" href="admin-ui.css?v=5"></head><body>
+<div class="brand"><span><span class="bl idt" data-idi="owner"></span><span class="bn">The Narrative Intelligence Company<small>Superadmin</small></span></span><span style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pres" id="pres"><i></i><b>Offline</b></span><span class="idb" id="whoid" data-idi="owner" title="Superadmin ID"></span><span id="who" style="font:500 14px 'IBM Plex Sans',sans-serif;font-style:normal"></span></span></div>
 <main>
 <section id="auth" class="au">
  <div class="au-art" aria-hidden="true">
-  <div class="au-badge"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.5 4 4-6.5 4 6.5 4.5-4-1.8 10H5.3z"/><path d="M5.5 21h13"/></svg></span></div>
+  <div class="au-badge idt" data-idi="owner"></div>
   <div><p class="au-kick">The Narrative Intelligence Company · Superadmin</p><h2>Control centre</h2></div>
   <p>Assign work, follow every admin and keep the team in sync.</p>
   <ul class="au-list"><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M8.8 12.5l2.2 2.2 4.2-4.4"/></svg></span><span>Assign tasks and set priorities</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2c2.4 0 4.3 1.6 5 4.3"/></svg></span><span>See which admins are online and what they are working on</span></li><li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 13.5l2.6-7.2A2 2 0 0 1 8 5h8a2 2 0 0 1 1.9 1.3l2.6 7.2V18a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/><path d="M3.5 13.5h4.5l1.5 2.5h5l1.5-2.5h4.5"/></svg></span><span>Message any admin from your mailbox</span></li></ul>
@@ -105,7 +107,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
  </div>
 </section>
 <section id="app" class="hide">
- <div class="dh" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><div class="dh-t"><span class="dh-i"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 8l4.5 4 4-6.5 4 6.5 4.5-4-1.8 10H5.3z"/><path d="M5.5 21h13"/></svg></span></span><div><h1 style="font-size:clamp(32px,4vw,44px)">Superadmin</h1><p>Assign work, follow your admins and keep everyone in sync.</p></div></div>
+ <div class="dh" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center"><div class="dh-t"><span class="dh-i idt" data-idi="owner"></span><div><h1 style="font-size:clamp(32px,4vw,44px)">Superadmin</h1><p>Assign work, follow your admins and keep everyone in sync.</p></div></div>
   <div class="tabs"><button class="sm" data-tab="ov">Overview</button><button class="sm alt" data-tab="tk">Tasks</button><button class="sm alt" data-tab="ac">Activity</button><button class="sm alt" data-tab="tm">Admins</button><button class="sm alt" data-tab="mb">Mailbox<span class="mb-badge" id="mbb" style="display:none"></span></button><button class="sm alt" id="out">Sign out</button></div></div>
  <p class="err" id="gerr" role="alert"></p>
  <div id="v-ov"><div class="cards" id="cards"></div></div>
@@ -132,7 +134,7 @@ button.danger{border-color:var(--bad);color:var(--bad);background:transparent}
 </main>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" onerror="var s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js';document.head.appendChild(s)"></script>
-<script src="mailbox.js?v=7"></script>
+<script src="mailbox.js?v=8"></script>
 <script>
 (function(){
 var C=window.NIC_SUPABASE||{},sb,me='',mode='in',tab='ov',team=[],tickets=[],sel=null,timer=null;
@@ -198,7 +200,7 @@ function drawOv(){
  var c=$('cards');c.textContent='';
  team.forEach(function(a){
   var b=el('button','ac');b.onclick=function(){$('fa').value=a.email;go('tk')};
-  var hh=el('div','ac-h'),av=el('span','ac-av'+(a.role==='owner'?' owner':''),(a.email[0]+(a.email.split('@')[0].replace(/[^a-z]/gi,'')[1]||'')).toUpperCase());hh.appendChild(av);var tx=el('div');tx.appendChild(el('div','em',a.email));tx.appendChild(el('span','rl'+(a.role==='owner'?' owner':''),a.role==='owner'?'Superadmin':'Admin'));hh.appendChild(tx);b.appendChild(hh);
+  var hh=el('div','ac-h'),av=el('span','ac-av'+(a.role==='owner'?' owner':''),(a.email[0]+(a.email.split('@')[0].replace(/[^a-z]/gi,'')[1]||'')).toUpperCase());var ic=el('span','id-corner');ic.setAttribute('data-idi',a.role==='owner'?'owner':'staff');av.appendChild(ic);hh.appendChild(av);var tx=el('div');tx.appendChild(el('div','em',a.email));tx.appendChild(el('span','rl'+(a.role==='owner'?' owner':''),a.role==='owner'?'Superadmin':'Admin'));hh.appendChild(tx);b.appendChild(hh);
   var p=el('div','prs'),dt=el('span','dot'+(a.online?' on':(a.account_created&&a.email_confirmed?' off':'')));p.appendChild(dt);p.appendChild(el('span','',a.online?'Online':!a.account_created?'No account yet':!a.email_confirmed?'Awaiting email confirmation':'Offline · last seen '+ago(a.last_seen)));b.appendChild(p);
   var l=liveOf(a),lv=el('div','live '+l[0],l[1]);if(l[2])lv.appendChild(el('small','',l[2]));b.appendChild(lv);
   var n=el('div','cnt');[['pending','Waiting'],['working','Working'],['suspended','Suspended'],['done','Done']].forEach(function(x){var s=el('span');s.appendChild(el('b','',a[x[0]]));s.appendChild(document.createTextNode(x[1]));n.appendChild(s)});b.appendChild(n);
@@ -275,7 +277,7 @@ function drawTeam(){
  var t=$('team');t.textContent='';
  team.forEach(function(a){
   var r=el('div','tr'),i=el('div'),p=el('span','dot'+(a.online?' on':(a.account_created&&a.email_confirmed?' off':'')));p.style.marginRight='8px';p.style.display='inline-block';
-  i.appendChild(p);i.appendChild(el('span','',a.email+' · '+(a.role==='owner'?'superadmin':'admin')+' · '+(a.online?'online':!a.account_created?'no account yet':!a.email_confirmed?'awaiting email confirmation':'offline')));r.appendChild(i);
+  i.appendChild(p);var ib=el('span','idb');ib.setAttribute('data-idi',a.role==='owner'?'owner':'staff');ib.style.marginRight='8px';i.appendChild(ib);i.appendChild(el('span','',a.email+' · '+(a.role==='owner'?'superadmin':'admin')+' · '+(a.online?'online':!a.account_created?'no account yet':!a.email_confirmed?'awaiting email confirmation':'offline')));r.appendChild(i);
   if(a.role!=='owner'){var b=el('button','sm danger','Delete permanently');b.onclick=function(){
    if(!confirm('Permanently delete '+a.email+'? Their account is removed and their tasks become unassigned. This cannot be undone.'))return;
    sb.rpc('owner_delete_admin',{p_email:a.email}).then(function(x){$('terr').textContent=x.error?'Could not delete that admin.':'';refresh()})};r.appendChild(b)}

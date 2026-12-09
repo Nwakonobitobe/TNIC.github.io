@@ -123,3 +123,11 @@ body:not(.signin){background:linear-gradient(180deg,#fbf6ef 0,#fff 420px) no-rep
 @media(max-width:760px){.dh-i{width:46px;height:46px;border-radius:14px}.dh-i .ico{width:24px;height:24px}.bn small{display:none}.tabs{border-radius:20px}#detail .card{position:static}}
 .tabs .mb-tabi{margin-right:0!important}
 @media(max-width:600px){#who{font-size:0!important;padding:3px!important;gap:0}.brand{padding-inline:14px!important}.brand .bn{font-size:18px}.bl{width:36px;height:36px}}
+
+/* ID icon tiles */
+.bl.idt,.dh-i.idt{background:#fff!important;padding:5px;border:1px solid #ecdcc0;box-shadow:0 6px 14px -8px rgba(169,80,47,.6)}
+.bl.idt{padding:4px}
+.dh-i.idt{padding:8px}
+.au-badge.idt{background:#fff!important;padding:9px}
+.ac-av{overflow:visible}
+#whoid{width:26px;height:26px;margin-right:6px}
