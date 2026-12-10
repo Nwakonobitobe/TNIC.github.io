@@ -239,6 +239,27 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .fr-go:focus-visible{outline:3px solid #e7c27f;outline-offset:3px}
 @media(max-width:900px){.fr-list{grid-template-columns:1fr}.fr-item:nth-last-child(2){border-bottom:0}}
 @media(max-width:560px){.fr-item{grid-template-columns:auto 5px minmax(0,1fr);gap:0 14px}.fr-go{grid-column:3;width:auto;height:auto;flex-direction:row;gap:8px;justify-self:start;margin-top:12px;padding:8px 16px;border-radius:999px}.fr-go small{padding:0}.fr-n{font-size:36px}}
+.rs-card,.rs-spot{position:relative}
+.bm{position:absolute;top:-1px;right:18px;z-index:2;width:34px;height:46px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 8px rgba(60,35,15,.25));transition:transform .2s}
+.bm svg{display:block;width:100%;height:100%}
+.bm path{fill:#fff;stroke:#d9cfc2;stroke-width:1.5;transition:fill .2s,stroke .2s}
+.bm .bm-s{fill:none;stroke:#b5aa9c;stroke-width:1.6;transition:fill .2s,stroke .2s}
+.bm:hover{transform:translateY(3px)}.bm:hover path{stroke:#a9502f}.bm:hover .bm-s{stroke:#a9502f}
+.bm[aria-pressed=true] path{fill:#a9502f;stroke:#a9502f}.bm[aria-pressed=true] .bm-s{fill:#f2c94c;stroke:#f2c94c}
+.bm:focus-visible{outline:3px solid #c9a05a;outline-offset:2px;border-radius:4px}
+.bm.pop{animation:bmpop .35s ease}@keyframes bmpop{40%{transform:translateY(6px) scale(1.12)}}
+.rs-spot .bm{right:28px;width:40px;height:56px}
+.fr-item .bm{top:-1px;right:0;width:30px;height:42px}
+.fr-item .bm path{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.35)}.fr-item .bm .bm-s{stroke:rgba(255,255,255,.5)}
+.fr-item .bm[aria-pressed=true] path{fill:#c9a05a;stroke:#c9a05a}.fr-item .bm[aria-pressed=true] .bm-s{fill:#2a1d16;stroke:#2a1d16}
+.fr-item{padding-right:44px}
+.rs-card .rs-cb h3,.rs-spot h3{padding-right:34px}
+.rs-filters .rs-sv{border-color:#e7c9b8;color:#a9502f}.rs-filters .rs-sv[aria-pressed=true]{background:#a9502f;border-color:#a9502f;color:#fff}.rs-filters .rs-sv[aria-pressed=true] span{color:#f2c94c}
+.rs-empty{grid-column:1/-1;padding:34px;border:1.5px dashed #e0d6c8;border-radius:22px;text-align:center;color:var(--soft);background:#fffdf9}
+.rs-empty b{display:block;font:600 24px 'Cormorant Garamond',Georgia,serif;color:#232323;margin-bottom:6px}
+.bm-toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 20px;border-radius:999px;background:#232323;color:#fff;font:500 14px 'IBM Plex Sans',sans-serif;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transition:opacity .25s,transform .25s}
+.bm-toast.on{opacity:1;transform:translate(-50%,0)}.bm-toast b{color:#f2c94c;font-weight:600}
+@media(max-width:560px){.fr-item{padding-right:36px}}
 </style>
 </head>
 <body>
@@ -382,10 +403,21 @@ if(rl)rl.innerHTML=spines([0,1,2,3,4,5]);if(rr)rr.innerHTML=spines([7,6,5,4,3,2]
  const cover=(d,big)=>{const [,,bg,fg]=ci(d.title);return `<div class="rs-cover${big?' big':''}" style="background:${bg};color:${fg}" aria-hidden="true"><i></i><b>${esc(d.title)}</b><small>${esc(d.by)}</small></div>`};
  const btn=d=>`<a class="rs-get${d.free?' free':''}" href="${esc(d.url)}" target="_blank" rel="noopener">${d.free?'Read free':'Get the book'} <span aria-hidden="true">&#8599;</span><span class="sr"> (opens ${esc(d.where)} in a new tab)</span></a>`;
  const s0=shelf[0];
- sp.innerHTML=`${cover(s0,true)}<div class="rs-sbody"><p class="rs-badge">&#9733; Start here</p><h3 id="rs-spot-t">${esc(s0.title)}</h3><p class="rs-by">by ${esc(s0.by)}</p><p>${esc(s0.lede)}</p><p class="rs-why"><strong>Why founders should read it:</strong> ${esc(s0.why)}</p><div class="rs-act">${btn(s0)}<span class="rs-where">${esc(s0.where)}</span></div></div>`;
+ const RIB=(t)=>`<button type="button" class="bm" data-bm="${esc(t)}" aria-pressed="false" aria-label="Bookmark ${esc(t)}" title="Bookmark this book"><svg viewBox="0 0 34 46" aria-hidden="true"><path d="M2 0h30v44l-15-11L2 44z"/><path class="bm-s" d="M17 9l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8z"/></svg></button>`;
+ sp.innerHTML=RIB(s0.title)+`${cover(s0,true)}<div class="rs-sbody"><p class="rs-badge">&#9733; Start here</p><h3 id="rs-spot-t">${esc(s0.title)}</h3><p class="rs-by">by ${esc(s0.by)}</p><p>${esc(s0.lede)}</p><p class="rs-why"><strong>Why founders should read it:</strong> ${esc(s0.why)}</p><div class="rs-act">${btn(s0)}<span class="rs-where">${esc(s0.where)}</span></div></div>`;
  const tags=['All'].concat([...new Set(shelf.map(d=>d.tag))]);let cur='All';
- fl.innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t==='All'}" data-t="${esc(t)}">${esc(t)}${t==='All'?'':' <span>'+shelf.filter(d=>d.tag===t).length+'</span>'}</button>`).join('');
- const draw=()=>{const list=shelf.filter((d,k)=>cur==='All'?k>0:d.tag===cur);gr.innerHTML=list.map(d=>`<article class="rs-card">${cover(d)}<div class="rs-cb"><div class="rs-meta"><span class="rs-tag">${esc(d.tag)}</span>${d.free?'<span class="rs-free">Free to read</span>':''}</div><h3>${esc(d.title)}</h3><p class="rs-by">by ${esc(d.by)}</p><p>${esc(d.lede)}</p><p class="rs-why"><strong>Why it matters:</strong> ${esc(d.why)}</p><div class="rs-act">${btn(d)}<span class="rs-where">${esc(d.where)}</span></div></div></article>`).join('')};
+ fl.innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t==='All'}" data-t="${esc(t)}">${esc(t)}${t==='All'?'':' <span>'+shelf.filter(d=>d.tag===t).length+'</span>'}</button>`).join('')+`<button type="button" class="rs-sv" aria-pressed="false" data-t="Saved">&#9873; My bookmarks <span id="bm-n">0</span></button>`;
+ const KEY='nic_vault_bookmarks';let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){}
+ const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
+ const fr=[...document.querySelectorAll('#further .fr-item')].map(li=>{const a=li.querySelector('.fr-go');return{title:li.querySelector('h3').textContent,by:li.querySelector('.fr-by').textContent,tag:li.querySelector('.fr-tag').textContent,lede:li.querySelector('.fr-why').textContent.replace(/^Read it for:\s*/,''),url:a.href,where:a.querySelector('small').textContent,col:li.style.getPropertyValue('--c').trim(),fr:1}});
+ document.querySelectorAll('#further .fr-item').forEach((li,k)=>li.insertAdjacentHTML('afterbegin',RIB(fr[k].title)));
+ const all=shelf.concat(fr);
+ const card=d=>{const c=d.fr?`<div class="rs-cover" style="background:${d.col};color:#fff" aria-hidden="true"><i></i><b>${esc(d.title)}</b><small>${esc(d.by)}</small></div>`:cover(d);return `<article class="rs-card">${RIB(d.title)}${c}<div class="rs-cb"><div class="rs-meta"><span class="rs-tag">${esc(d.tag)}</span>${d.free?'<span class="rs-free">Free to read</span>':''}</div><h3>${esc(d.title)}</h3><p class="rs-by">by ${esc(d.by)}</p><p>${esc(d.lede)}</p>${d.why?`<p class="rs-why"><strong>Why it matters:</strong> ${esc(d.why)}</p>`:''}<div class="rs-act">${btn(d)}<span class="rs-where">${esc(d.where)}</span></div></div></article>`};
+ const sync=()=>{document.querySelectorAll('.bm').forEach(b=>{const on=saved.includes(b.dataset.bm);b.setAttribute('aria-pressed',on);b.title=on?'Remove bookmark':'Bookmark this book';b.setAttribute('aria-label',(on?'Remove bookmark for ':'Bookmark ')+b.dataset.bm)});const n=document.getElementById('bm-n');if(n)n.textContent=saved.length};
+ const toast=document.createElement('div');toast.className='bm-toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+ const say=h=>{toast.innerHTML=h;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
+ const draw=()=>{if(cur==='Saved'){const list=saved.map(t=>all.find(d=>d.title===t)).filter(Boolean);gr.innerHTML=list.length?list.map(card).join(''):'<div class="rs-empty"><b>No bookmarks yet</b>Tap the ribbon on any book to save it here for later.</div>'}else{gr.innerHTML=shelf.filter((d,k)=>cur==='All'?k>0:d.tag===cur).map(card).join('')}sync()};
+ document.addEventListener('click',e=>{const b=e.target.closest('.bm');if(!b)return;const t=b.dataset.bm,i=saved.indexOf(t);if(i>-1){saved.splice(i,1);say('Removed from your bookmarks')}else{saved.push(t);say('<b>&#9873;</b> Saved to your bookmarks')}store();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(cur==='Saved')draw();else sync()});
  fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});draw()})();
 put('edGrid',cards(ed));put('prGrid',cards(pr));put('pdGrid',cards(pd));
 
