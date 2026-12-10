@@ -217,6 +217,28 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .rs-card .rs-by{margin:2px 0 8px;font-size:14px}
 .rs-card p{font-size:14.5px}
 @media(max-width:700px){.rs-spot{grid-template-columns:1fr;justify-items:start}.rs-spot .rs-cover{width:160px}.rs-card{grid-template-columns:90px minmax(0,1fr);gap:14px;padding:16px}}
+.fr{position:relative;overflow:hidden;background:radial-gradient(800px 420px at 100% 0,rgba(201,160,90,.22),transparent 60%),radial-gradient(700px 420px at 0 100%,rgba(169,80,47,.2),transparent 60%),linear-gradient(160deg,#1d1612,#2a1d16);color:#f6efe6;padding:clamp(60px,8vw,100px) max(5vw,16px)}
+.fr-in{max-width:1200px;margin:0 auto}
+.fr-head{max-width:720px;margin-bottom:36px}
+.fr-k{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 12.5px 'IBM Plex Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e7c27f}.fr-k span{width:28px;height:2px;background:#c9a05a}
+.fr h2{margin:0;color:#fff;font-size:clamp(36px,5vw,58px);line-height:1.05}.fr h2 em{color:#e7a37f}
+.fr-sub{margin:14px 0 0;color:#d1c2b4;font-size:17px;line-height:1.6}
+.fr-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;counter-reset:none}
+.fr-item{position:relative;display:grid;grid-template-columns:auto 6px minmax(0,1fr) auto;gap:0 18px;align-items:center;padding:26px 0;border-top:1px solid rgba(255,255,255,.12)}
+.fr-item:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.12)}
+.fr-n{font:italic 600 clamp(40px,4.4vw,56px)/1 'Cormorant Garamond',Georgia,serif;color:rgba(231,194,127,.4);min-width:1.6em;transition:color .2s}
+.fr-bar{align-self:stretch;border-radius:3px;background:var(--c);box-shadow:0 0 18px -2px var(--c)}
+.fr-tag{display:inline-block;font:600 11px 'IBM Plex Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e7c27f;margin-bottom:4px}
+.fr h3{margin:0;color:#fff;font-size:clamp(22px,2.2vw,27px);line-height:1.15}
+.fr-by{margin:3px 0 8px;color:#bfae9e;font-style:italic;font-size:14.5px}
+.fr-why{margin:0;color:#e3d7ca;font-size:15px;line-height:1.55}.fr-why b{color:#fff;font-weight:600}
+.fr-go{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:88px;height:88px;border-radius:50%;border:1px solid rgba(255,255,255,.25);color:#fff;text-decoration:none;text-align:center;transition:background .2s,border-color .2s,transform .2s}
+.fr-go span{font:600 14px 'IBM Plex Sans',sans-serif}.fr-go small{font-size:10px;color:#c9b9aa;line-height:1.15;padding:0 8px}.fr-go i{font-style:normal;color:#e7c27f}
+.fr-item:hover .fr-n{color:#e7c27f}
+.fr-go:hover{background:#fff;border-color:#fff;color:#232323;transform:rotate(-8deg)}.fr-go:hover small{color:#6b645b}.fr-go:hover i{color:#a9502f}
+.fr-go:focus-visible{outline:3px solid #e7c27f;outline-offset:3px}
+@media(max-width:900px){.fr-list{grid-template-columns:1fr}.fr-item:nth-last-child(2){border-bottom:0}}
+@media(max-width:560px){.fr-item{grid-template-columns:auto 5px minmax(0,1fr);gap:0 14px}.fr-go{grid-column:3;width:auto;height:auto;flex-direction:row;gap:8px;justify-self:start;margin-top:12px;padding:8px 16px;border-radius:999px}.fr-go small{padding:0}.fr-n{font-size:36px}}
 </style>
 </head>
 <body>
@@ -263,6 +285,17 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
   <article class="rs-spot" id="rs-spot" aria-labelledby="rs-spot-t"></article>
   <div class="rs-filters" role="group" aria-label="Filter books by topic" id="rs-f"></div>
   <div class="rs-grid" id="rs-grid" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="fr" id="further" aria-labelledby="fr-h">
+ <div class="fr-in">
+  <div class="fr-head">
+   <p class="fr-k"><span></span>Further reading</p>
+   <h2 id="fr-h">What to read <em>next</em></h2>
+   <p class="fr-sub">Six more books we recommend for founders who want sharper messaging, clearer positioning and a better grasp of building in emerging markets.</p>
+  </div>
+  <ol class="fr-list"><li class="fr-item" style="--c:#1d6f8c"><span class="fr-n">01</span><span class="fr-bar" aria-hidden="true"></span><div class="fr-body"><span class="fr-tag">Messaging</span><h3>Building a StoryBrand 2.0</h3><p class="fr-by">Donald Miller</p><p class="fr-why"><b>Read it for:</b> Make your website and pitch about the customer’s story, not yours, using a simple seven-part framework.</p></div><a class="fr-go" href="https://www.harpercollinsleadership.com/9781400248872/building-a-storybrand-2-0" target="_blank" rel="noopener" aria-label="Find Building a StoryBrand 2.0 at HarperCollins Leadership (opens in a new tab)"><span>Find it</span><small>HarperCollins Leadership</small><i aria-hidden="true">&#8599;</i></a></li><li class="fr-item" style="--c:#c9a05a"><span class="fr-n">02</span><span class="fr-bar" aria-hidden="true"></span><div class="fr-body"><span class="fr-tag">Customer discovery</span><h3>The Mom Test</h3><p class="fr-by">Rob Fitzpatrick</p><p class="fr-why"><b>Read it for:</b> Ask questions that get honest answers about your idea, even from people who want to be kind to you.</p></div><a class="fr-go" href="https://momtestbook.com/" target="_blank" rel="noopener" aria-label="Find The Mom Test at Official site (opens in a new tab)"><span>Find it</span><small>Official site</small><i aria-hidden="true">&#8599;</i></a></li><li class="fr-item" style="--c:#6b3a7a"><span class="fr-n">03</span><span class="fr-bar" aria-hidden="true"></span><div class="fr-body"><span class="fr-tag">Positioning</span><h3>Obviously Awesome</h3><p class="fr-by">April Dunford</p><p class="fr-why"><b>Read it for:</b> Work out who your product is truly for and what to compare it with, so customers get it straight away.</p></div><a class="fr-go" href="https://www.aprildunford.com/" target="_blank" rel="noopener" aria-label="Find Obviously Awesome at Author’s site (opens in a new tab)"><span>Find it</span><small>Author’s site</small><i aria-hidden="true">&#8599;</i></a></li><li class="fr-item" style="--c:#2f7d5b"><span class="fr-n">04</span><span class="fr-bar" aria-hidden="true"></span><div class="fr-body"><span class="fr-tag">Africa &amp; innovation</span><h3>The Prosperity Paradox</h3><p class="fr-by">Clayton M. Christensen, Efosa Ojomo and Karen Dillon</p><p class="fr-why"><b>Read it for:</b> See why building new markets, often with examples from Nigeria and other emerging economies, can create lasting prosperity.</p></div><a class="fr-go" href="https://harpercollins.com.au/products/9780062891679" target="_blank" rel="noopener" aria-label="Find The Prosperity Paradox at HarperCollins (opens in a new tab)"><span>Find it</span><small>HarperCollins</small><i aria-hidden="true">&#8599;</i></a></li><li class="fr-item" style="--c:#a9502f"><span class="fr-n">05</span><span class="fr-bar" aria-hidden="true"></span><div class="fr-body"><span class="fr-tag">Ideas that stick</span><h3>Made to Stick</h3><p class="fr-by">Chip Heath and Dan Heath</p><p class="fr-why"><b>Read it for:</b> Learn the six traits that make a message memorable, so investors and customers repeat your story for you.</p></div><a class="fr-go" href="https://www.penguinrandomhouse.com/books/77687/made-to-stick-by-chip-heath-and-dan-heath/9781400064281/" target="_blank" rel="noopener" aria-label="Find Made to Stick at Penguin Random House (opens in a new tab)"><span>Find it</span><small>Penguin Random House</small><i aria-hidden="true">&#8599;</i></a></li><li class="fr-item" style="--c:#b23a48"><span class="fr-n">06</span><span class="fr-bar" aria-hidden="true"></span><div class="fr-body"><span class="fr-tag">Behaviour &amp; brand</span><h3>Alchemy</h3><p class="fr-by">Rory Sutherland</p><p class="fr-why"><b>Read it for:</b> Discover why people buy for reasons that are not strictly logical, and how small changes in framing can transform results.</p></div><a class="fr-go" href="https://www.penguin.co.uk/books/430379/alchemy-by-rory-sutherland" target="_blank" rel="noopener" aria-label="Find Alchemy at Penguin (opens in a new tab)"><span>Find it</span><small>Penguin</small><i aria-hidden="true">&#8599;</i></a></li></ol>
  </div>
 </section>
 
