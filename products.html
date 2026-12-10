@@ -193,6 +193,12 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .cs-bar span{margin-left:12px;flex:1;max-width:340px;padding:4px 12px;border-radius:8px;background:#1d1d1d;color:#a9a9a9;font:500 12.5px 'IBM Plex Sans',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cs-shot img{display:block;width:100%;height:auto}
 @media(max-width:900px){.cs-in{grid-template-columns:1fr}.cs-shot{transform:none}}
+.cs-alt{background:radial-gradient(800px 400px at 0 100%,#f3ead8,transparent 65%),#fff}
+.cs-alt .cs-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cs-tall{max-width:400px;justify-self:center;width:100%;transform:perspective(1400px) rotateY(4deg)}
+.cs-tall .cs-bar span{font-size:11.5px}
+.cs-alt .cs-tag{background:#f6eedc;color:#8a6623}
+@media(max-width:900px){.cs-alt .cs-in{grid-template-columns:1fr}.cs-alt .cs-txt{order:-1}.cs-tall{transform:none;max-width:360px}}
 </style>
 </head>
 <body>
@@ -262,6 +268,26 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
    <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.theclarificationstudio.com</span></div>
    <img src="img/clarity-studio.png" width="1259" height="541" loading="lazy" decoding="async" alt="Clarity Studio home screen: a sidebar with Home, Search, Ideas, Usage and Settings, and a prompt asking 'What's the idea?' with a box to describe it, attach files or talk it through.">
   </figure>
+ </div>
+</section>
+
+<section class="band cs cs-alt" id="incubator" aria-labelledby="inc-h">
+ <div class="cs-in">
+  <figure class="cs-shot cs-tall">
+   <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><span>incubator.theclarificationstudio.com</span></div>
+   <img src="img/incubator.png" width="392" height="555" loading="lazy" decoding="async" alt="Incubator portal sign-in screen: 'Welcome Back', with email and password fields, a Sign In button, Continue with Google, and a Sign up link.">
+  </figure>
+  <div class="cs-txt">
+   <span class="cs-tag">For programmes</span>
+   <h2 id="inc-h">Incubator</h2>
+   <p class="cs-lede">A private portal for incubators, accelerators and founder programmes. See every founder in your cohort side by side, with the same structured clarity analysis, in one place.</p>
+   <ul class="cs-pts">
+    <li><span aria-hidden="true">&#10003;</span>Your own programme portal with secure sign-in, by email or Google</li>
+    <li><span aria-hidden="true">&#10003;</span>Follow each founder&rsquo;s thinking as their idea takes shape</li>
+    <li><span aria-hidden="true">&#10003;</span>Compare a whole cohort and spot who needs support</li>
+   </ul>
+   <div class="cs-btns"><a class="cs-b" href="https://incubator.theclarificationstudio.com/" target="_blank" rel="noopener">Open the Incubator portal &#8599;</a><a class="cs-l" href="contact.html#contact-form">Set it up for your programme &rarr;</a></div>
+  </div>
  </div>
 </section>
 
