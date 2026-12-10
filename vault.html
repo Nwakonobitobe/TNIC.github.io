@@ -206,8 +206,8 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .rs-filters button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #e4ded4;background:#fff;color:#3a352f;font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
 .rs-filters button span{font-size:12px;color:#8a8177}
 .rs-filters button[aria-pressed=true]{background:#232323;border-color:#232323;color:#fff}.rs-filters button[aria-pressed=true] span{color:#c9a05a}
-.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:20px}
-.rs-card{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:20px;padding:20px;border-radius:22px;background:#fff;border:1px solid #ebe4d8;box-shadow:0 18px 40px -34px rgba(60,35,15,.6);transition:transform .2s,box-shadow .2s}
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px}
+.rs-card{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:16px;padding:18px;border-radius:22px;background:#fff;border:1px solid #ebe4d8;box-shadow:0 18px 40px -34px rgba(60,35,15,.6);transition:transform .2s,box-shadow .2s}
 .rs-card:hover{transform:translateY(-3px);box-shadow:0 24px 46px -30px rgba(60,35,15,.6)}
 .rs-card .rs-cover b{font-size:15px}.rs-card .rs-cover small{font-size:9px}
 .rs-meta{display:flex;gap:8px;margin-bottom:6px}
@@ -244,7 +244,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 <main>
 <section class="band vaultb" id="home">
  <h1>The Vault</h1>
- <p class="vlede">Our recommended reading shelf: books on story, numbers, money and markets that we think every founder should read.</p>
+ <p class="vlede">Our recommended reading shelf: books on story, persuasion and brand that we think every founder should read.</p>
  <div class="shelf" role="img" aria-label="Bookshelf with a revolving cabinet of the Vault's recommended books">
   <div class="rack" id="rackL"></div>
   <div class="cab"><div class="cabtop"></div><div class="cabstage"><div class="prism" id="prism"></div></div><div class="cabbase"></div></div>
@@ -317,14 +317,12 @@ const eds=[
 ];
 put('eList',eds.map((d,i)=>`<article class="ed"><div class="meta"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="tag">${esc(d.tag)}</span></div><div><h3>${esc(d.title)}</h3><p>${esc(d.lede)}</p><ul>${d.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="more" href="contact.html#contact-form">Ask about this →</a></div></article>`).join(''));
 const marks=["#b23a48", "#2f7d5b", "#2d5a9e", "#e0b03c", "#6b3a7a"];
-const books=[["The Fortune Cookie Principle","Bernadette Jiwa","#f7efe2","#b23a48"],["Principles of Statistics","M. G. Bulmer","#232323","#f9f9f7"],["Finance for Non-Financial Managers","Gene Siciliano","#a9502f","#fff"],["Day to Day Economics","Satish Y. Deodhar","#c9a05a","#232323"],["Warren Buffett's 3 Favorite Books","Preston George Pysh","#f5f1ec","#232323"],["The Way to Wealth","Benjamin Franklin","#3a3a39","#e9d6b0"]];
+const books=[["The Fortune Cookie Principle","Bernadette Jiwa","#f7efe2","#b23a48"],["A Story is a Deal","Will Storr","#161616","#f2a65a"],["Brand Thinking and Other Noble Pursuits","Debbie Millman","#e9a47e","#232323"],["Designing Brand Identity","Alina Wheeler","#2a4f9a","#fff"]];
 const shelf=[
- {tag:"Storytelling",title:"The Fortune Cookie Principle",by:"Bernadette Jiwa",url:"https://thestoryoftelling.com/books",where:"Author\u2019s site",lede:"A practical guide to brand story: why the meaning behind a business matters more than its list of features, with twenty prompts to help you find and tell that story.",why:"Your pitch, website and product all tell a story. This helps you find yours before you build the deck."},
- {tag:"Statistics",title:"Principles of Statistics",by:"M. G. Bulmer",url:"https://store.doverpublications.com/collections/math-probability-and-statistics/products/9780486135205",where:"Dover Publications",lede:"A compact, rigorous introduction to probability and statistical inference, from distributions to estimation and testing.",why:"Read market research and survey results with confidence, without being fooled by them."},
- {tag:"Finance",title:"Finance for Non-Financial Managers",by:"Gene Siciliano",url:"https://www.mheducation.com/highered/mhp/product/finance-nonfinancial-managers-second-edition-briefcase-books-series.html",where:"McGraw Hill",lede:"A plain-language guide to reading financial statements, budgeting and making decisions with the numbers.",why:"Know your margins, cash flow and runway before an investor asks about them."},
- {tag:"Economics",title:"Day to Day Economics",by:"Satish Y. Deodhar",url:"https://www.penguin.co.in/?p=73588",where:"Penguin India",lede:"Everyday economic ideas such as prices, markets, inflation, trade and policy, explained through familiar situations.",why:"See how inflation, exchange rates and policy shape the prices your customers can pay."},
- {tag:"Investing",title:"Warren Buffett's 3 Favorite Books",by:"Preston George Pysh",url:"https://www.abebooks.co.uk/9780982967621/Warren-Buffetts-Favorite-Books-Guide-0982967624/plp",where:"AbeBooks",lede:"A guide to the ideas in the three books Buffett recommends most, covering value investing, margin of safety and reading financial statements.",why:"Learn how investors judge value, so you can speak their language when you raise."},
- {tag:"Classics",title:"The Way to Wealth",by:"Benjamin Franklin",url:"https://www.gutenberg.org/ebooks/43855",where:"Project Gutenberg",free:true,lede:"Franklin\u2019s 1758 essay of practical advice on industry, frugality and prudence, drawn from Poor Richard\u2019s Almanack.",why:"Short, timeless lessons on discipline and thrift that you can read in one sitting."}];
+ {tag:"Brand story",title:"The Fortune Cookie Principle",by:"Bernadette Jiwa",url:"https://thestoryoftelling.com/books",where:"Author\u2019s site",lede:"A practical guide to brand story: why the meaning behind a business matters more than its list of features, with twenty prompts to help you find and tell that story.",why:"Your pitch, website and product all tell a story. This helps you find yours before you build the deck."},
+ {tag:"Storytelling",title:"A Story is a Deal",by:"Will Storr",url:"https://www.hachette.co.uk/titles/will-storr/a-story-is-a-deal/9780349437224",where:"Hachette UK",lede:"Will Storr draws on psychology and neuroscience to show how stories can be used to pitch, earn loyalty, motivate a team and lead with conviction.",why:"Every pitch is a story that asks for a deal. This shows you how to shape yours so investors and customers lean in."},
+ {tag:"Branding",title:"Brand Thinking and Other Noble Pursuits",by:"Debbie Millman",url:"https://www.debbiemillman.com/brand-thinking",where:"Author\u2019s site",lede:"Conversations with leading designers, strategists and thinkers about why people brand the world around them, and what makes a brand mean something.",why:"Hear how the people behind well-known brands think before you decide what yours should stand for."},
+ {tag:"Brand identity",title:"Designing Brand Identity",by:"Alina Wheeler",url:"https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8",where:"Wiley, latest edition",lede:"A step-by-step guide to building a brand identity, from research and strategy through naming, design, launch and keeping the brand consistent.",why:"A practical roadmap for when it is time to name your company, design your logo and keep your brand consistent as you grow."}];
 const ringEl=document.getElementById('ring');
 if(ringEl){const n=books.length;ringEl.innerHTML=books.map(([t,k,bg,fg],i)=>`<div class="book" style="background:${bg};color:${fg};transform:rotateY(${i*360/n}deg) translateZ(calc(var(--sz) * .3))"><i class="mark" style="background:${marks[i%marks.length]}"></i><b>${esc(t)}</b><small>${esc(k)}</small></div>`).join('')}
 const boltEl=document.getElementById('bolts');
@@ -338,10 +336,10 @@ const vbooks=[
 ];
 const prismEl=document.getElementById('prism');
 if(prismEl){const n=books.length;prismEl.innerHTML=books.map(([t,k,bg,fg],i)=>`<div class="face" style="background:${bg};color:${fg};transform:rotateY(${i*360/n}deg) translateZ(calc(var(--w) * ${(0.5/Math.tan(Math.PI/n)+.02).toFixed(3)}))"><i class="mark" style="background:${marks[i%marks.length]}"></i><b>${esc(t)}</b><small>${esc(k)}</small></div>`).join('')}
-const spineH=[170,150,175,160,185,165];
+const spineH=[170,150,185,165];
 const spines=o=>o.map(i=>{const [t,,bg,fg]=books[i];return `<span class="spine" style="background:${bg};color:${fg};height:${spineH[i]}px" title="${esc(t)}">${esc(t)}</span>`}).join('');
 const rl=document.getElementById('rackL'),rr=document.getElementById('rackR');
-if(rl)rl.innerHTML=spines([0,1,2,3,4,5]);if(rr)rr.innerHTML=spines([5,4,3,2,1,0]);
+if(rl)rl.innerHTML=spines([0,1,2,3,0,1]);if(rr)rr.innerHTML=spines([3,2,1,0,3,2]);
 (function(){const sp=document.getElementById('rs-spot'),gr=document.getElementById('rs-grid'),fl=document.getElementById('rs-f');if(!sp||!gr)return;
  const ci=t=>books.find(b=>b[0]===t)||["", "", "#a9502f","#fff"];
  const cover=(d,big)=>{const [,,bg,fg]=ci(d.title);return `<div class="rs-cover${big?' big':''}" style="background:${bg};color:${fg}" aria-hidden="true"><i></i><b>${esc(d.title)}</b><small>${esc(d.by)}</small></div>`};
