@@ -199,6 +199,13 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .cs-tall .cs-bar span{font-size:11.5px}
 .cs-alt .cs-tag{background:#f6eedc;color:#8a6623}
 @media(max-width:900px){.cs-alt .cs-in{grid-template-columns:1fr}.cs-alt .cs-txt{order:-1}.cs-tall{transform:none;max-width:360px}}
+.cs-duo{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:18px;align-items:center}
+.cs-duo .cs-shot{transform:none}.cs-duo .cs-side{order:-1}
+.cs-duo .cs-side{box-shadow:0 30px 60px -28px rgba(20,10,5,.65),0 0 0 1px rgba(0,0,0,.08)}
+.cs-side .cs-bar{padding:8px 10px}.cs-side .cs-bar i{width:9px;height:9px}
+.cs-duo .cs-shot:hover{transform:translateY(-4px)}
+.cs-duo .cs-shot{transition:transform .3s}
+@media(max-width:900px){.cs-duo{gap:12px}}
 </style>
 </head>
 <body>
@@ -264,10 +271,16 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
    </ul>
    <div class="cs-btns"><a class="cs-b" href="https://app.theclarificationstudio.com/" target="_blank" rel="noopener">Open Clarity Studio &#8599;</a><a class="cs-l" href="contact.html#contact-form">Ask us about it &rarr;</a></div>
   </div>
-  <figure class="cs-shot">
+  <div class="cs-duo">
+  <figure class="cs-shot cs-main">
    <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.theclarificationstudio.com</span></div>
    <img src="img/clarity-studio.png" width="1259" height="541" loading="lazy" decoding="async" alt="Clarity Studio home screen: a sidebar with Home, Search, Ideas, Usage and Settings, and a prompt asking 'What's the idea?' with a box to describe it, attach files or talk it through.">
   </figure>
+   <figure class="cs-shot cs-side">
+    <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img src="img/clarity-signin.png" width="367" height="557" loading="lazy" decoding="async" alt="Clarity sign-in screen: 'Sign in to Clarity, pick up where you left off with your ideas', with email and password fields, a Sign in button and Continue with Google.">
+   </figure>
+  </div>
  </div>
 </section>
 
