@@ -174,6 +174,25 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 #top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#232323;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:30;display:grid;place-items:center}
 #top.show{opacity:1;transform:none;pointer-events:auto}
 #top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cs{background:radial-gradient(800px 400px at 100% 0,#f6e9e2,transparent 65%),#fbf8f3}
+.cs-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(28px,4vw,56px);align-items:center}
+.cs-tag{display:inline-block;padding:5px 14px;border-radius:999px;background:#f6e9e2;color:#a9502f;font:600 12.5px 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.cs h2{margin:12px 0 12px;font-size:clamp(36px,4.6vw,56px)}
+.cs-lede{margin:0 0 18px;color:var(--soft);font-size:17px;line-height:1.65}
+.cs-pts{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.cs-pts li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.cs-pts span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#a9502f;color:#fff;font-size:12px;margin-top:1px}
+.cs-btns{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cs-b{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;background:linear-gradient(145deg,#c4693f,#a9502f);color:#fff;font:600 15.5px 'IBM Plex Sans',sans-serif;text-decoration:none;box-shadow:0 12px 24px -12px rgba(169,80,47,.9)}
+.cs-b:hover{transform:translateY(-1px)}
+.cs-l{color:#a9502f;font-weight:600;text-decoration:none}.cs-l:hover{text-decoration:underline}
+.cs-shot{margin:0;border-radius:16px;overflow:hidden;background:#1d1d1d;box-shadow:0 40px 80px -40px rgba(30,20,10,.65),0 0 0 1px rgba(0,0,0,.08);transform:perspective(1400px) rotateY(-4deg);transition:transform .4s}
+.cs-shot:hover{transform:none}
+.cs-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#2b2b2b;border-bottom:1px solid #3a3a3a}
+.cs-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.cs-bar i:nth-child(2){background:#febc2e}.cs-bar i:nth-child(3){background:#28c840}
+.cs-bar span{margin-left:12px;flex:1;max-width:340px;padding:4px 12px;border-radius:8px;background:#1d1d1d;color:#a9a9a9;font:500 12.5px 'IBM Plex Sans',sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-shot img{display:block;width:100%;height:auto}
+@media(max-width:900px){.cs-in{grid-template-columns:1fr}.cs-shot{transform:none}}
 </style>
 </head>
 <body>
@@ -224,6 +243,26 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
   <p class="pnot">Not sure which one? <a href="contact.html#contact-form">Tell us what you're building</a>.</p>
  </div>
  <a class="mouse" href="#reads" aria-label="Scroll to products"><span class="wheel"></span></a>
+</section>
+
+<section class="band cs" id="clarity-studio" aria-labelledby="cs-h">
+ <div class="cs-in">
+  <div class="cs-txt">
+   <span class="cs-tag">For founders</span>
+   <h2 id="cs-h">Clarity Studio</h2>
+   <p class="cs-lede">Describe your idea in plain words and find out how strong it is. Clarity Studio turns an idea-stage tangle into clear, structured thinking, grounded in the realities of building in Nigeria and across Africa.</p>
+   <ul class="cs-pts">
+    <li><span aria-hidden="true">&#10003;</span>Type, paste links, drop a file or simply talk your idea through</li>
+    <li><span aria-hidden="true">&#10003;</span>Structured analysis of your customers, competitors and market</li>
+    <li><span aria-hidden="true">&#10003;</span>Keep every idea in its own space, and come back to it any time</li>
+   </ul>
+   <div class="cs-btns"><a class="cs-b" href="https://app.theclarificationstudio.com/" target="_blank" rel="noopener">Open Clarity Studio &#8599;</a><a class="cs-l" href="contact.html#contact-form">Ask us about it &rarr;</a></div>
+  </div>
+  <figure class="cs-shot">
+   <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.theclarificationstudio.com</span></div>
+   <img src="img/clarity-studio.png" width="1259" height="541" loading="lazy" decoding="async" alt="Clarity Studio home screen: a sidebar with Home, Search, Ideas, Usage and Settings, and a prompt asking 'What's the idea?' with a box to describe it, attach files or talk it through.">
+  </figure>
+ </div>
 </section>
 
 <section class="band" id="reads">
