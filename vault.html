@@ -244,7 +244,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 <main>
 <section class="band vaultb" id="home">
  <h1>The Vault</h1>
- <p class="vlede">Our recommended reading shelf: books on story, persuasion and brand that we think every founder should read.</p>
+ <p class="vlede">Our recommended reading shelf: books on story, brand, strategy and building a business that we think every founder should read.</p>
  <div class="shelf" role="img" aria-label="Bookshelf with a revolving cabinet of the Vault's recommended books">
   <div class="rack" id="rackL"></div>
   <div class="cab"><div class="cabtop"></div><div class="cabstage"><div class="prism" id="prism"></div></div><div class="cabbase"></div></div>
@@ -317,12 +317,16 @@ const eds=[
 ];
 put('eList',eds.map((d,i)=>`<article class="ed"><div class="meta"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="tag">${esc(d.tag)}</span></div><div><h3>${esc(d.title)}</h3><p>${esc(d.lede)}</p><ul>${d.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="more" href="contact.html#contact-form">Ask about this →</a></div></article>`).join(''));
 const marks=["#b23a48", "#2f7d5b", "#2d5a9e", "#e0b03c", "#6b3a7a"];
-const books=[["The Fortune Cookie Principle","Bernadette Jiwa","#f7efe2","#b23a48"],["A Story is a Deal","Will Storr","#161616","#f2a65a"],["Brand Thinking and Other Noble Pursuits","Debbie Millman","#e9a47e","#232323"],["Designing Brand Identity","Alina Wheeler","#2a4f9a","#fff"]];
+const books=[["The Fortune Cookie Principle","Bernadette Jiwa","#f7efe2","#b23a48"],["A Story is a Deal","Will Storr","#161616","#f2a65a"],["Brand Thinking and Other Noble Pursuits","Debbie Millman","#e9a47e","#232323"],["Designing Brand Identity","Alina Wheeler","#2a4f9a","#fff"],["Brand Strategy in Three Steps","Jay Mandel","#3c4150","#e4e4e4"],["Branding: In Five and a Half Steps","Michael Johnson","#e5352b","#fff"],["Different","Youngme Moon","#9c3a3f","#fff"],["Zero to Sold","Arvid Kahl","#f6efe2","#1c1c1c"]];
 const shelf=[
  {tag:"Brand story",title:"The Fortune Cookie Principle",by:"Bernadette Jiwa",url:"https://thestoryoftelling.com/books",where:"Author\u2019s site",lede:"A practical guide to brand story: why the meaning behind a business matters more than its list of features, with twenty prompts to help you find and tell that story.",why:"Your pitch, website and product all tell a story. This helps you find yours before you build the deck."},
  {tag:"Storytelling",title:"A Story is a Deal",by:"Will Storr",url:"https://www.hachette.co.uk/titles/will-storr/a-story-is-a-deal/9780349437224",where:"Hachette UK",lede:"Will Storr draws on psychology and neuroscience to show how stories can be used to pitch, earn loyalty, motivate a team and lead with conviction.",why:"Every pitch is a story that asks for a deal. This shows you how to shape yours so investors and customers lean in."},
  {tag:"Branding",title:"Brand Thinking and Other Noble Pursuits",by:"Debbie Millman",url:"https://www.debbiemillman.com/brand-thinking",where:"Author\u2019s site",lede:"Conversations with leading designers, strategists and thinkers about why people brand the world around them, and what makes a brand mean something.",why:"Hear how the people behind well-known brands think before you decide what yours should stand for."},
- {tag:"Brand identity",title:"Designing Brand Identity",by:"Alina Wheeler",url:"https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8",where:"Wiley, latest edition",lede:"A step-by-step guide to building a brand identity, from research and strategy through naming, design, launch and keeping the brand consistent.",why:"A practical roadmap for when it is time to name your company, design your logo and keep your brand consistent as you grow."}];
+ {tag:"Brand identity",title:"Designing Brand Identity",by:"Alina Wheeler",url:"https://www.wiley-vch.de/en/areas-interest/art-culture/designing-brand-identity-978-1-119-98481-8",where:"Wiley, latest edition",lede:"A step-by-step guide to building a brand identity, from research and strategy through naming, design, launch and keeping the brand consistent.",why:"A practical roadmap for when it is time to name your company, design your logo and keep your brand consistent as you grow."},
+ {tag:"Brand strategy",title:"Brand Strategy in Three Steps",by:"Jay Mandel",url:"https://www.koganpage.com/product/brand-strategy-in-three-steps-9781398609792",where:"Kogan Page",lede:"A purpose-driven method for building a brand around what the company truly values, worked through in three stages: identity, intention and implementation.",why:"Turns vague values into a written brand plan you can act on, which is useful before you hire, launch or rebrand."},
+ {tag:"Branding",title:"Branding: In Five and a Half Steps",by:"Michael Johnson",url:"https://www.thamesandhudson.com/products/branding-in-five-and-a-half-steps",where:"Thames & Hudson",lede:"A highly visual walk through the whole branding process, from research and strategy to design and rollout, illustrated with real identity projects from around the world.",why:"Shows you what good branding work looks like step by step, so you can brief a designer, or do it yourself, with confidence."},
+ {tag:"Differentiation",title:"Different",by:"Youngme Moon",url:"https://www.penguin.com.au/books/different-9780307460868",where:"Penguin",lede:"A Harvard Business School professor explains why chasing competitors feature by feature makes brands look the same, and how the standouts break away from the herd.",why:"In a crowded market, copying rivals makes you invisible. This helps you find a way to be meaningfully different."},
+ {tag:"Bootstrapping",title:"Zero to Sold",by:"Arvid Kahl",url:"https://zerotosold.com/",where:"Book\u2019s site",lede:"A founder\u2019s detailed account of starting, growing and selling a self-funded software business, from finding a niche to running it sustainably and handing it over.",why:"A practical playbook for building without investors, which suits many founders across Nigeria and Africa."}];
 const ringEl=document.getElementById('ring');
 if(ringEl){const n=books.length;ringEl.innerHTML=books.map(([t,k,bg,fg],i)=>`<div class="book" style="background:${bg};color:${fg};transform:rotateY(${i*360/n}deg) translateZ(calc(var(--sz) * .3))"><i class="mark" style="background:${marks[i%marks.length]}"></i><b>${esc(t)}</b><small>${esc(k)}</small></div>`).join('')}
 const boltEl=document.getElementById('bolts');
@@ -335,11 +339,11 @@ const vbooks=[
  {tag:"Classic",title:"The Way to Wealth",url:"https://www.gutenberg.org/ebooks/43855",by:"Benjamin Franklin",lede:"Franklin's 1758 essay of practical advice on industry, frugality and prudence, drawn from Poor Richard's Almanack."}
 ];
 const prismEl=document.getElementById('prism');
-if(prismEl){const n=books.length;prismEl.innerHTML=books.map(([t,k,bg,fg],i)=>`<div class="face" style="background:${bg};color:${fg};transform:rotateY(${i*360/n}deg) translateZ(calc(var(--w) * ${(0.5/Math.tan(Math.PI/n)+.02).toFixed(3)}))"><i class="mark" style="background:${marks[i%marks.length]}"></i><b>${esc(t)}</b><small>${esc(k)}</small></div>`).join('')}
-const spineH=[170,150,185,165];
+if(prismEl){const pb=books.slice(0,6),n=pb.length;prismEl.innerHTML=pb.map(([t,k,bg,fg],i)=>`<div class="face" style="background:${bg};color:${fg};transform:rotateY(${i*360/n}deg) translateZ(calc(var(--w) * ${(0.5/Math.tan(Math.PI/n)+.02).toFixed(3)}))"><i class="mark" style="background:${marks[i%marks.length]}"></i><b>${esc(t)}</b><small>${esc(k)}</small></div>`).join('')}
+const spineH=[170,150,185,165,175,160,180,155];
 const spines=o=>o.map(i=>{const [t,,bg,fg]=books[i];return `<span class="spine" style="background:${bg};color:${fg};height:${spineH[i]}px" title="${esc(t)}">${esc(t)}</span>`}).join('');
 const rl=document.getElementById('rackL'),rr=document.getElementById('rackR');
-if(rl)rl.innerHTML=spines([0,1,2,3,0,1]);if(rr)rr.innerHTML=spines([3,2,1,0,3,2]);
+if(rl)rl.innerHTML=spines([0,1,2,3,4,5]);if(rr)rr.innerHTML=spines([7,6,5,4,3,2]);
 (function(){const sp=document.getElementById('rs-spot'),gr=document.getElementById('rs-grid'),fl=document.getElementById('rs-f');if(!sp||!gr)return;
  const ci=t=>books.find(b=>b[0]===t)||["", "", "#a9502f","#fff"];
  const cover=(d,big)=>{const [,,bg,fg]=ci(d.title);return `<div class="rs-cover${big?' big':''}" style="background:${bg};color:${fg}" aria-hidden="true"><i></i><b>${esc(d.title)}</b><small>${esc(d.by)}</small></div>`};
