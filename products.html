@@ -258,6 +258,18 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 @media(prefers-reduced-motion:reduce){.pb-chip{animation:none}}
 .pb .mouse{border-color:rgba(255,255,255,.7)}.pb .mouse .wheel{background:#fff}
 @media(max-width:900px){.pb-in{grid-template-columns:1fr}.pb-art{min-height:0;max-width:560px;width:100%;justify-self:center}.pb-list{max-width:none}}
+.cs-vid{max-width:1200px;margin:clamp(44px,6vw,72px) auto 0}
+.cs-vhead{max-width:680px;margin:0 auto 22px;text-align:center}
+.cs-vhead h3{margin:8px 0 8px;font-size:clamp(26px,3vw,36px);line-height:1.15}
+.cs-vhead p{margin:0;color:var(--soft,#6b645b);font-size:16px;line-height:1.6}
+.cs-vframe{position:relative;transform:none!important;margin:0}
+.cs-vframe video{display:block;width:100%;height:auto;aspect-ratio:1248/562;background:#212121}
+.cs-play{position:absolute;left:50%;top:calc(50% + 14px);transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:14px 22px 14px 16px;border:0;border-radius:999px;background:rgba(35,35,35,.82);color:#fff;font:600 15px 'IBM Plex Sans',sans-serif;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transition:background .2s,transform .2s}
+.cs-play svg{width:30px;height:30px;padding:6px;border-radius:50%;background:#c9a05a;fill:#232323}
+.cs-play:hover{background:#a9502f;transform:translate(-50%,-50%) scale(1.04)}
+.cs-play:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}
+.cs-vframe.playing .cs-play{opacity:0;pointer-events:none}
+@media(max-width:560px){.cs-play span{display:none}.cs-play{padding:10px}}
 </style>
 </head>
 <body>
@@ -330,6 +342,14 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
     <img src="img/clarity-signin.png" width="367" height="557" loading="lazy" decoding="async" alt="Clarity sign-in screen: 'Sign in to Clarity, pick up where you left off with your ideas', with email and password fields, a Sign in button and Continue with Google.">
    </figure>
   </div>
+ </div>
+ <div class="cs-vid">
+  <div class="cs-vhead"><span class="cs-tag">Watch it in action</span><h3>See Clarity Studio, from sign-up to your first idea report</h3><p>A one-minute walkthrough: create an account, describe an idea, then see its strength score, reports and next steps.</p></div>
+  <figure class="cs-shot cs-vframe">
+   <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.theclarificationstudio.com</span></div>
+   <video id="csVideo" src="img/clarity-demo.mp4" poster="img/clarity-demo-poster.jpg" width="1248" height="562" muted playsinline loop controls preload="metadata" aria-label="Screen recording of Clarity Studio: signing up, describing an idea, and viewing the idea strength report"></video>
+   <button type="button" class="cs-play" id="csPlay" aria-label="Play the Clarity Studio walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Play walkthrough</span></button>
+  </figure>
  </div>
 </section>
 
@@ -463,6 +483,14 @@ top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 }
+</script>
+<script>
+(function(){var v=document.getElementById('csVideo'),b=document.getElementById('csPlay');if(!v)return;var f=v.parentNode;
+function st(){f.classList.toggle('playing',!v.paused)}
+v.addEventListener('play',st);v.addEventListener('pause',st);
+b.addEventListener('click',function(){v.play();});
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calm&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()})},{threshold:.5}).observe(v)}})();
 </script>
 </body>
 </html>
