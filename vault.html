@@ -177,6 +177,46 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 #top{position:fixed;right:20px;bottom:20px;width:52px;height:52px;border-radius:50%;border:0;background:var(--gold);color:#232323;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:.25s;z-index:30;display:grid;place-items:center}
 #top.show{opacity:1;transform:none;pointer-events:auto}
 #top svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.cabstage{width:calc(var(--w) * 1.95)!important}
+.rs{background:linear-gradient(180deg,#fff,#fbf6ef)}
+.rs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
+.rs-k{margin:0 0 6px;font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a9502f}
+.rs-head h2{margin:0;font-size:clamp(32px,4.4vw,48px)}.rs-note{margin:0;max-width:52ch;color:var(--soft);font-size:15px}
+.rs-cover{position:relative;aspect-ratio:2/3;border-radius:4px 12px 12px 4px;padding:14% 12% 12% 16%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 8px 0 0 rgba(0,0,0,.16),inset 10px 0 0 rgba(255,255,255,.12),0 18px 30px -16px rgba(40,20,10,.55);overflow:hidden}
+.rs-cover i{position:absolute;right:10%;top:9%;width:22%;height:3px;background:currentColor;opacity:.55}
+.rs-cover b{font:italic 600 clamp(18px,1.9vw,22px)/1.12 'Cormorant Garamond',Georgia,serif}
+.rs-cover small{font:600 11px 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.rs-cover.big b{font-size:clamp(24px,2.8vw,34px)}
+.rs-spot{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;padding:clamp(22px,3vw,36px);border-radius:28px;background:radial-gradient(600px 300px at 100% 0,#f6e9e2,transparent 70%),#fff;border:1px solid #ebe4d8;box-shadow:0 30px 60px -44px rgba(60,35,15,.6);margin-bottom:30px}
+.rs-spot .rs-cover{transform:rotate(-3deg)}
+.rs-badge{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:#232323;color:#f2c94c;font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.06em}
+.rs-spot .rs-badge{color:#f2c94c!important}
+.rs-spot h3{margin:0;font-size:clamp(28px,3.4vw,40px)}
+.rs-by{margin:4px 0 10px;color:#8a8177;font-style:italic}
+.rs-spot p,.rs-card p{margin:0 0 10px;color:var(--soft);line-height:1.6}
+.rs-why{padding:10px 14px;border-left:3px solid #c9a05a;background:#fbf6ef;border-radius:0 10px 10px 0;color:#3a352f!important}
+.rs-why strong{color:#232323}
+.rs-act{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.rs-get{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;background:linear-gradient(145deg,#c4693f,#a9502f);color:#fff;font:600 14.5px 'IBM Plex Sans',sans-serif;text-decoration:none;box-shadow:0 10px 20px -12px rgba(169,80,47,.9)}
+.rs-get.free{background:linear-gradient(145deg,#3a8f6e,#1e5c46);box-shadow:0 10px 20px -12px rgba(30,92,70,.9)}
+.rs-get:hover{transform:translateY(-1px)}
+.rs-where{font-size:13px;color:#8a8177}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rs-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.rs-filters button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #e4ded4;background:#fff;color:#3a352f;font:500 14px 'IBM Plex Sans',sans-serif;cursor:pointer}
+.rs-filters button span{font-size:12px;color:#8a8177}
+.rs-filters button[aria-pressed=true]{background:#232323;border-color:#232323;color:#fff}.rs-filters button[aria-pressed=true] span{color:#c9a05a}
+.rs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,480px),1fr));gap:20px}
+.rs-card{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:20px;padding:20px;border-radius:22px;background:#fff;border:1px solid #ebe4d8;box-shadow:0 18px 40px -34px rgba(60,35,15,.6);transition:transform .2s,box-shadow .2s}
+.rs-card:hover{transform:translateY(-3px);box-shadow:0 24px 46px -30px rgba(60,35,15,.6)}
+.rs-card .rs-cover b{font-size:15px}.rs-card .rs-cover small{font-size:9px}
+.rs-meta{display:flex;gap:8px;margin-bottom:6px}
+.rs-tag{font:600 11px 'IBM Plex Sans',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a9502f}
+.rs-free{font:600 11px 'IBM Plex Sans',sans-serif;padding:2px 8px;border-radius:999px;background:#e6f2ec;color:#1e5c46}
+.rs-card h3{margin:0;font-size:22px}
+.rs-card .rs-by{margin:2px 0 8px;font-size:14px}
+.rs-card p{font-size:14.5px}
+@media(max-width:700px){.rs-spot{grid-template-columns:1fr;justify-items:start}.rs-spot .rs-cover{width:160px}.rs-card{grid-template-columns:90px minmax(0,1fr);gap:14px;padding:16px}}
 </style>
 </head>
 <body>
@@ -204,7 +244,26 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 <main>
 <section class="band vaultb" id="home">
  <h1>The Vault</h1>
- <p class="vlede">A home for the resources, archives and materials of The Narrative Intelligence Company.</p>
+ <p class="vlede">Our recommended reading shelf: books on story, numbers, money and markets that we think every founder should read.</p>
+ <div class="shelf" role="img" aria-label="Bookshelf with a revolving cabinet of the Vault's recommended books">
+  <div class="rack" id="rackL"></div>
+  <div class="cab"><div class="cabtop"></div><div class="cabstage"><div class="prism" id="prism"></div></div><div class="cabbase"></div></div>
+  <div class="rack" id="rackR"></div>
+ </div>
+ <div class="btns" style="justify-content:center">
+  <a class="btn" href="#reads">Browse the shelf</a>
+  
+ </div>
+ <a class="mouse" href="#reads" aria-label="Scroll to the vault"><span class="wheel"></span></a>
+</section>
+
+<section class="band rs" id="reads" aria-labelledby="rs-h">
+ <div class="wrap">
+  <div class="rs-head"><div><p class="rs-k">Recommended reading</p><h2 id="rs-h">The founder&rsquo;s shelf</h2></div><p class="rs-note">Books we recommend, with a note on why each one matters when you are building. Every link goes to the publisher, the author or a trusted bookseller.</p></div>
+  <article class="rs-spot" id="rs-spot" aria-labelledby="rs-spot-t"></article>
+  <div class="rs-filters" role="group" aria-label="Filter books by topic" id="rs-f"></div>
+  <div class="rs-grid" id="rs-grid" aria-live="polite"></div>
+ </div>
 </section>
 
 <section class="band alt-bg" id="reach">
@@ -258,7 +317,14 @@ const eds=[
 ];
 put('eList',eds.map((d,i)=>`<article class="ed"><div class="meta"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="tag">${esc(d.tag)}</span></div><div><h3>${esc(d.title)}</h3><p>${esc(d.lede)}</p><ul>${d.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><a class="more" href="contact.html#contact-form">Ask about this →</a></div></article>`).join(''));
 const marks=["#b23a48", "#2f7d5b", "#2d5a9e", "#e0b03c", "#6b3a7a"];
-const books=[["Principles of Statistics","M. G. Bulmer","#232323","#f9f9f7"],["Finance for Non-Financial Managers","Gene Siciliano","#a9502f","#fff"],["Day to Day Economics","Satish Y. Deodhar","#c9a05a","#232323"],["Warren Buffett's 3 Favorite Books","Preston George Pysh","#f5f1ec","#232323"],["The Way to Wealth","Benjamin Franklin","#3a3a39","#e9d6b0"]];
+const books=[["The Fortune Cookie Principle","Bernadette Jiwa","#f7efe2","#b23a48"],["Principles of Statistics","M. G. Bulmer","#232323","#f9f9f7"],["Finance for Non-Financial Managers","Gene Siciliano","#a9502f","#fff"],["Day to Day Economics","Satish Y. Deodhar","#c9a05a","#232323"],["Warren Buffett's 3 Favorite Books","Preston George Pysh","#f5f1ec","#232323"],["The Way to Wealth","Benjamin Franklin","#3a3a39","#e9d6b0"]];
+const shelf=[
+ {tag:"Storytelling",title:"The Fortune Cookie Principle",by:"Bernadette Jiwa",url:"https://thestoryoftelling.com/books",where:"Author\u2019s site",lede:"A practical guide to brand story: why the meaning behind a business matters more than its list of features, with twenty prompts to help you find and tell that story.",why:"Your pitch, website and product all tell a story. This helps you find yours before you build the deck."},
+ {tag:"Statistics",title:"Principles of Statistics",by:"M. G. Bulmer",url:"https://store.doverpublications.com/collections/math-probability-and-statistics/products/9780486135205",where:"Dover Publications",lede:"A compact, rigorous introduction to probability and statistical inference, from distributions to estimation and testing.",why:"Read market research and survey results with confidence, without being fooled by them."},
+ {tag:"Finance",title:"Finance for Non-Financial Managers",by:"Gene Siciliano",url:"https://www.mheducation.com/highered/mhp/product/finance-nonfinancial-managers-second-edition-briefcase-books-series.html",where:"McGraw Hill",lede:"A plain-language guide to reading financial statements, budgeting and making decisions with the numbers.",why:"Know your margins, cash flow and runway before an investor asks about them."},
+ {tag:"Economics",title:"Day to Day Economics",by:"Satish Y. Deodhar",url:"https://www.penguin.co.in/?p=73588",where:"Penguin India",lede:"Everyday economic ideas such as prices, markets, inflation, trade and policy, explained through familiar situations.",why:"See how inflation, exchange rates and policy shape the prices your customers can pay."},
+ {tag:"Investing",title:"Warren Buffett's 3 Favorite Books",by:"Preston George Pysh",url:"https://www.abebooks.co.uk/9780982967621/Warren-Buffetts-Favorite-Books-Guide-0982967624/plp",where:"AbeBooks",lede:"A guide to the ideas in the three books Buffett recommends most, covering value investing, margin of safety and reading financial statements.",why:"Learn how investors judge value, so you can speak their language when you raise."},
+ {tag:"Classics",title:"The Way to Wealth",by:"Benjamin Franklin",url:"https://www.gutenberg.org/ebooks/43855",where:"Project Gutenberg",free:true,lede:"Franklin\u2019s 1758 essay of practical advice on industry, frugality and prudence, drawn from Poor Richard\u2019s Almanack.",why:"Short, timeless lessons on discipline and thrift that you can read in one sitting."}];
 const ringEl=document.getElementById('ring');
 if(ringEl){const n=books.length;ringEl.innerHTML=books.map(([t,k,bg,fg],i)=>`<div class="book" style="background:${bg};color:${fg};transform:rotateY(${i*360/n}deg) translateZ(calc(var(--sz) * .3))"><i class="mark" style="background:${marks[i%marks.length]}"></i><b>${esc(t)}</b><small>${esc(k)}</small></div>`).join('')}
 const boltEl=document.getElementById('bolts');
@@ -270,13 +336,22 @@ const vbooks=[
  {tag:"Investing",title:"Warren Buffett's 3 Favorite Books",url:"https://www.abebooks.co.uk/9780982967621/Warren-Buffetts-Favorite-Books-Guide-0982967624/plp",by:"Preston George Pysh",lede:"A guide to the ideas in the three books Buffett recommends most, covering value investing, margin of safety and reading financial statements."},
  {tag:"Classic",title:"The Way to Wealth",url:"https://www.gutenberg.org/ebooks/43855",by:"Benjamin Franklin",lede:"Franklin's 1758 essay of practical advice on industry, frugality and prudence, drawn from Poor Richard's Almanack."}
 ];
-put('vList',vbooks.map((d,i)=>`<article class="ed vb"><i class="mark" style="background:${marks[i%marks.length]}"></i><div class="meta"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="tag">${esc(d.tag)}</span></div><div><h3>${esc(d.title)}</h3><p><em>by ${esc(d.by)}</em></p><p>${esc(d.lede)}</p></div><a class="more" href="${esc(d.url)}" target="_blank" rel="noopener" aria-label="Get the book: ${esc(d.title)}">Get the book ↗</a></article>`).join(''));
 const prismEl=document.getElementById('prism');
-if(prismEl){const n=books.length;prismEl.innerHTML=books.map(([t,k,bg,fg],i)=>`<div class="face" style="background:${bg};color:${fg};transform:rotateY(${i*360/n}deg) translateZ(calc(var(--w) * .69))"><i class="mark" style="background:${marks[i%marks.length]}"></i><b>${esc(t)}</b><small>${esc(k)}</small></div>`).join('')}
-const spineH=[150,175,160,185,165];
+if(prismEl){const n=books.length;prismEl.innerHTML=books.map(([t,k,bg,fg],i)=>`<div class="face" style="background:${bg};color:${fg};transform:rotateY(${i*360/n}deg) translateZ(calc(var(--w) * ${(0.5/Math.tan(Math.PI/n)+.02).toFixed(3)}))"><i class="mark" style="background:${marks[i%marks.length]}"></i><b>${esc(t)}</b><small>${esc(k)}</small></div>`).join('')}
+const spineH=[170,150,175,160,185,165];
 const spines=o=>o.map(i=>{const [t,,bg,fg]=books[i];return `<span class="spine" style="background:${bg};color:${fg};height:${spineH[i]}px" title="${esc(t)}">${esc(t)}</span>`}).join('');
 const rl=document.getElementById('rackL'),rr=document.getElementById('rackR');
-if(rl)rl.innerHTML=spines([0,1,2,3,4]);if(rr)rr.innerHTML=spines([4,3,2,1,0]);
+if(rl)rl.innerHTML=spines([0,1,2,3,4,5]);if(rr)rr.innerHTML=spines([5,4,3,2,1,0]);
+(function(){const sp=document.getElementById('rs-spot'),gr=document.getElementById('rs-grid'),fl=document.getElementById('rs-f');if(!sp||!gr)return;
+ const ci=t=>books.find(b=>b[0]===t)||["", "", "#a9502f","#fff"];
+ const cover=(d,big)=>{const [,,bg,fg]=ci(d.title);return `<div class="rs-cover${big?' big':''}" style="background:${bg};color:${fg}" aria-hidden="true"><i></i><b>${esc(d.title)}</b><small>${esc(d.by)}</small></div>`};
+ const btn=d=>`<a class="rs-get${d.free?' free':''}" href="${esc(d.url)}" target="_blank" rel="noopener">${d.free?'Read free':'Get the book'} <span aria-hidden="true">&#8599;</span><span class="sr"> (opens ${esc(d.where)} in a new tab)</span></a>`;
+ const s0=shelf[0];
+ sp.innerHTML=`${cover(s0,true)}<div class="rs-sbody"><p class="rs-badge">&#9733; Start here</p><h3 id="rs-spot-t">${esc(s0.title)}</h3><p class="rs-by">by ${esc(s0.by)}</p><p>${esc(s0.lede)}</p><p class="rs-why"><strong>Why founders should read it:</strong> ${esc(s0.why)}</p><div class="rs-act">${btn(s0)}<span class="rs-where">${esc(s0.where)}</span></div></div>`;
+ const tags=['All'].concat([...new Set(shelf.map(d=>d.tag))]);let cur='All';
+ fl.innerHTML=tags.map(t=>`<button type="button" aria-pressed="${t==='All'}" data-t="${esc(t)}">${esc(t)}${t==='All'?'':' <span>'+shelf.filter(d=>d.tag===t).length+'</span>'}</button>`).join('');
+ const draw=()=>{const list=shelf.filter((d,k)=>cur==='All'?k>0:d.tag===cur);gr.innerHTML=list.map(d=>`<article class="rs-card">${cover(d)}<div class="rs-cb"><div class="rs-meta"><span class="rs-tag">${esc(d.tag)}</span>${d.free?'<span class="rs-free">Free to read</span>':''}</div><h3>${esc(d.title)}</h3><p class="rs-by">by ${esc(d.by)}</p><p>${esc(d.lede)}</p><p class="rs-why"><strong>Why it matters:</strong> ${esc(d.why)}</p><div class="rs-act">${btn(d)}<span class="rs-where">${esc(d.where)}</span></div></div></article>`).join('')};
+ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.t;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});draw()})();
 put('edGrid',cards(ed));put('prGrid',cards(pr));put('pdGrid',cards(pd));
 
 document.getElementById('fPr').innerHTML=links(pr,'projects');
