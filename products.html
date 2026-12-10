@@ -206,6 +206,26 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .cs-duo .cs-shot:hover{transform:translateY(-4px)}
 .cs-duo .cs-shot{transition:transform .3s}
 @media(max-width:900px){.cs-duo{gap:12px}}
+.cw{background:radial-gradient(900px 420px at 50% 0,#f6e9e2,transparent 65%),#fbf8f3}
+.cw-in{max-width:1120px;margin:0 auto}
+.cw-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:28px}
+.cw-head h2{margin:12px 0 0;font-size:clamp(36px,4.6vw,56px)}.cw-head .cs-lede{margin:0}
+.cw-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.cw-step{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 14px;border-radius:16px;border:1px solid #ebe4d8;background:#fff;color:#3a352f;font:500 14px 'IBM Plex Sans',sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.cw-step:hover{border-color:#d9a98f}
+.cw-step:focus-visible{outline:3px solid #8f6d2c;outline-offset:2px}
+.cw-n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#f6e9e2;color:#a9502f;font-weight:700;font-size:13px}
+.cw-step[aria-selected=true]{background:#232323;border-color:#232323;color:#fff;box-shadow:0 12px 24px -16px rgba(0,0,0,.7)}
+.cw-step[aria-selected=true] .cw-n{background:#c9a05a;color:#232323}
+.cw-shot{transform:none!important;background:#f8f8f7}
+.cw-stage{position:relative;aspect-ratio:1280/570;display:grid;place-items:center;background:#f8f8f7}
+.cw-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.cw-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(35,35,35,.82);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding-bottom:4px;box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.cw-nav:hover{background:#a9502f}.cw-prev{left:14px}.cw-next{right:14px}
+.cw-cap{display:flex;gap:10px 16px;align-items:baseline;flex-wrap:wrap;padding:16px 22px;background:#fff;border-top:1px solid #ebe4d8;color:#232323}
+.cw-cap strong{font-size:16px}.cw-cap span{flex:1;min-width:240px;color:var(--soft);font-size:15px}.cw-cap em{font-style:normal;font-size:13px;color:#8a8177;font-weight:600}
+@media(max-width:900px){.cw-head{grid-template-columns:1fr}.cw-steps{display:flex;overflow-x:auto;padding-bottom:4px}.cw-step{flex:none;min-height:48px}.cw-nav{width:38px;height:38px;font-size:24px}}
+@media(max-width:600px){.cw-step .cw-t{display:none}.cw-step{padding:8px}.cw-step[aria-selected=true] .cw-t{display:inline}}
 </style>
 </head>
 <body>
@@ -303,6 +323,38 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
   </div>
  </div>
 </section>
+
+<section class="band cs cw" id="clarification" aria-labelledby="cw-h">
+ <div class="cw-in">
+  <div class="cw-head">
+   <div><span class="cs-tag">For founders, incubators, angels and creatives</span><h2 id="cw-h">Clarification</h2></div>
+   <p class="cs-lede">The Clarification Workspace reads a business idea the way a sharp advisor would. It turns a one-line idea into a structured validation readout, then asks the questions that decide what to test next. Switch the lens to see the same idea as a founder, an incubator, an angel investor or a creative.</p>
+  </div>
+  <div class="cw-steps" role="tablist" aria-label="Clarification walkthrough"><button type="button" role="tab" class="cw-step" id="cws1" aria-selected="true" aria-controls="cw-view" tabindex="0" data-i="0"><span class="cw-n">1</span><span class="cw-t">Describe your idea</span></button><button type="button" role="tab" class="cw-step" id="cws2" aria-selected="false" aria-controls="cw-view" tabindex="-1" data-i="1"><span class="cw-n">2</span><span class="cw-t">Working interpretation</span></button><button type="button" role="tab" class="cw-step" id="cws3" aria-selected="false" aria-controls="cw-view" tabindex="-1" data-i="2"><span class="cw-n">3</span><span class="cw-t">Gaps and uncertainties</span></button><button type="button" role="tab" class="cw-step" id="cws4" aria-selected="false" aria-controls="cw-view" tabindex="-1" data-i="3"><span class="cw-n">4</span><span class="cw-t">Core clarification summary</span></button><button type="button" role="tab" class="cw-step" id="cws5" aria-selected="false" aria-controls="cw-view" tabindex="-1" data-i="4"><span class="cw-n">5</span><span class="cw-t">Questions and next steps</span></button></div>
+  <figure class="cs-shot cw-shot" id="cw-view" role="tabpanel" aria-labelledby="cws1">
+   <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><span>Clarification Workspace</span></div>
+   <div class="cw-stage">
+    <button type="button" class="cw-nav cw-prev" aria-label="Previous screen">&#8249;</button>
+    <img id="cw-img" src="img/clarification-1.png" width="1235" height="560" decoding="async" alt="">
+    <button type="button" class="cw-nav cw-next" aria-label="Next screen">&#8250;</button>
+   </div>
+   <figcaption class="cw-cap"><strong id="cw-ct"></strong><span id="cw-cd"></span><em id="cw-cc"></em></figcaption>
+  </figure>
+  <div class="cs-btns" style="justify-content:center;margin-top:26px"><a class="cs-b" href="contact.html#contact-form">Ask about Clarification &rarr;</a></div>
+ </div>
+</section>
+<script>
+(function(){var S=[{t:'Describe your idea',d:'Start a founder validation by describing what you are building, who it is for and what you are unsure about, or pick a sample idea.',a:'Clarification Workspace start screen: Start your founder validation, with three sample business ideas and a box to describe your own.'},{t:'Working interpretation',d:'The workspace restates your idea as a clear table: the venture, likely customer and core problem.',a:'Problem-solution validation readout showing the Working Interpretation table with Venture, Likely Customer and Core Problem.'},{t:'Gaps and uncertainties',d:'It goes on to the proposed solution, why it could matter, your stage of clarity and the biggest uncertainty to test.',a:'Continuation of the Working Interpretation table: Proposed Solution, Why It Could Matter, Stage of Clarity and Biggest Uncertainty.'},{t:'Core clarification summary',d:'A plain-language summary of where the idea stands in the Nigerian market, and the risk that matters most.',a:'Core Clarification Summary: paragraphs on the market context, trust and delivery, and the most dangerous uncertainty.'},{t:'Questions and next steps',d:'Sharp clarifying questions, then a choice: run the full analysis at once, or work through it step by step as partners.',a:'Clarifying questions followed by Mode Selection: Think Fast or Partner, with a recommendation.'}],i=0,img=document.getElementById('cw-img'),tabs=[].slice.call(document.querySelectorAll('.cw-step'));
+ S.forEach(function(x,k){var p=new Image();p.src='img/clarification-'+(k+1)+'.png'});
+ function go(n,focus){i=(n+S.length)%S.length;img.src='img/clarification-'+(i+1)+'.png';img.alt=S[i].a;
+  document.getElementById('cw-ct').textContent=S[i].t;document.getElementById('cw-cd').textContent=S[i].d;document.getElementById('cw-cc').textContent=(i+1)+' of '+S.length;
+  tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1});document.getElementById('cw-view').setAttribute('aria-labelledby','cws'+(i+1));if(focus)tabs[i].focus()}
+ tabs.forEach(function(t,k){t.onclick=function(){go(k)};t.onkeydown=function(e){if(e.key==='ArrowRight'){e.preventDefault();go(i+1,true)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1,true)}}});
+ document.querySelector('.cw-prev').onclick=function(){go(i-1)};document.querySelector('.cw-next').onclick=function(){go(i+1)};
+ var sx=null;img.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});img.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));sx=null});
+ go(0);
+})();
+</script>
 
 <section class="band" id="reads">
  <div class="wrap">
