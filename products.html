@@ -348,7 +348,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
   <figure class="cs-shot cs-vframe">
    <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><span>app.theclarificationstudio.com</span></div>
    <video id="csVideo" src="img/clarity-demo.mp4?v=3" poster="img/clarity-demo-poster.jpg?v=3" width="1278" height="582" muted playsinline loop controls preload="metadata" aria-label="Screen recording of Clarity Studio: signing up, describing an idea, viewing the idea strength report, usage and settings"></video>
-   <button type="button" class="cs-play" id="csPlay" aria-label="Play the Clarity Studio walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Play walkthrough</span></button>
+   <button type="button" class="cs-play" aria-label="Play the Clarity Studio walkthrough"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Play walkthrough</span></button>
   </figure>
  </div>
 </section>
@@ -389,6 +389,14 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
    </div>
    <figcaption class="cw-cap"><strong id="cw-ct"></strong><span id="cw-cd"></span><em id="cw-cc"></em></figcaption>
   </figure>
+  <div class="cs-vid">
+   <div class="cs-vhead"><span class="cs-tag">Watch it in action</span><h3>See The Clarification Studio at work</h3><p>A two-and-a-half-minute tour: sign in, watch the Studio analyse real business scenarios for founders, incubators, angels and creatives, then open the Clarification Workspace.</p></div>
+   <figure class="cs-shot cs-vframe">
+    <div class="cs-bar" aria-hidden="true"><i></i><i></i><i></i><span>theclarificationstudio.com</span></div>
+    <video src="img/clarification-demo.mp4?v=1" poster="img/clarification-demo-poster.jpg?v=1" width="1268" height="578" style="aspect-ratio:1268/578" muted playsinline loop controls preload="metadata" aria-label="Screen recording of The Clarification Studio: signing in, viewing scenario analyses for each audience, and opening the Clarification Workspace"></video>
+    <button type="button" class="cs-play" aria-label="Play The Clarification Studio tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Play tour</span></button>
+   </figure>
+  </div>
   <div class="cs-btns" style="justify-content:center;margin-top:26px"><a class="cs-b" href="https://theclarificationstudio.com/" target="_blank" rel="noopener">Open Clarification &#8599;</a></div>
  </div>
 </section>
@@ -485,12 +493,12 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
 }
 </script>
 <script>
-(function(){var v=document.getElementById('csVideo'),b=document.getElementById('csPlay');if(!v)return;var f=v.parentNode;
+(function(){var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.cs-vframe').forEach(function(f){var v=f.querySelector('video'),b=f.querySelector('.cs-play');if(!v)return;
 function st(){f.classList.toggle('playing',!v.paused)}
 v.addEventListener('play',st);v.addEventListener('pause',st);
-b.addEventListener('click',function(){v.play();});
-var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!calm&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()})},{threshold:.5}).observe(v)}})();
+if(b)b.addEventListener('click',function(){v.play()});
+if(!calm&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()})},{threshold:.5}).observe(v)}})})();
 </script>
 </body>
 </html>
