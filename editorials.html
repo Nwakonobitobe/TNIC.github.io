@@ -412,39 +412,33 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 @media(max-width:900px){.eg-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.nl-row{flex-direction:column}.nl-row button{width:100%}}
 .nlt{padding:clamp(30px,4vw,48px) 14px 0;background:#fff}
-.nlt-card{position:relative;overflow:hidden;max-width:1054px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,56px);border-radius:28px;color:#fff;background:radial-gradient(420px 320px at 92% 8%,rgba(242,201,76,.45),transparent 60%),radial-gradient(520px 360px at 0 100%,rgba(120,40,20,.55),transparent 60%),linear-gradient(135deg,#c4693f,#a9502f 55%,#8d3f24);box-shadow:0 34px 60px -38px rgba(120,45,20,.9)}
-.nlt-card:before{content:"";position:absolute;right:-90px;bottom:-120px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 40px rgba(255,255,255,.04),0 0 0 80px rgba(255,255,255,.03);pointer-events:none}
-.nlt-copy{position:relative}
-.nlt-k{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
-.nlt h2{margin:0;color:#fff;font-size:clamp(34px,4.6vw,56px);line-height:1.02}.nlt h2 em{color:#ffe1a6}
-.nlt-sub{margin:14px 0 22px;color:rgba(255,255,255,.86);font-size:16.5px;line-height:1.6;max-width:460px}
-.nlt .nl-row{margin:0;padding:6px;border-radius:999px;background:#fff;box-shadow:0 18px 34px -20px rgba(60,20,5,.8);max-width:480px}
-.nlt .nl-row input{min-height:48px;border:0;background:transparent;padding:0 16px;font-size:16px;color:#232323}
-.nlt .nl-row input:focus{box-shadow:none;background:transparent}
-.nlt .nl-row:focus-within{box-shadow:0 0 0 4px rgba(255,225,166,.6),0 18px 34px -20px rgba(60,20,5,.8)}
-.nlt .nl-row button{min-height:48px;padding:0 26px;background:#232323;transition:background .2s,transform .2s}
-.nlt .nl-row button:hover{background:#000;transform:translateX(2px)}
-.nlt .nl-row button:focus-visible{outline:3px solid #ffe1a6;outline-offset:2px}
-.nlt .nl-c{color:rgba(255,255,255,.85);max-width:480px}.nlt .nl-c input{accent-color:#232323}
-.nlt .nl-msg.ok{color:#fff;background:rgba(30,107,54,.85);padding:8px 14px;border-radius:12px;display:inline-block}
-.nlt .nl-msg.bad{color:#fff;background:rgba(120,20,15,.85);padding:8px 14px;border-radius:12px;display:inline-block}
-.nlt-peek{position:relative;height:300px}
-.nlt-mail{position:absolute;left:50%;top:50%;width:min(100%,380px);border-radius:18px;background:#fff;box-shadow:0 30px 50px -30px rgba(40,10,0,.75)}
-.nlt-m3{height:220px;transform:translate(-50%,-50%) translate(26px,-34px) rotate(8deg);background:#f5d9a8;opacity:.75}
-.nlt-m2{height:240px;transform:translate(-50%,-50%) translate(14px,-18px) rotate(4deg);background:#fbeee0;opacity:.9}
-.nlt-m1{transform:translate(-50%,-50%) rotate(-2deg);padding:20px 22px;color:#232323;transition:transform .35s}
-.nlt-card:hover .nlt-m1{transform:translate(-50%,-50%) rotate(0) translateY(-4px)}
-.nlt-mh{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid #f0e8dc}
-.nlt-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#c4693f,#a9502f);color:#fff;font:italic 600 20px 'Cormorant Garamond',Georgia,serif}
-.nlt-mh b{display:block;font-size:14px}.nlt-mh small{color:#8a8176;font-size:12.5px}
-.nlt-subj{margin:12px 0 10px;font:600 21px 'Cormorant Garamond',Georgia,serif}
-.nlt-m1 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.nlt-m1 li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:#5f584f;line-height:1.4}
-.nlt-m1 li i{flex:none;width:6px;height:36px;border-radius:3px}
-.nlt-m1 li b{display:block;color:#232323;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-@media(max-width:860px){.nlt-card{grid-template-columns:1fr}.nlt-peek{height:280px}}
-@media(max-width:480px){.nlt .nl-row{border-radius:22px}.nlt .nl-row button{border-radius:999px}.nlt-peek{display:none}}
-@media(prefers-reduced-motion:reduce){.nlt-m1{transition:none}}
+.nlt-card{max-width:1054px;margin:0 auto;padding:clamp(22px,3.4vw,40px) clamp(22px,4vw,48px) clamp(24px,3.4vw,38px);background:#fffdf8;border:1px solid #e6dccb;border-radius:4px;box-shadow:0 0 0 6px #fff,0 0 0 7px #e6dccb,0 30px 50px -40px rgba(60,35,10,.55);color:#232323}
+.nlt-top{display:flex;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:3px double #232323;font:600 11.5px 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5f584f}
+.nlt-top span:nth-child(2){color:#a9502f}
+.nlt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(22px,3vw,32px) 0;border-bottom:1px solid #232323}
+.nlt h2{margin:0;font-size:clamp(34px,4.4vw,54px);line-height:1.02;letter-spacing:-.01em}.nlt h2 em{color:#a9502f}
+.nlt-sub{margin:14px 0 0;color:#5f584f;font-size:16.5px;line-height:1.6}
+.nlt-cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.nlt-cols div{padding:4px 16px;border-left:1px solid #d9cfc0}.nlt-cols div:first-child{border-left:0;padding-left:0}
+.nlt-cols b{display:block;font:italic 600 28px/1 'Cormorant Garamond',Georgia,serif;color:#c9a05a}
+.nlt-cols span{display:block;margin:8px 0 4px;font:700 13px 'IBM Plex Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.nlt-cols small{display:block;color:#6b645b;font-size:13.5px;line-height:1.45}
+.nlt-formwrap{padding-top:22px}
+.nlt-formwrap form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 22px;align-items:start}
+.nlt .nl-row{margin:0;gap:0}
+.nlt .nl-row input{min-height:52px;border:0;border-bottom:2px solid #232323;border-radius:0;background:transparent;padding:0 4px;font:500 19px 'IBM Plex Sans',sans-serif}
+.nlt .nl-row input::placeholder{color:#9a9086}
+.nlt .nl-row input:focus{box-shadow:none;background:#fbf5ea;border-color:#a9502f}
+.nlt .nl-row button{min-height:52px;margin-left:14px;padding:0 28px;border-radius:2px;background:#232323;letter-spacing:.06em;text-transform:uppercase;font-size:13.5px;transition:background .2s}
+.nlt .nl-row button:hover{background:#a9502f}
+.nlt .nl-row button:focus-visible,.nlt .nl-row input:focus-visible{outline:3px solid #c9a05a;outline-offset:2px}
+.nlt .nl-c{grid-column:1/-1;margin-top:6px;color:#6b645b}.nlt .nl-c input{accent-color:#a9502f}
+.nlt .nl-msg{grid-column:1/-1}
+.nlt-formwrap form>*:not(.nl-row){grid-column:1/-1}
+.nlt-formwrap .nl-row{grid-column:1/-1;display:flex}
+.nlt-formwrap .nl-row input{flex:1}
+@media(max-width:860px){.nlt-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.nlt-top{justify-content:center}.nlt-top span:nth-child(1),.nlt-top span:nth-child(3){display:none}.nlt-cols{grid-template-columns:1fr;gap:12px}.nlt-cols div{border-left:0;padding:0 0 10px;border-bottom:1px solid #e6dccb}.nlt-formwrap .nl-row{flex-direction:column;gap:12px}.nlt .nl-row button{margin-left:0}}
 </style>
 </head>
 <body>
@@ -485,10 +479,19 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 
 <section class="nlt" id="newsletter" aria-labelledby="nlt-h">
  <div class="nlt-card">
-  <div class="nlt-copy">
-   <p class="nlt-k">Free weekly newsletter</p>
-   <h2 id="nlt-h">The week in AI, <em>made clear.</em></h2>
-   <p class="nlt-sub">One email with the stories, explainers and videos worth your time. No spam.</p>
+  <div class="nlt-top"><span>Subscriptions</span><span>The Narrative AI Gazette</span><span>Free &middot; Weekly</span></div>
+  <div class="nlt-grid">
+   <div class="nlt-copy">
+    <h2 id="nlt-h">Get the <em>Gazette</em> in your inbox</h2>
+    <p class="nlt-sub">The week in AI, made clear. One email with the stories, explainers and videos worth your time. No spam.</p>
+   </div>
+   <div class="nlt-cols" aria-hidden="true">
+    <div><b>I.</b><span>The stories</span><small>Headlines that matter, in plain words</small></div>
+    <div><b>II.</b><span>The explainer</span><small>One big idea made simple</small></div>
+    <div><b>III.</b><span>The watch</span><small>A video worth your time</small></div>
+   </div>
+  </div>
+  <div class="nlt-formwrap">
    <form id="nl" novalidate>
       <label class="sr" for="nl-e">Email address</label>
       <div class="nl-row"><input id="nl-e" type="email" autocomplete="email" maxlength="255" placeholder="Your email address" required><button type="submit" id="nl-b">Subscribe</button></div>
@@ -496,19 +499,6 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
       <input type="text" id="nl-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="nl-msg" id="nl-m" role="status"></p>
      </form>
-  </div>
-  <div class="nlt-peek" aria-hidden="true">
-   <div class="nlt-mail nlt-m3"></div>
-   <div class="nlt-mail nlt-m2"></div>
-   <div class="nlt-mail nlt-m1">
-    <div class="nlt-mh"><span class="nlt-av">N</span><div><b>The Narrative Intelligence Co.</b><small>to you &middot; Friday</small></div></div>
-    <p class="nlt-subj">The week in AI, made clear</p>
-    <ul>
-     <li><i style="background:#c4693f"></i><span><b>Top story</b>The headlines that matter, in plain words</span></li>
-     <li><i style="background:#c9a05a"></i><span><b>Explainer</b>One big idea made simple</span></li>
-     <li><i style="background:#3a8f6e"></i><span><b>Watch</b>A video worth your time</span></li>
-    </ul>
-   </div>
   </div>
  </div>
 </section>
