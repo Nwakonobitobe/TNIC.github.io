@@ -659,16 +659,16 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
  /* poll */
  const POLL='next-explainer',opts=document.getElementById('pl-opts'),note=document.getElementById('pl-note');
  let voter='';try{voter=localStorage.getItem('nic_voter')||'';if(!/^[a-zA-Z0-9-]{16,64}$/.test(voter)){voter=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,14)+Math.random().toString(36).slice(2,10));localStorage.setItem('nic_voter',voter)}}catch(e){voter='anon-'+Math.random().toString(36).slice(2,18)}
- function draw(p){if(!p||!opts)return;document.getElementById('pl-q').textContent=p.question;opts.textContent='';
-  const tot=(p.counts||[]).reduce((a,b)=>a+b,0),voted=p.mine!==null&&p.mine!==undefined;
+ function draw(p,fresh){if(!p||!opts)return;document.getElementById('pl-q').textContent=p.question;opts.textContent='';
+  const tot=(p.counts||[]).reduce((a,b)=>a+b,0),voted=!fresh&&p.mine!==null&&p.mine!==undefined;
   p.options.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='pl-o';b.setAttribute('aria-pressed',voted&&p.mine===i);
    const br=document.createElement('span');br.className='bar';const lb=document.createElement('span');lb.className='lb';lb.textContent=o;const pc=document.createElement('span');pc.className='pc';
-   const pct=tot?Math.round(p.counts[i]/tot*100):0;if(voted){pc.textContent=pct+'%';requestAnimationFrame(()=>br.style.width=pct+'%')}
-   b.appendChild(br);b.appendChild(lb);b.appendChild(pc);b.setAttribute('aria-label',o+(voted?', '+pct+' percent':''));
+   const pct=voted&&tot?Math.round(p.counts[i]/tot*100):0;pc.textContent=pct+'%';if(voted)requestAnimationFrame(()=>br.style.width=pct+'%')
+   b.appendChild(br);b.appendChild(lb);b.appendChild(pc);b.setAttribute('aria-label',o+', '+pct+' percent');
    b.onclick=()=>vote(i);opts.appendChild(b)});
   note.textContent=voted?tot+(tot===1?' vote':' votes')+' so far. You can change your vote at any time.':'Tap an option to vote and see the results.'}
  function vote(i){opts.querySelectorAll('.pl-o').forEach(b=>b.disabled=true);rpc('poll_vote',{p_poll:POLL,p_option:i,p_voter:voter}).then(draw).catch(e=>{note.textContent='Your vote could not be saved. Please try again.';opts.querySelectorAll('.pl-o').forEach(b=>b.disabled=false)})}
- if(opts){rpc('poll_get',{p_poll:POLL,p_voter:voter}).then(p=>{if(p)draw(p);else opts.innerHTML='<p class="eg-muted">There is no poll running right now.</p>'}).catch(()=>{opts.innerHTML='<p class="eg-muted">The poll could not be loaded right now.</p>'})}
+ if(opts){rpc('poll_get',{p_poll:POLL,p_voter:voter}).then(p=>{if(p)draw(p,true);else opts.innerHTML='<p class="eg-muted">There is no poll running right now.</p>'}).catch(()=>{opts.innerHTML='<p class="eg-muted">The poll could not be loaded right now.</p>'})}
  /* newsletter */
  const f=document.getElementById('nl');if(f){const m=document.getElementById('nl-m'),btn=document.getElementById('nl-b');
   f.addEventListener('submit',e=>{e.preventDefault();m.className='nl-msg';const em=document.getElementById('nl-e').value.trim(),c=document.getElementById('nl-c').checked;
