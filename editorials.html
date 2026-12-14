@@ -412,34 +412,39 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 @media(max-width:900px){.eg-grid{grid-template-columns:1fr}}
 @media(max-width:480px){.nl-row{flex-direction:column}.nl-row button{width:100%}}
 .nlt{padding:clamp(30px,4vw,48px) 14px 0;background:#fff}
-.nlt-card{position:relative;max-width:1054px;margin:0 auto;border-radius:22px;padding:10px;color:#f6efe6;background:repeating-linear-gradient(135deg,#a9502f 0 16px,#f6efe6 16px 26px,#c9a05a 26px 42px,#f6efe6 42px 52px);box-shadow:0 34px 60px -40px rgba(40,20,5,.85)}
-.nlt-body{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(22px,4vw,52px);align-items:center;padding:clamp(26px,4vw,48px);border-radius:14px;background:radial-gradient(520px 280px at 100% 0,rgba(201,160,90,.22),transparent 65%),radial-gradient(460px 260px at 0 100%,rgba(169,80,47,.25),transparent 65%),linear-gradient(160deg,#211813,#2c1f17)}
-.nlt-body:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background:linear-gradient(transparent 0 0),repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 4px)}
-.nlt-k{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e7c27f}
-.nlt-dot{width:8px;height:8px;border-radius:50%;background:#f2c94c;box-shadow:0 0 0 0 rgba(242,201,76,.6);animation:nltp 2.4s infinite}
-@keyframes nltp{70%{box-shadow:0 0 0 10px rgba(242,201,76,0)}100%{box-shadow:0 0 0 0 rgba(242,201,76,0)}}
-.nlt h2{margin:0;color:#fff;font-size:clamp(32px,4.4vw,52px);line-height:1.04}.nlt h2 em{color:#e7a37f}
-.nlt-sub{margin:14px 0 0;color:#d6c7b8;font-size:16px;line-height:1.6;max-width:460px}
-.nlt-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
-.nlt-list li{display:flex;gap:14px;align-items:baseline;color:#efe4d8;font-size:15px;padding-bottom:10px;border-bottom:1px dashed rgba(255,255,255,.14)}
-.nlt-list b{font:italic 600 20px 'Cormorant Garamond',Georgia,serif;color:#c9a05a;min-width:26px}
-.nlt-slip{position:relative;padding:30px 26px 24px;border-radius:12px;background:#f7f1e6;color:#232323;box-shadow:0 26px 40px -26px rgba(0,0,0,.8);transform:rotate(-1.2deg);transition:transform .3s}
-.nlt-slip:hover,.nlt-slip:focus-within{transform:rotate(0)}
-.nlt-slip:before{content:"";position:absolute;inset:8px;border:1.5px dashed #d8cbb6;border-radius:8px;pointer-events:none}
-.nlt-stamp{position:absolute;top:-16px;right:18px;width:64px;height:76px;padding:5px;transform:rotate(6deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.25));background:radial-gradient(circle,transparent 2.2px,#fff 2.6px) -4px -4px/8px 8px}
-.nlt-stamp svg{width:100%;height:100%;display:block}
-.nlt-post{position:absolute;top:14px;right:76px;padding:6px 10px;border:2px solid rgba(169,80,47,.55);border-radius:50%;color:rgba(169,80,47,.75);font:700 9px 'IBM Plex Sans',sans-serif;letter-spacing:.16em;transform:rotate(-12deg)}
-.nlt-to{position:relative;margin:4px 0 6px;font:italic 600 22px 'Cormorant Garamond',Georgia,serif;color:#a9502f}
-.nlt-slip form{position:relative}
-.nlt-slip .nl-row{flex-direction:column;gap:12px;margin:0}
-.nlt-slip .nl-row input{min-height:48px;border:0;border-bottom:2px solid #232323;border-radius:0;background:transparent;padding:0 2px;font-size:17px}
-.nlt-slip .nl-row input:focus{box-shadow:none;border-color:#a9502f;background:transparent}
-.nlt-slip .nl-row button{min-height:50px;border-radius:999px;background:linear-gradient(145deg,#c4693f,#a9502f);box-shadow:0 14px 24px -14px rgba(169,80,47,.9);transition:transform .2s,box-shadow .2s}
-.nlt-slip .nl-row button:hover{transform:translateY(-2px);box-shadow:0 18px 28px -14px rgba(169,80,47,.95)}
-.nlt-slip .nl-row button:focus-visible,.nlt-slip .nl-row input:focus-visible{outline:3px solid #c9a05a;outline-offset:2px}
-.nlt-slip .nl-c{color:#6b645b}.nlt-slip .nl-c input{accent-color:#a9502f}
-@media(max-width:860px){.nlt-body{grid-template-columns:1fr}.nlt-slip{transform:none;margin-top:10px}}
-@media(prefers-reduced-motion:reduce){.nlt-dot{animation:none}.nlt-slip{transition:none}}
+.nlt-card{position:relative;overflow:hidden;max-width:1054px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,4.5vw,56px);border-radius:28px;color:#fff;background:radial-gradient(420px 320px at 92% 8%,rgba(242,201,76,.45),transparent 60%),radial-gradient(520px 360px at 0 100%,rgba(120,40,20,.55),transparent 60%),linear-gradient(135deg,#c4693f,#a9502f 55%,#8d3f24);box-shadow:0 34px 60px -38px rgba(120,45,20,.9)}
+.nlt-card:before{content:"";position:absolute;right:-90px;bottom:-120px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.18);box-shadow:0 0 0 40px rgba(255,255,255,.04),0 0 0 80px rgba(255,255,255,.03);pointer-events:none}
+.nlt-copy{position:relative}
+.nlt-k{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.nlt h2{margin:0;color:#fff;font-size:clamp(34px,4.6vw,56px);line-height:1.02}.nlt h2 em{color:#ffe1a6}
+.nlt-sub{margin:14px 0 22px;color:rgba(255,255,255,.86);font-size:16.5px;line-height:1.6;max-width:460px}
+.nlt .nl-row{margin:0;padding:6px;border-radius:999px;background:#fff;box-shadow:0 18px 34px -20px rgba(60,20,5,.8);max-width:480px}
+.nlt .nl-row input{min-height:48px;border:0;background:transparent;padding:0 16px;font-size:16px;color:#232323}
+.nlt .nl-row input:focus{box-shadow:none;background:transparent}
+.nlt .nl-row:focus-within{box-shadow:0 0 0 4px rgba(255,225,166,.6),0 18px 34px -20px rgba(60,20,5,.8)}
+.nlt .nl-row button{min-height:48px;padding:0 26px;background:#232323;transition:background .2s,transform .2s}
+.nlt .nl-row button:hover{background:#000;transform:translateX(2px)}
+.nlt .nl-row button:focus-visible{outline:3px solid #ffe1a6;outline-offset:2px}
+.nlt .nl-c{color:rgba(255,255,255,.85);max-width:480px}.nlt .nl-c input{accent-color:#232323}
+.nlt .nl-msg.ok{color:#fff;background:rgba(30,107,54,.85);padding:8px 14px;border-radius:12px;display:inline-block}
+.nlt .nl-msg.bad{color:#fff;background:rgba(120,20,15,.85);padding:8px 14px;border-radius:12px;display:inline-block}
+.nlt-peek{position:relative;height:300px}
+.nlt-mail{position:absolute;left:50%;top:50%;width:min(100%,380px);border-radius:18px;background:#fff;box-shadow:0 30px 50px -30px rgba(40,10,0,.75)}
+.nlt-m3{height:220px;transform:translate(-50%,-50%) translate(26px,-34px) rotate(8deg);background:#f5d9a8;opacity:.75}
+.nlt-m2{height:240px;transform:translate(-50%,-50%) translate(14px,-18px) rotate(4deg);background:#fbeee0;opacity:.9}
+.nlt-m1{transform:translate(-50%,-50%) rotate(-2deg);padding:20px 22px;color:#232323;transition:transform .35s}
+.nlt-card:hover .nlt-m1{transform:translate(-50%,-50%) rotate(0) translateY(-4px)}
+.nlt-mh{display:flex;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid #f0e8dc}
+.nlt-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#c4693f,#a9502f);color:#fff;font:italic 600 20px 'Cormorant Garamond',Georgia,serif}
+.nlt-mh b{display:block;font-size:14px}.nlt-mh small{color:#8a8176;font-size:12.5px}
+.nlt-subj{margin:12px 0 10px;font:600 21px 'Cormorant Garamond',Georgia,serif}
+.nlt-m1 ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.nlt-m1 li{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:#5f584f;line-height:1.4}
+.nlt-m1 li i{flex:none;width:6px;height:36px;border-radius:3px}
+.nlt-m1 li b{display:block;color:#232323;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:860px){.nlt-card{grid-template-columns:1fr}.nlt-peek{height:280px}}
+@media(max-width:480px){.nlt .nl-row{border-radius:22px}.nlt .nl-row button{border-radius:999px}.nlt-peek{display:none}}
+@media(prefers-reduced-motion:reduce){.nlt-m1{transition:none}}
 </style>
 </head>
 <body>
@@ -480,29 +485,29 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 
 <section class="nlt" id="newsletter" aria-labelledby="nlt-h">
  <div class="nlt-card">
-  <div class="nlt-air" aria-hidden="true"></div>
-  <div class="nlt-body">
-   <div class="nlt-copy">
-    <p class="nlt-k"><span class="nlt-dot"></span>The Gazette, in your inbox</p>
-    <h2 id="nlt-h">The week in AI, <em>made clear.</em></h2>
-    <p class="nlt-sub">One email with the stories, explainers and videos worth your time. No spam.</p>
-    <ul class="nlt-list">
-     <li><b>01</b>The headlines that matter, in plain words</li>
-     <li><b>02</b>One explainer that makes a big idea simple</li>
-     <li><b>03</b>A video worth watching this week</li>
-    </ul>
-   </div>
-   <div class="nlt-slip">
-    <div class="nlt-stamp" aria-hidden="true"><svg viewBox="0 0 64 76" preserveAspectRatio="none"><rect width="64" height="76" fill="#fff"/><rect x="9" y="9" width="46" height="58" rx="2" fill="#a9502f"/><path d="M32 17c1.2 7 3.8 9.8 11 11-7.2 1.2-9.8 4-11 11-1.2-7-3.8-9.8-11-11 7.2-1.2 9.8-4 11-11z" fill="#f2c94c"/><text x="32" y="56" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="9" fill="#f6efe6">TNIC</text></svg></div>
-    <div class="nlt-post" aria-hidden="true">LAGOS &middot; WEEKLY</div>
-    <p class="nlt-to">To:</p>
-    <form id="nl" novalidate>
+  <div class="nlt-copy">
+   <p class="nlt-k">Free weekly newsletter</p>
+   <h2 id="nlt-h">The week in AI, <em>made clear.</em></h2>
+   <p class="nlt-sub">One email with the stories, explainers and videos worth your time. No spam.</p>
+   <form id="nl" novalidate>
       <label class="sr" for="nl-e">Email address</label>
       <div class="nl-row"><input id="nl-e" type="email" autocomplete="email" maxlength="255" placeholder="Your email address" required><button type="submit" id="nl-b">Subscribe</button></div>
       <label class="nl-c"><input type="checkbox" id="nl-c"> I agree to receive emails from The Narrative Intelligence Company. I can unsubscribe at any time.</label>
       <input type="text" id="nl-hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="nl-msg" id="nl-m" role="status"></p>
      </form>
+  </div>
+  <div class="nlt-peek" aria-hidden="true">
+   <div class="nlt-mail nlt-m3"></div>
+   <div class="nlt-mail nlt-m2"></div>
+   <div class="nlt-mail nlt-m1">
+    <div class="nlt-mh"><span class="nlt-av">N</span><div><b>The Narrative Intelligence Co.</b><small>to you &middot; Friday</small></div></div>
+    <p class="nlt-subj">The week in AI, made clear</p>
+    <ul>
+     <li><i style="background:#c4693f"></i><span><b>Top story</b>The headlines that matter, in plain words</span></li>
+     <li><i style="background:#c9a05a"></i><span><b>Explainer</b>One big idea made simple</span></li>
+     <li><i style="background:#3a8f6e"></i><span><b>Watch</b>A video worth your time</span></li>
+    </ul>
    </div>
   </div>
  </div>
