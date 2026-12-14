@@ -388,7 +388,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .pl-o{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;padding:12px 16px;border:1px solid #e4ded4;border-radius:14px;background:#fff;color:#232323;font:500 15.5px 'IBM Plex Sans',sans-serif;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .15s}
 .pl-o:hover{border-color:#d39b7d}
 .pl-o:focus-visible{outline:3px solid #8f6d2c;outline-offset:2px}
-.pl-o .bar{position:absolute;left:0;top:0;bottom:0;width:0;background:#f6e9e2;transition:width .6s ease;z-index:0}
+.pl-o .bar{position:absolute;left:0;top:0;bottom:0;width:0;padding:0;margin:0;max-width:none;display:block;background:#f6e9e2;transition:width .6s ease;z-index:0}
 .pl-o .lb,.pl-o .pc{position:relative;z-index:1}
 .pl-o .pc{font-weight:700;color:#a9502f;white-space:nowrap}
 .pl-o[aria-pressed=true]{border-color:#a9502f;box-shadow:0 0 0 3px rgba(169,80,47,.14)}
@@ -439,6 +439,21 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .nlt-formwrap .nl-row input{flex:1}
 @media(max-width:860px){.nlt-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.nlt-top{justify-content:center}.nlt-top span:nth-child(1),.nlt-top span:nth-child(3){display:none}.nlt-cols{grid-template-columns:1fr;gap:12px}.nlt-cols div{border-left:0;padding:0 0 10px;border-bottom:1px solid #e6dccb}.nlt-formwrap .nl-row{flex-direction:column;gap:12px}.nlt .nl-row button{margin-left:0}}
+.eg-side{display:flex;flex-direction:column;gap:22px}
+#engage .eg-grid{align-items:stretch}
+.eg-kx{flex:1;display:flex;flex-direction:column}
+.kx{display:flex;align-items:center;gap:14px;padding:12px 10px;margin:0 -10px;border-radius:14px;color:#232323;text-decoration:none;transition:background .2s}
+.kx+.kx{border-top:1px solid #f0e8dc}
+.kx:hover{background:#fbf5ee}.kx:hover .kx-ar{transform:translateX(4px);color:#a9502f}
+.kx:focus-visible{outline:3px solid #c9a05a;outline-offset:2px}
+.kx-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.kx-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kx-t{flex:1;min-width:0}.kx-t b{display:block;font-size:15.5px}.kx-t small{display:block;color:#6b645b;font-size:13.5px;line-height:1.4}
+.kx-ar{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:#b5aa9c;transition:transform .2s,color .2s}
+.kx-cta{margin-top:16px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#232323,#3a2a20);color:#f6efe6;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.kx-cta p{margin:0;flex:1 1 200px;font-size:14.5px;line-height:1.5;color:#d9cdbf}.kx-cta b{color:#fff}
+.kx-b{flex:none;padding:10px 18px;border-radius:999px;background:#c9a05a;color:#232323;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s}
+.kx-b:hover{background:#f2c94c}.kx-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -565,6 +580,13 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
       <button type="button" class="sh sh-cp" id="sh-cp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link</span></button>
      </div>
     </div>
+     <div class="eg-card eg-kx">
+      <p class="eg-k">Keep exploring</p>
+      <a class="kx" href="#watch"><span class="kx-ic" style="--c:#a9502f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><span class="kx-t"><b>Watch</b><small>Interviews, founder talks and AI explainers</small></span><svg class="kx-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="kx" href="#visuals"><span class="kx-ic" style="--c:#c9a05a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="kx-t"><b>See the visuals</b><small>Infographics that explain AI at a glance</small></span><svg class="kx-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="kx" href="#reads"><span class="kx-ic" style="--c:#3a8f6e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg></span><span class="kx-t"><b>Latest stories</b><small>Today&rsquo;s reads, with photos and reading times</small></span><svg class="kx-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="kx-cta"><p><b>Got a story we should cover?</b> Tell us what you want explained.</p><a class="kx-b" href="contact.html#contact-form">Suggest a story</a></div>
+     </div>
    </div>
   </div>
  </div>
