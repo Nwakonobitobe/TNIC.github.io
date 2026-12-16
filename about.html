@@ -220,8 +220,8 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .ab .ab-btns a:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}
 .ai-term{display:inline-block;margin-top:26px;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);font:13px 'IBM Plex Mono',ui-monospace,Menlo,monospace;color:#bfae9e}
 .ai-term span{color:#5fd39a}.ai-term b{color:#f2c94c;font-weight:500}
-@media(max-width:860px){.ab-in{grid-template-columns:1fr}.ai-chat{margin:0 auto}}
-@media(prefers-reduced-motion:reduce){.ai-live,.ac-msg,.ac-row,.ac-bar2,.ac-typing,.ac-typing i,.ac-bar2 b{animation:none!important;opacity:1!important;transform:none!important}.ac-typing{display:none}.ac-bar2 b{width:88%}}
+@media(max-width:860px){.ab-in{grid-template-columns:1fr}.ai-chat,.ai-side{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.ai-live,.ac-dot,.ac-typing i,.ac-car{animation:none!important}.ac-msg,.ac-row,.ac-bar2,.ac-body.out>*{transition:none!important}}
 .mv{background:linear-gradient(180deg,#fbf5ec,#fffdf9)}
 .mv-head{text-align:center;margin-bottom:clamp(28px,4vw,44px)}
 .mv-k{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font:600 12.5px 'IBM Plex Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a9502f}
@@ -282,11 +282,12 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 @keyframes acspin{to{transform:rotate(360deg)}}
 .ac-bar b{font:600 14px 'IBM Plex Sans',sans-serif;color:#fff}.ac-bar small{margin-left:auto;font:12px 'IBM Plex Mono',ui-monospace,monospace;color:#5fd39a}
 .ac-body{display:flex;flex-direction:column;gap:12px;padding:18px;min-height:300px}
-.ac-msg,.ac-row,.ac-bar2{opacity:0;transform:translateY(8px);animation:acin .45s var(--d) ease forwards}
+.ac-msg,.ac-row,.ac-bar2,.ac-typing{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.ac-msg.on,.ac-row.on,.ac-bar2.on,.ac-typing.on{opacity:1;transform:none}
+.ac-body.out>*{opacity:0!important;transform:translateY(-10px)!important;transition:opacity .45s,transform .45s}
 @keyframes acin{to{opacity:1;transform:none}}
 .ac-u{align-self:flex-end;max-width:82%;padding:11px 14px;border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#c4693f,#a9502f);color:#fff;font-size:14.5px;line-height:1.5}
-.ac-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);opacity:0;animation:actype 1.2s var(--d) ease forwards}
-@keyframes actype{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0;height:0;padding:0;margin:-6px 0}}
+.ac-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07)}
 .ac-typing i{width:6px;height:6px;border-radius:50%;background:#e7c27f;animation:acb 1s infinite}.ac-typing i:nth-child(2){animation-delay:.15s}.ac-typing i:nth-child(3){animation-delay:.3s}
 @keyframes acb{50%{transform:translateY(-4px);opacity:.5}}
 .ac-a{align-self:flex-start;width:92%;padding:14px 16px;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
@@ -295,10 +296,21 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .ac-row span{flex:none;width:64px;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#e7a37f;padding-top:2px}
 .ac-bar2{display:flex;align-items:center;gap:10px;margin-top:10px;font:11px 'IBM Plex Mono',ui-monospace,monospace;color:#bfae9e;text-transform:uppercase;letter-spacing:.06em}
 .ac-bar2 i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
-.ac-bar2 b{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#c4693f,#f2c94c);animation:acfill 1.4s calc(var(--d) + .3s) ease forwards}
-@keyframes acfill{to{width:88%}}
+.ac-bar2 b{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#c4693f,#f2c94c);transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.ac-bar2 em{font-style:normal;color:#f2c94c;min-width:34px;text-align:right}
 .ac-in{display:flex;align-items:center;justify-content:space-between;margin:0 14px 14px;padding:10px 10px 10px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);font-size:14px;color:#8f8478}
 .ac-in b{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#f2c94c;color:#1b1410;font-size:16px}
+.ai-side{width:100%;max-width:440px;margin-left:auto}
+.ac-body{min-height:318px;justify-content:flex-start}
+.ac-tx{flex:1;min-width:0;color:#f6efe6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac-tx em{font-style:normal;color:#8f8478}
+.ac-car{display:inline-block;width:2px;height:1.05em;margin-left:1px;vertical-align:-.15em;background:#f2c94c;animation:aicar 1s steps(1) infinite}
+@keyframes aicar{50%{opacity:0}}
+.ac-in b{transition:transform .15s,box-shadow .2s}.ac-in b.go{transform:scale(.86);box-shadow:0 0 0 6px rgba(242,201,76,.25)}
+.ac-st{transition:color .2s}.ac-st.th{color:#f2c94c}
+.ai-try{display:inline-flex;align-items:center;gap:6px;margin-top:14px;color:#e7c27f;font:500 14.5px 'IBM Plex Sans',sans-serif;text-decoration:none;border-bottom:1px solid rgba(231,194,127,.35);padding-bottom:2px;transition:color .2s,border-color .2s}
+.ai-try:hover{color:#fff;border-color:#fff}.ai-try:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}
+.ab .ai-try{min-height:0;margin:14px 0 0;padding:0 0 2px;background:none;border:0;border-bottom:1px solid rgba(231,194,127,.35);border-radius:0;box-shadow:none;color:#e7c27f;justify-content:flex-start}
+.ab .ai-try:hover{background:none;color:#fff;border-color:#fff}
 </style>
 </head>
 <body>
@@ -334,20 +346,13 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
    <p class="ab-lede">We believe every idea has a story worth telling clearly, and we help African founders find it, shape it and tell it well.</p>
    <div class="ab-btns"><a class="ab-b1" href="contact.html#contact-form">Get in touch</a><a class="ab-b2" href="#team">Meet the founder</a></div>
   </div>
+  <div class="ai-side">
   <div class="ai-chat" aria-hidden="true">
-   <div class="ac-bar"><span class="ac-dot"></span><b>Narrative AI</b><small>online</small></div>
-   <div class="ac-body">
-    <div class="ac-msg ac-u" style="--d:.3s">I want to build a delivery app for market traders in Lagos.</div>
-    <div class="ac-typing" style="--d:1.1s"><i></i><i></i><i></i></div>
-    <div class="ac-msg ac-a" style="--d:2.3s">
-     <p class="ac-h">&#10022; Here&rsquo;s the story inside your idea</p>
-     <div class="ac-row" style="--d:2.7s"><span>Problem</span>Traders lose sales when goods arrive late</div>
-     <div class="ac-row" style="--d:3.1s"><span>For</span>Market sellers across Lagos</div>
-     <div class="ac-row" style="--d:3.5s"><span>Promise</span>Same-day, trackable deliveries</div>
-     <div class="ac-bar2" style="--d:3.9s"><span>Story clarity</span><i><b></b></i></div>
-    </div>
-   </div>
-   <div class="ac-in"><span>Describe your idea&hellip;</span><b>&#8593;</b></div>
+   <div class="ac-bar"><span class="ac-dot"></span><b>Narrative AI</b><small class="ac-st">online</small></div>
+   <div class="ac-body" id="acBody"></div>
+   <div class="ac-in"><span class="ac-tx" id="acTx"><em>Describe your idea&hellip;</em></span><b id="acSend">&#8593;</b></div>
+  </div>
+  <a class="ai-try" href="https://app.theclarificationstudio.com/" target="_blank" rel="noopener">Try it with your own idea in Clarity Studio <span aria-hidden="true">&#8599;</span></a>
   </div>
  </div>
 </section>
@@ -502,6 +507,33 @@ if(a<.02)continue;var gx=px/W;x.fillStyle='rgba('+Math.round(242-50*gx)+','+Math
 if(!calm&&vis){t+=.012;raf=requestAnimationFrame(draw)}}
 size();draw();window.addEventListener('resize',function(){cancelAnimationFrame(raf);size();draw()});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;cancelAnimationFrame(raf);if(vis)draw()}).observe(sec)})();
+</script>
+<script>
+(function(){var body=document.getElementById('acBody'),tx=document.getElementById('acTx'),send=document.getElementById('acSend'),st=document.querySelector('.ac-st');if(!body)return;
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,vis=true,k=0,timers=[];
+var S=[["I want to build a delivery app for market traders in Lagos.","Traders lose sales when goods arrive late","Market sellers across Lagos","Same-day, trackable deliveries",88],
+["A savings app for university students in Abuja.","Students run out of money before month end","University students in Abuja","Small daily savings that add up",84],
+["Solar kits for small shops in Kano.","Power cuts force shops to close early","Shop owners in Kano","Pay-as-you-go power that keeps shops open",91],
+["An online tutoring platform for WAEC prep.","Good tutors are hard to find and afford","Students preparing for WAEC","Affordable lessons with proven tutors",86],
+["A marketplace linking tomato farmers to buyers.","Crops spoil before farmers can sell them","Tomato farmers in the north","Buyers booked before harvest",89]];
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function at(ms,f){timers.push(setTimeout(f,ms))}
+function el(h){var d=document.createElement('div');d.innerHTML=h;var e=d.firstChild;body.appendChild(e);return e}
+function on(e){requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add('on')})})}
+function card(s){return '<div class="ac-msg ac-a"><p class="ac-h">&#10022; Here&rsquo;s the story inside your idea</p><div class="ac-row"><span>Problem</span>'+esc(s[1])+'</div><div class="ac-row"><span>For</span>'+esc(s[2])+'</div><div class="ac-row"><span>Promise</span>'+esc(s[3])+'</div><div class="ac-bar2"><span>Story clarity</span><i><b></b></i><em>0%</em></div></div>'}
+function still(s){body.classList.remove('out');body.innerHTML='<div class="ac-msg ac-u on">'+esc(s[0])+'</div>'+card(s);body.querySelectorAll('.ac-row,.ac-bar2,.ac-msg').forEach(function(e){e.classList.add('on')});body.querySelector('.ac-bar2 b').style.width=s[4]+'%';body.querySelector('.ac-bar2 em').textContent=s[4]+'%'}
+function run(){if(!vis)return;var s=S[k%S.length];k++;body.classList.remove('out');body.innerHTML='';var t=0,i=0;
+ tx.innerHTML='<span class="ac-car"></span>';
+ (function type(){if(i<=s[0].length){tx.innerHTML=esc(s[0].slice(0,i))+'<span class="ac-car"></span>';i++;at(28+Math.random()*40,type)}else{
+  at(350,function(){send.classList.add('go');at(160,function(){send.classList.remove('go')});tx.innerHTML='<em>Describe your idea&hellip;</em>';on(el('<div class="ac-msg ac-u">'+esc(s[0])+'</div>'));
+   var ty=el('<div class="ac-typing"><i></i><i></i><i></i></div>');at(300,function(){on(ty);st.textContent='thinking\u2026';st.classList.add('th')});
+   at(1700,function(){ty.remove();st.textContent='online';st.classList.remove('th');var c=el(card(s));on(c);var rows=c.querySelectorAll('.ac-row'),bar=c.querySelector('.ac-bar2');
+    rows.forEach(function(r,n){at(350+n*380,function(){on(r)})});
+    at(350+3*380,function(){on(bar);var b=bar.querySelector('b'),em=bar.querySelector('em');at(80,function(){b.style.width=s[4]+'%'});var v=0,step=function(){v=Math.min(s[4],v+3);em.textContent=v+'%';if(v<s[4])at(30,step)};at(120,step)});
+    at(350+3*380+4200,function(){body.classList.add('out');at(600,run)})})})}})()}
+if(calm){still(S[0]);setInterval(function(){k++;still(S[k%S.length])},7000);return}
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){var was=vis;vis=e[0].isIntersecting;if(vis&&!was){timers.forEach(clearTimeout);timers=[];run()}}).observe(body)}
+run()})();
 </script>
 </body>
 </html>
