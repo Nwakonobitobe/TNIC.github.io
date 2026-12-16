@@ -220,18 +220,8 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .ab .ab-btns a:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}
 .ai-term{display:inline-block;margin-top:26px;padding:10px 14px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);font:13px 'IBM Plex Mono',ui-monospace,Menlo,monospace;color:#bfae9e}
 .ai-term span{color:#5fd39a}.ai-term b{color:#f2c94c;font-weight:500}
-.ai-art svg{display:block;width:100%;max-width:500px;margin-left:auto;height:auto;overflow:visible}
-.ai-l{stroke:rgba(231,194,127,.35);stroke-width:1.4;stroke-dasharray:4 6;fill:none}
-.ai-pulse{fill:#f2c94c;filter:drop-shadow(0 0 6px #f2c94c)}
-.ai-node text{font:500 13px 'IBM Plex Mono',ui-monospace,Menlo,monospace;fill:#e7c27f;letter-spacing:.06em}
-.ai-core-t{font:italic 700 26px 'Cormorant Garamond',Georgia,serif;fill:#f2c94c}
-.ai-glow{transform-origin:230px 200px;animation:aiglow 3.2s ease-in-out infinite}
-@keyframes aiglow{50%{transform:scale(1.08);opacity:.85}}
-.ai-orbit{transform-origin:230px 200px;animation:aispin 9s linear infinite}
-.ai-orbit2{transform-origin:230px 200px;transform:rotate(60deg);animation:aispin2 13s linear infinite}
-@keyframes aispin{to{transform:rotate(360deg)}}@keyframes aispin2{from{transform:rotate(60deg)}to{transform:rotate(-300deg)}}
-@media(max-width:860px){.ab-in{grid-template-columns:1fr}.ai-art svg{margin:0 auto;max-width:380px}}
-@media(prefers-reduced-motion:reduce){.ai-live,.ai-cur,.ai-glow,.ai-orbit,.ai-orbit2{animation:none}.ai-pulse{display:none}}
+@media(max-width:860px){.ab-in{grid-template-columns:1fr}.ai-chat{margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.ai-live,.ac-msg,.ac-row,.ac-bar2,.ac-typing,.ac-typing i,.ac-bar2 b{animation:none!important;opacity:1!important;transform:none!important}.ac-typing{display:none}.ac-bar2 b{width:88%}}
 .mv{background:linear-gradient(180deg,#fbf5ec,#fffdf9)}
 .mv-head{text-align:center;margin-bottom:clamp(28px,4vw,44px)}
 .mv-k{display:inline-flex;align-items:center;gap:10px;margin:0 0 10px;font:600 12.5px 'IBM Plex Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a9502f}
@@ -283,6 +273,32 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 @media(max-width:900px){.go-grid{grid-template-columns:1fr}.ob{grid-template-columns:1fr}}
 @media(max-width:600px){.ob-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.go-card{transition:none}.go-card:hover{transform:none}}
+.ab{background:radial-gradient(800px 500px at 85% 30%,rgba(196,105,63,.3),transparent 60%),radial-gradient(700px 420px at 10% 110%,rgba(242,201,76,.12),transparent 60%),#100c09!important}
+.ai-grid{display:none}
+.ai-chat{position:relative;width:100%;max-width:440px;margin-left:auto;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow:hidden}
+.ai-chat:before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(242,201,76,.7),transparent 40%,transparent 60%,rgba(196,105,63,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.ac-bar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ac-dot{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 0deg,#f2c94c,#c4693f,#e7a37f,#f2c94c);animation:acspin 4s linear infinite;box-shadow:0 0 16px rgba(242,201,76,.5)}
+@keyframes acspin{to{transform:rotate(360deg)}}
+.ac-bar b{font:600 14px 'IBM Plex Sans',sans-serif;color:#fff}.ac-bar small{margin-left:auto;font:12px 'IBM Plex Mono',ui-monospace,monospace;color:#5fd39a}
+.ac-body{display:flex;flex-direction:column;gap:12px;padding:18px;min-height:300px}
+.ac-msg,.ac-row,.ac-bar2{opacity:0;transform:translateY(8px);animation:acin .45s var(--d) ease forwards}
+@keyframes acin{to{opacity:1;transform:none}}
+.ac-u{align-self:flex-end;max-width:82%;padding:11px 14px;border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#c4693f,#a9502f);color:#fff;font-size:14.5px;line-height:1.5}
+.ac-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);opacity:0;animation:actype 1.2s var(--d) ease forwards}
+@keyframes actype{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0;height:0;padding:0;margin:-6px 0}}
+.ac-typing i{width:6px;height:6px;border-radius:50%;background:#e7c27f;animation:acb 1s infinite}.ac-typing i:nth-child(2){animation-delay:.15s}.ac-typing i:nth-child(3){animation-delay:.3s}
+@keyframes acb{50%{transform:translateY(-4px);opacity:.5}}
+.ac-a{align-self:flex-start;width:92%;padding:14px 16px;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.ac-h{margin:0 0 10px!important;font:600 14px 'IBM Plex Sans',sans-serif!important;color:#f2c94c!important}
+.ac-row{display:flex;gap:10px;padding:7px 0;border-top:1px dashed rgba(255,255,255,.1);font-size:13.5px;color:#e6dacd;line-height:1.4}
+.ac-row span{flex:none;width:64px;font:500 11px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#e7a37f;padding-top:2px}
+.ac-bar2{display:flex;align-items:center;gap:10px;margin-top:10px;font:11px 'IBM Plex Mono',ui-monospace,monospace;color:#bfae9e;text-transform:uppercase;letter-spacing:.06em}
+.ac-bar2 i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.ac-bar2 b{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#c4693f,#f2c94c);animation:acfill 1.4s calc(var(--d) + .3s) ease forwards}
+@keyframes acfill{to{width:88%}}
+.ac-in{display:flex;align-items:center;justify-content:space-between;margin:0 14px 14px;padding:10px 10px 10px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);font-size:14px;color:#8f8478}
+.ac-in b{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#f2c94c;color:#1b1410;font-size:16px}
 </style>
 </head>
 <body>
@@ -317,23 +333,21 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
    <h1>Building Narrative Intelligence <em>with Purpose</em></h1>
    <p class="ab-lede">We believe every idea has a story worth telling clearly, and we help African founders find it, shape it and tell it well.</p>
    <div class="ab-btns"><a class="ab-b1" href="contact.html#contact-form">Get in touch</a><a class="ab-b2" href="#team">Meet the founder</a></div>
-   <div class="ai-term" aria-hidden="true"><span>&gt;</span> analysing idea &hellip; <b>story found &#10003;</b></div>
   </div>
-  <div class="ai-art" aria-hidden="true">
-   <svg viewBox="0 0 460 400">
-    <defs>
-     <radialGradient id="aicore"><stop offset="0" stop-color="#fff3d1"/><stop offset=".35" stop-color="#f2c94c"/><stop offset=".7" stop-color="#c4693f"/><stop offset="1" stop-color="#a9502f" stop-opacity="0"/></radialGradient>
-     <linearGradient id="aiing" x1="0" x2="1"><stop offset="0" stop-color="#c4693f"/><stop offset="1" stop-color="#f2c94c"/></linearGradient>
-    </defs>
-    <path class="ai-l" d="M230 200 L70 90"/><circle class="ai-pulse" r="4" style="--d:0.0s"><animateMotion dur="2.4s" begin="0.0s" repeatCount="indefinite" path="M70 90 L230 200"/></circle><path class="ai-l" d="M230 200 L390 70"/><circle class="ai-pulse" r="4" style="--d:0.6s"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M390 70 L230 200"/></circle><path class="ai-l" d="M230 200 L410 300"/><circle class="ai-pulse" r="4" style="--d:1.2s"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M410 300 L230 200"/></circle><path class="ai-l" d="M230 200 L60 320"/><circle class="ai-pulse" r="4" style="--d:1.7999999999999998s"><animateMotion dur="2.4s" begin="1.7999999999999998s" repeatCount="indefinite" path="M60 320 L230 200"/></circle>
-    <circle cx="230" cy="200" r="118" fill="none" stroke="rgba(231,194,127,.18)" stroke-dasharray="2 8"/>
-    <g class="ai-orbit"><ellipse cx="230" cy="200" rx="96" ry="34" fill="none" stroke="url(#aiing)" stroke-width="1.6" opacity=".8"/><circle cx="326" cy="200" r="5" fill="#f2c94c"/></g>
-    <g class="ai-orbit2"><ellipse cx="230" cy="200" rx="96" ry="34" fill="none" stroke="url(#aiing)" stroke-width="1.6" opacity=".6"/><circle cx="134" cy="200" r="4" fill="#e7a37f"/></g>
-    <circle class="ai-glow" cx="230" cy="200" r="78" fill="url(#aicore)"/>
-    <circle cx="230" cy="200" r="40" fill="#1b1410" stroke="#f2c94c" stroke-width="2"/>
-    <text x="230" y="207" text-anchor="middle" class="ai-core-t">N&#8202;I</text>
-    <g class="ai-node"><circle cx="70" cy="90" r="9" fill="#1b1410" stroke="#e7c27f" stroke-width="2"/><circle cx="70" cy="90" r="3.5" fill="#f2c94c"/><text x="70" y="70" text-anchor="middle">Story</text></g><g class="ai-node"><circle cx="390" cy="70" r="9" fill="#1b1410" stroke="#e7c27f" stroke-width="2"/><circle cx="390" cy="70" r="3.5" fill="#f2c94c"/><text x="390" y="50" text-anchor="middle">Data</text></g><g class="ai-node"><circle cx="410" cy="300" r="9" fill="#1b1410" stroke="#e7c27f" stroke-width="2"/><circle cx="410" cy="300" r="3.5" fill="#f2c94c"/><text x="410" y="330" text-anchor="middle">Signals</text></g><g class="ai-node"><circle cx="60" cy="320" r="9" fill="#1b1410" stroke="#e7c27f" stroke-width="2"/><circle cx="60" cy="320" r="3.5" fill="#f2c94c"/><text x="60" y="350" text-anchor="middle">Clarity</text></g>
-   </svg>
+  <div class="ai-chat" aria-hidden="true">
+   <div class="ac-bar"><span class="ac-dot"></span><b>Narrative AI</b><small>online</small></div>
+   <div class="ac-body">
+    <div class="ac-msg ac-u" style="--d:.3s">I want to build a delivery app for market traders in Lagos.</div>
+    <div class="ac-typing" style="--d:1.1s"><i></i><i></i><i></i></div>
+    <div class="ac-msg ac-a" style="--d:2.3s">
+     <p class="ac-h">&#10022; Here&rsquo;s the story inside your idea</p>
+     <div class="ac-row" style="--d:2.7s"><span>Problem</span>Traders lose sales when goods arrive late</div>
+     <div class="ac-row" style="--d:3.1s"><span>For</span>Market sellers across Lagos</div>
+     <div class="ac-row" style="--d:3.5s"><span>Promise</span>Same-day, trackable deliveries</div>
+     <div class="ac-bar2" style="--d:3.9s"><span>Story clarity</span><i><b></b></i></div>
+    </div>
+   </div>
+   <div class="ac-in"><span>Describe your idea&hellip;</span><b>&#8593;</b></div>
   </div>
  </div>
 </section>
@@ -480,12 +494,12 @@ navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open')
 }
 </script>
 <script>
-(function(){var c=document.querySelector('.ai-net');if(!c)return;var x=c.getContext('2d'),sec=c.parentNode,W,H,P=[],dpr=Math.min(window.devicePixelRatio||1,2),calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,raf,vis=true;
-function size(){W=sec.offsetWidth;H=sec.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(70,W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.8})}
-function draw(){x.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];if(!calm){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
-for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<17000){x.strokeStyle='rgba(231,194,127,'+(.16*(1-d/17000))+')';x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
-x.fillStyle='rgba(242,201,76,.55)';x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()}
-if(!calm&&vis)raf=requestAnimationFrame(draw)}
+(function(){var c=document.querySelector('.ai-net');if(!c)return;var x=c.getContext('2d'),sec=c.parentNode,W,H,dpr=Math.min(window.devicePixelRatio||1,2),calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,raf,vis=true,t=0,G=26;
+function size(){W=sec.offsetWidth;H=sec.offsetHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+function draw(){x.clearRect(0,0,W,H);var cols=Math.ceil(W/G),rows=Math.ceil(H/G);
+for(var i=0;i<=cols;i++){for(var j=0;j<=rows;j++){var px=i*G,py=j*G,w=Math.sin(i*.22+t)*Math.cos(j*.28+t*.7)+Math.sin((i+j)*.12-t*.6);var a=Math.max(0,w)*.32,yy=py+w*5;
+if(a<.02)continue;var gx=px/W;x.fillStyle='rgba('+Math.round(242-50*gx)+','+Math.round(201-90*gx)+','+Math.round(76-10*gx)+','+a.toFixed(3)+')';x.beginPath();x.arc(px,yy,1.1+a*3,0,6.283);x.fill()}}
+if(!calm&&vis){t+=.012;raf=requestAnimationFrame(draw)}}
 size();draw();window.addEventListener('resize',function(){cancelAnimationFrame(raf);size();draw()});
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;cancelAnimationFrame(raf);if(vis)draw()}).observe(sec)})();
 </script>
