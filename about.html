@@ -312,6 +312,32 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .st-roots em{color:#ffe1a6}
 .st-close .st-end{margin:18px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font:italic 600 clamp(19px,2vw,23px)/1.45 'Cormorant Garamond',Georgia,serif;color:#fff}
 @media(max-width:700px){.st-for{grid-template-columns:1fr}.st-who span{white-space:normal}}
+.fd{background:linear-gradient(180deg,#fffdf9,#fbf5ec)}
+.fd-head{text-align:center;margin-bottom:clamp(26px,4vw,40px)}
+.fd-head h2{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1.05}.fd-head h2 em{color:#a9502f}
+.fd-card{position:relative;overflow:hidden;max-width:980px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center;padding:clamp(26px,4vw,48px);border-radius:30px;background:#fff;border:1px solid #ebe1d2;box-shadow:0 30px 60px -44px rgba(80,45,15,.7)}
+.fd-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:radial-gradient(320px 300px at 30% 50%,#fbefe1,transparent 70%);pointer-events:none}
+.fd-av{position:relative;width:clamp(170px,22vw,240px)}
+.fd-av svg{display:block;width:100%;height:auto;filter:drop-shadow(0 20px 26px rgba(120,45,20,.3))}
+.fd-ring{transform-origin:120px 120px;animation:fdspin 30s linear infinite}
+@keyframes fdspin{to{transform:rotate(360deg)}}
+.fd-mono{font:italic 700 64px 'Cormorant Garamond',Georgia,serif;fill:#fff;letter-spacing:.02em}
+.fd-info{position:relative}
+.fd-tag{display:inline-block;padding:6px 14px;border-radius:999px;background:#fbf1e4;border:1px solid #efdcc4;color:#a9502f;font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.fd-info h3{margin:14px 0 4px;font:600 clamp(32px,3.8vw,46px)/1.05 'Cormorant Garamond',Georgia,serif;color:#232323}
+.fd-role{margin:0 0 14px;color:#a9502f;font-weight:500;font-size:15.5px}
+.fd-bio{margin:0;color:#4f4942;font-size:17px;line-height:1.7;max-width:560px}
+.fd-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0}
+.fd-chips li{padding:6px 13px;border-radius:999px;background:#faf6f0;border:1px solid #ece2d4;color:#5f584f;font-size:13.5px}
+.fd-act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.fd-li{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:#0a66c2;color:#fff;font:600 15px 'IBM Plex Sans',sans-serif;text-decoration:none;box-shadow:0 14px 24px -14px rgba(10,102,194,.8);transition:background .2s,transform .2s}
+.fd-li svg{width:18px;height:18px;fill:currentColor}
+.fd-li:hover{background:#004182;transform:translateY(-2px)}
+.fd-ct{color:#a9502f;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(169,80,47,.35);padding-bottom:2px}
+.fd-ct:hover{border-color:#a9502f}
+.fd-li:focus-visible,.fd-ct:focus-visible{outline:3px solid #c9a05a;outline-offset:3px}
+@media(max-width:720px){.fd-card{grid-template-columns:1fr;text-align:center}.fd-card:before{width:100%;height:50%;bottom:auto}.fd-av{margin:0 auto}.fd-bio{margin:0 auto}.fd-chips,.fd-act{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.fd-ring{animation:none}}
 </style>
 </head>
 <body>
@@ -409,10 +435,37 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
   </div>
  </div>
 </section>
-<section class="band" id="team">
+<section class="band fd" id="team" aria-labelledby="fd-h">
  <div class="wrap">
-  <div class="head"><h2>Founder</h2><p>The person behind the company.</p></div>
-  <div class="card" style="max-width:640px"><span class="tag">Founder</span><h3>Adebowale Adewole</h3><p>Founder of The Narrative Intelligence Company and a writer working across business writing and long-form narrative nonfiction.</p><a class="more" href="https://www.linkedin.com/in/adebowale-adewole-88b140256/" target="_blank" rel="noopener">LinkedIn &rarr;</a></div>
+  <div class="fd-head"><p class="mv-k"><span></span>The person behind the company</p><h2 id="fd-h">Meet the <em>founder</em></h2></div>
+  <article class="fd-card">
+   <div class="fd-av" aria-hidden="true">
+    <svg viewBox="0 0 240 240">
+     <defs>
+      <linearGradient id="fdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4693f"/><stop offset="1" stop-color="#7d3a20"/></linearGradient>
+      <linearGradient id="fdr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2c94c"/><stop offset=".5" stop-color="#c9a05a"/><stop offset="1" stop-color="#a9502f"/></linearGradient>
+     </defs>
+     <circle class="fd-ring" cx="120" cy="120" r="114" fill="none" stroke="url(#fdr)" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
+     <circle cx="120" cy="120" r="98" fill="url(#fdr)"/>
+     <circle cx="120" cy="120" r="92" fill="url(#fdg)"/>
+     <circle cx="120" cy="96" r="30" fill="rgba(255,255,255,.16)"/>
+     <path d="M62 186c8-30 31-46 58-46s50 16 58 46" fill="rgba(255,255,255,.16)"/>
+     <text x="120" y="134" text-anchor="middle" class="fd-mono">AA</text>
+     <g transform="translate(184 184)"><circle r="20" fill="#232323" stroke="#fffdf9" stroke-width="4"/><path d="M0-9c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="#f2c94c"/></g>
+    </svg>
+   </div>
+   <div class="fd-info">
+    <span class="fd-tag">Founder</span>
+    <h3>Adebowale Adewole</h3>
+    <p class="fd-role">Founder &amp; Writer</p>
+    <p class="fd-bio">Founder of The Narrative Intelligence Company and a writer working across business writing and long-form narrative nonfiction.</p>
+    <ul class="fd-chips"><li>Business writing</li><li>Narrative nonfiction</li><li>Lagos, Nigeria</li></ul>
+    <div class="fd-act">
+     <a class="fd-li" href="https://www.linkedin.com/in/adebowale-adewole-88b140256/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>Connect on LinkedIn</a>
+     <a class="fd-ct" href="contact.html#contact-form">Get in touch &rarr;</a>
+    </div>
+   </div>
+  </article>
  </div>
 </section>
 
