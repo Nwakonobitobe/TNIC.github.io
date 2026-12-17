@@ -271,6 +271,26 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .vh-facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 0;padding:0}
 .vh-facts li{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:#fff;border:1px solid #ece2d4;color:#5f584f;font-size:14px}
 .vh-facts b{font:italic 700 19px/1 'Cormorant Garamond',Georgia,serif;color:#a9502f}
+.vh{position:relative;width:100%;max-width:1100px}
+.vh>*:not(svg.vh-dragon):not(svg.vh-phoenix){position:relative;z-index:1}
+.vh-dragon,.vh-phoenix{position:absolute;top:-6px;width:clamp(170px,22vw,270px);height:auto;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(169,80,47,.22))}
+.vh-dragon{left:0}.vh-phoenix{right:0}
+.dg-b{animation:dgfloat 5s ease-in-out infinite;transform-origin:130px 120px}
+@keyframes dgfloat{50%{transform:translateY(-7px) rotate(-1.5deg)}}
+.dg-w{animation:dgwh 2.6s ease-in-out infinite;transform-origin:236px 70px}
+@keyframes dgwh{50%{transform:rotate(8deg)}}
+.dg-f circle,.ph-em circle{animation:ember 2.4s ease-in-out infinite}
+.dg-f circle:nth-child(2),.ph-em circle:nth-child(2){animation-delay:.6s}.dg-f circle:nth-child(3),.ph-em circle:nth-child(3){animation-delay:1.2s}
+@keyframes ember{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.ph-wing{transform-origin:146px 106px;animation:phwing 3.2s ease-in-out infinite}
+@keyframes phwing{50%{transform:rotate(-7deg) scaleY(1.04)}}
+.ph-tail{transform-origin:150px 128px;animation:phtail 4.4s ease-in-out infinite}
+@keyframes phtail{50%{transform:rotate(3deg)}}
+.vh-phoenix{animation:phfloat 5.6s ease-in-out infinite}
+@keyframes phfloat{50%{transform:translateY(-8px)}}
+@media(max-width:900px){.vh-dragon,.vh-phoenix{width:130px;top:-30px;opacity:.55}.vh-dragon{left:-24px}.vh-phoenix{right:-24px}}
+@media(max-width:560px){.vh-dragon,.vh-phoenix{width:96px;top:40px;opacity:.85}.vh-dragon{left:-14px}.vh-phoenix{right:-14px}}
+@media(prefers-reduced-motion:reduce){.dg-b,.dg-w,.dg-f circle,.ph-em circle,.ph-wing,.ph-tail,.vh-phoenix{animation:none}}
 </style>
 </head>
 <body>
@@ -298,6 +318,43 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 <main>
 <section class="band vaultb" id="home">
  <div class="vh">
+  <svg class="vh-dragon" viewBox="0 0 260 220" aria-hidden="true">
+ <defs><linearGradient id="dgG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a9502f"/><stop offset=".6" stop-color="#c9a05a"/><stop offset="1" stop-color="#f2c94c"/></linearGradient></defs>
+ <g class="dg-b">
+  <path d="M14 196C58 206 74 158 52 124 30 92 58 58 102 68c40 10 34 60 72 62 30 2 34-26 22-44" fill="none" stroke="url(#dgG)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M14 196C58 206 74 158 52 124 30 92 58 58 102 68c40 10 34 60 72 62 30 2 34-26 22-44" fill="none" stroke="#fffaf2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" opacity=".85"/>
+  <path d="M40 104l-10-14 16 6zM62 74l-4-18 12 12zM96 64l2-18 8 16zM130 84l10-14 2 18zM160 124l12-10-2 16zM188 110l14-6-8 14z" fill="#a9502f"/>
+  <path d="M56 150l-16 10m16-10l-8 16M150 132l-6 18m6-18l6 16" stroke="#a9502f" stroke-width="3" stroke-linecap="round"/>
+  <path d="M190 94c-3-16 8-30 24-32l26-4-10 12 14 2-18 10c-8 9-23 15-36 12z" fill="url(#dgG)"/>
+  <circle cx="212" cy="72" r="3" fill="#232323"/>
+  <path d="M206 64c2-14 10-22 22-26M198 68c-2-14 2-22 8-30" fill="none" stroke="#c9a05a" stroke-width="3" stroke-linecap="round"/>
+  <path class="dg-w" d="M238 64c14 6 16 20 8 28M228 80c12 10 10 22 0 26" fill="none" stroke="#c9a05a" stroke-width="2" stroke-linecap="round"/>
+ </g>
+ <g class="dg-f"><circle cx="250" cy="52" r="3" fill="#f2c94c"/><circle cx="256" cy="40" r="2" fill="#e7a37f"/><circle cx="246" cy="34" r="1.6" fill="#f2c94c"/></g>
+</svg>
+  <svg class="vh-phoenix" viewBox="0 0 260 220" aria-hidden="true">
+ <defs><linearGradient id="phG" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#a9502f"/><stop offset=".55" stop-color="#e7a37f"/><stop offset="1" stop-color="#f2c94c"/></linearGradient></defs>
+ <g class="ph-wing">
+  <path d="M142 104c18-58 66-82 112-74-30 10-50 30-60 52 24-18 48-20 62-10-30 4-50 18-64 40z" fill="url(#phG)" opacity=".9"/>
+  <path d="M150 96c10-30 34-50 66-56M160 104c16-22 42-34 70-34" fill="none" stroke="#fffaf2" stroke-width="1.6" opacity=".7"/>
+ </g>
+ <path d="M136 112c-6-34 4-58 30-70-14 20-16 40-8 58z" fill="#c9a05a" opacity=".75"/>
+ <path d="M92 78c16 18 32 30 54 34 10 2 16 10 12 18-14 6-36 0-52-16-10-10-16-22-14-36z" fill="url(#phG)"/>
+ <circle cx="90" cy="72" r="13" fill="url(#phG)"/>
+ <path d="M78 70l-16 4 15 4z" fill="#a9502f"/>
+ <circle cx="88" cy="69" r="2.4" fill="#232323"/>
+ <path d="M92 60c-2-14 6-24 16-28M96 62c4-12 14-18 24-18M88 60c-8-10-6-22 0-30" fill="none" stroke="#c9a05a" stroke-width="2.4" stroke-linecap="round"/>
+ <circle cx="108" cy="32" r="3" fill="#f2c94c"/><circle cx="120" cy="44" r="3" fill="#f2c94c"/><circle cx="88" cy="30" r="3" fill="#f2c94c"/>
+ <g class="ph-tail" fill="none" stroke-linecap="round">
+  <path d="M150 128c22 44-6 76-48 80" stroke="url(#phG)" stroke-width="4"/>
+  <path d="M156 128c34 38 44 72 22 88" stroke="#c9a05a" stroke-width="3"/>
+  <path d="M144 130c-6 40-34 56-76 52" stroke="#e7a37f" stroke-width="3"/>
+  <circle cx="102" cy="208" r="6" fill="#fffaf2" stroke="#a9502f" stroke-width="2.4"/>
+  <circle cx="178" cy="214" r="5" fill="#fffaf2" stroke="#c9a05a" stroke-width="2.4"/>
+  <circle cx="68" cy="182" r="5" fill="#fffaf2" stroke="#e7a37f" stroke-width="2.4"/>
+ </g>
+ <g class="ph-em"><circle cx="40" cy="150" r="2.4" fill="#f2c94c"/><circle cx="54" cy="128" r="1.8" fill="#e7a37f"/><circle cx="30" cy="118" r="1.5" fill="#f2c94c"/></g>
+</svg>
   <p class="vh-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg>Recommended reading</p>
   <h1><span class="vh-the">The</span><span class="vh-v">Vault</span></h1>
   <svg class="vh-fl" viewBox="0 0 220 18" aria-hidden="true"><path d="M2 9h86M132 9h86" stroke="#c9a05a" stroke-width="1.5" stroke-linecap="round"/><path d="M110 2l5 7-5 7-5-7z" fill="#a9502f"/><circle cx="94" cy="9" r="2.2" fill="#c9a05a"/><circle cx="126" cy="9" r="2.2" fill="#c9a05a"/></svg>
