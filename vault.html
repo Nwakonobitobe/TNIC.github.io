@@ -104,7 +104,7 @@ nav a:focus-visible,button:focus-visible{outline:3px solid #8f6d2c;outline-offse
 .ed p{margin:0 0 10px;color:var(--soft)}
 .ed ul{margin:0 0 12px;padding-left:18px;color:var(--soft)}
 @media(max-width:700px){.ed{grid-template-columns:1fr;gap:12px;padding:22px}}
-.vaultb{background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;padding-block:clamp(36px,5vw,64px) 28px}
+.vaultb{background:radial-gradient(700px 360px at 50% 0,rgba(201,160,90,.22),transparent 65%),radial-gradient(520px 320px at 0 100%,rgba(169,80,47,.08),transparent 60%),linear-gradient(180deg,#fffaf2,#fff);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;padding-block:clamp(36px,5vw,64px) 28px}
 .vaultb h1{font-size:clamp(36px,5vw,54px);font-style:italic;margin:0}
 .vlede{margin:0;max-width:52ch;color:var(--soft);font-size:17px}
 .vdoor{--sz:min(92vw,560px);position:relative;width:var(--sz);height:var(--sz);border-radius:50%;background:radial-gradient(circle,#fbf6ec 0 58%,#f3e8d4 59% 66%,#e9d6b0 67%);box-shadow:0 0 0 10px #c9a05a,0 0 0 13px #8f6d2c,0 24px 50px -20px rgba(35,35,35,.45),inset 0 0 40px rgba(143,109,44,.25)}
@@ -260,6 +260,17 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .bm-toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:12px 20px;border-radius:999px;background:#232323;color:#fff;font:500 14px 'IBM Plex Sans',sans-serif;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transition:opacity .25s,transform .25s}
 .bm-toast.on{opacity:1;transform:translate(-50%,0)}.bm-toast b{color:#f2c94c;font-weight:600}
 @media(max-width:560px){.fr-item{padding-right:36px}}
+.vh{display:flex;flex-direction:column;align-items:center;gap:12px}
+.vh-k{display:inline-flex;align-items:center;gap:8px;margin:0;padding:7px 15px;border-radius:999px;background:#fff;border:1px solid #ecdcc4;color:#a9502f;font:600 12px 'IBM Plex Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 10px 20px -16px rgba(120,60,20,.6)}
+.vh-k svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.vaultb .vh h1{margin:4px 0 0;font-style:normal;line-height:.95;font-size:clamp(54px,8vw,96px);letter-spacing:-.01em}
+.vh-the{font:italic 500 .5em 'Cormorant Garamond',Georgia,serif;color:#8a6a4a;vertical-align:.45em;margin-right:.14em}
+.vh-v{font:italic 700 1em 'Cormorant Garamond',Georgia,serif;background:linear-gradient(120deg,#232323 30%,#a9502f 75%,#c9a05a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vh-fl{width:200px;height:16px}
+.vaultb .vlede{max-width:56ch;color:#5f584f;font-size:clamp(16.5px,1.6vw,18.5px);line-height:1.65}
+.vh-facts{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 0;padding:0}
+.vh-facts li{display:inline-flex;align-items:center;gap:8px;padding:8px 15px;border-radius:999px;background:#fff;border:1px solid #ece2d4;color:#5f584f;font-size:14px}
+.vh-facts b{font:italic 700 19px/1 'Cormorant Garamond',Georgia,serif;color:#a9502f}
 </style>
 </head>
 <body>
@@ -286,8 +297,13 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 
 <main>
 <section class="band vaultb" id="home">
- <h1>The Vault</h1>
- <p class="vlede">Our recommended reading shelf: books on story, brand, strategy and building a business that we think every founder should read.</p>
+ <div class="vh">
+  <p class="vh-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5zM20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg>Recommended reading</p>
+  <h1><span class="vh-the">The</span><span class="vh-v">Vault</span></h1>
+  <svg class="vh-fl" viewBox="0 0 220 18" aria-hidden="true"><path d="M2 9h86M132 9h86" stroke="#c9a05a" stroke-width="1.5" stroke-linecap="round"/><path d="M110 2l5 7-5 7-5-7z" fill="#a9502f"/><circle cx="94" cy="9" r="2.2" fill="#c9a05a"/><circle cx="126" cy="9" r="2.2" fill="#c9a05a"/></svg>
+  <p class="vlede">Our recommended reading shelf: books on story, brand, strategy and building a business that we think every founder should read.</p>
+  <ul class="vh-facts"><li><b id="vhShelf">7</b> on the founder&rsquo;s shelf</li><li><b id="vhFr">6</b> founder essentials</li><li><b>&#9873;</b> Bookmark your favourites</li></ul>
+ </div>
  <div class="shelf" role="img" aria-label="Bookshelf with a revolving cabinet of the Vault's recommended books">
   <div class="rack" id="rackL"></div>
   <div class="cab"><div class="cabtop"></div><div class="cabstage"><div class="prism" id="prism"></div></div><div class="cabbase"></div></div>
@@ -451,5 +467,6 @@ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.set
 navLinks.forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
 }
 </script>
+<script>(function(){try{var a=document.getElementById('vhShelf'),b=document.getElementById('vhFr');if(a&&typeof shelf!=='undefined')a.textContent=shelf.length;if(b)b.textContent=document.querySelectorAll('#further .fr-item').length}catch(e){}})();</script>
 </body>
 </html>
