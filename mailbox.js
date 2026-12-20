@@ -220,20 +220,26 @@ function setState(s,txt){if(!call)return;call.state=s;call.u.st.textContent=txt;
 function media(video){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{width:{ideal:1280},height:{ideal:720},facingMode:'user'}:false})}
 function peer(){var pc=new RTCPeerConnection({iceServers:ICE});call.pc=pc;
  call.local.getTracks().forEach(function(t){pc.addTrack(t,call.local)});
+ call.pend=call.pend||[];call.cand={host:0,srflx:0,relay:0,prflx:0};
+ pc.onicecandidate=function(e){if(!call)return;if(e.candidate){var ty=(/ typ (\w+)/.exec(e.candidate.candidate)||[])[1];if(ty&&call.cand[ty]!=null)call.cand[ty]++;send(call.peer,{t:'ice',id:call.id,c:e.candidate.toJSON()})}};
  pc.ontrack=function(e){if(!call)return;var v=call.u.rv;v.srcObject=e.streams[0];var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){if(!call||call.u.root.querySelector('.nc-snd'))return;var b=el('button','nc-snd','Tap to turn on sound');b.type='button';b.onclick=function(){v.play();b.remove()};call.u.root.appendChild(b)})};
  pc.onconnectionstatechange=function(){if(!call)return;var st=pc.connectionState;
-  if(st==='connected'&&call.state!=='live'){call.state='live';call.t0=Date.now();stopTone();call.u.root.classList.add('live');call.u.st.textContent=call.video?'Video call':'Voice call';
+  if(st==='connected'&&call.state!=='live'){setTimeout(function(){report('connected')},1500);call.state='live';call.t0=Date.now();stopTone();call.u.root.classList.add('live');call.u.st.textContent=call.video?'Video call':'Voice call';
    call.tick=setInterval(function(){call&&(call.u.tm.textContent=fmt(Date.now()-call.t0))},1000);setState('live',call.video?'Video call':'Voice call');call.u.root.classList.add('live')}
-  if(st==='failed'){toast('The call could not connect. Check your internet and try again.');hangup(true,true)}
+  if(st==='failed'){report('failed');toast('The call could not connect. Check your internet and try again.');hangup(true,true)}
   if(st==='disconnected'){call.u.st.textContent='Reconnecting…'}};
  return pc}
-function gathered(pc){return new Promise(function(res){if(pc.iceGatheringState==='complete')return res();var t=setTimeout(res,2500);pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete'){clearTimeout(t);res()}})})}
+function flushIce(){if(!call||!call.pc)return;var q=call.pend||[];call.pend=[];q.forEach(function(c){call.pc.addIceCandidate(c).catch(function(){})})}
+function report(kind){if(!call||!call.pc||call['rep_'+kind])return;call['rep_'+kind]=1;var pc=call.pc,out={kind:kind,video:call.video,outgoing:call.outgoing,peer:call.peer,ua:navigator.userAgent,local:call.cand,conn:pc.connectionState,ice:pc.iceConnectionState,gather:pc.iceGatheringState};
+ pc.getStats().then(function(st){var rem={},sel=null,loc={};st.forEach(function(r){if(r.type==='remote-candidate')rem[r.candidateType]=(rem[r.candidateType]||0)+1;if(r.type==='local-candidate')loc[r.candidateType]=(loc[r.candidateType]||0)+1;if(r.type==='candidate-pair'&&(r.nominated||r.selected)&&r.state==='succeeded')sel=r});out.remoteCand=rem;out.localStats=loc;
+  if(sel){var l=st.get(sel.localCandidateId),r=st.get(sel.remoteCandidateId);out.pair=[l&&l.candidateType,r&&r.candidateType,l&&l.protocol]}sb.rpc('call_report',{p_report:out})}).catch(function(){sb.rpc('call_report',{p_report:out})})}
+function gathered(pc,ms){return new Promise(function(res){if(pc.iceGatheringState==='complete')return res();var t=setTimeout(res,ms||2500);pc.addEventListener('icegatheringstatechange',function(){if(pc.iceGatheringState==='complete'){clearTimeout(t);res()}})})}
 function startCall(to,video){
  if(call){toast('You are already on a call.');return}
  if(!window.RTCPeerConnection||!navigator.mediaDevices){toast('This browser does not support calls.');return}
  call={id:Math.random().toString(36).slice(2)+Date.now().toString(36),peer:lc(to),video:!!video,outgoing:true,state:'starting'};ui();setState('calling','Starting…');
  media(video).then(function(st){if(!call)return st.getTracks().forEach(function(t){t.stop()});call.local=st;call.u.lv.srcObject=st;call.u.root.classList.add('hasl');
-  var pc=peer();return pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){return gathered(pc)}).then(function(){
+  var pc=peer();return pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){return gathered(pc,700)}).then(function(){
    if(!call)return;setState('calling','Calling…');beep('back');
    return send(call.peer,{t:'ring',id:call.id,video:call.video,sdp:pc.localDescription.sdp})}).then(function(){
    if(!call)return;call.timeout=setTimeout(function(){if(call&&call.state==='calling'){send(call.peer,{t:'cancel',id:call.id});logCall('\uD83D\uDCDE Missed '+(call.video?'video':'voice')+' call');toast(nameOf(call.peer)+' did not answer.');close()}},40000)})})
@@ -244,18 +250,19 @@ function onSig(m){var f=lc(m.from);if(!m.t||f===lc(me))return;
   call={id:m.id,peer:f,video:!!m.video,outgoing:false,offer:m.sdp,state:'incoming',title:document.title};ui();setState('incoming',(m.video?'Incoming video call':'Incoming voice call'));beep('ring');
   if(document.hidden){try{document.title='\uD83D\uDCDE '+nameOf(f)+' is calling…'}catch(e){}}
   call.timeout=setTimeout(function(){if(call&&call.state==='incoming'){toast('Missed call from '+nameOf(f));close()}},45000);return}
+ if(m.t==='ice'){if(call&&m.id===call.id){if(call.pc&&call.pc.remoteDescription)call.pc.addIceCandidate(m.c).catch(function(){});else{call.pend=call.pend||[];call.pend.push(m.c)}}return}
  if(!call||m.id!==call.id)return;
- if(m.t==='answer'&&call.outgoing&&call.pc){clearTimeout(call.timeout);call.u.st.textContent='Connecting…';stopTone();call.answered=true;call.pc.setRemoteDescription({type:'answer',sdp:m.sdp}).catch(function(){hangup(true,true)})}
+ if(m.t==='answer'&&call.outgoing&&call.pc){clearTimeout(call.timeout);call.u.st.textContent='Connecting…';stopTone();call.answered=true;call.pc.setRemoteDescription({type:'answer',sdp:m.sdp}).then(flushIce).catch(function(){hangup(true,true)})}
  else if(m.t==='decline'){logCall('\uD83D\uDCDE '+(call.video?'Video':'Voice')+' call declined');toast(nameOf(call.peer)+' declined the call.');close()}
  else if(m.t==='busy'){logCall('\uD83D\uDCDE Missed '+(call.video?'video':'voice')+' call');toast(nameOf(call.peer)+' is on another call.');close()}
  else if(m.t==='cancel'){toast('Missed call from '+nameOf(call.peer));close()}
  else if(m.t==='end'){toast('Call ended');finish()}}
 function accept(){if(!call)return;stopTone();clearTimeout(call.timeout);setState('connecting','Connecting…');
  media(call.video).then(function(st){if(!call)return st.getTracks().forEach(function(t){t.stop()});call.local=st;call.u.lv.srcObject=st;call.u.root.classList.add('hasl');var pc=peer();
-  return pc.setRemoteDescription({type:'offer',sdp:call.offer}).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a)}).then(function(){return gathered(pc)}).then(function(){if(call)return send(call.peer,{t:'answer',id:call.id,sdp:pc.localDescription.sdp})})})
+  return pc.setRemoteDescription({type:'offer',sdp:call.offer}).then(flushIce).then(function(){return pc.createAnswer()}).then(function(a){return pc.setLocalDescription(a)}).then(function(){return gathered(pc,700)}).then(function(){if(call)return send(call.peer,{t:'answer',id:call.id,sdp:pc.localDescription.sdp})})})
  .catch(function(e){toast(e&&e.name==='NotAllowedError'?'Allow '+(call&&call.video?'camera and microphone':'microphone')+' access to answer calls.':'Could not answer the call.');if(call)send(call.peer,{t:'decline',id:call.id});close()})}
 function decline(){if(!call)return;send(call.peer,{t:'decline',id:call.id});close()}
-function hangup(notify,failed){if(!call)return;if(notify)send(call.peer,{t:call.state==='calling'?'cancel':'end',id:call.id});
+function hangup(notify,failed){if(!call)return;if(call.state!=='live'&&call.pc)report('ended-before-connect');if(notify)send(call.peer,{t:call.state==='calling'?'cancel':'end',id:call.id});
  if(call.state==='calling')logCall('\uD83D\uDCDE Missed '+(call.video?'video':'voice')+' call');else finish(failed);close()}
 function finish(failed){if(!call)return;if(call.t0)logCall('\uD83D\uDCDE '+(call.video?'Video':'Voice')+' call \u00B7 '+fmt(Date.now()-call.t0));else if(failed)logCall('\uD83D\uDCDE '+(call.video?'Video':'Voice')+' call could not connect');call.logged=true;close()}
 function close(){if(!call)return;stopTone();clearTimeout(call.timeout);clearInterval(call.tick);try{call.pc&&call.pc.close()}catch(e){}
@@ -264,7 +271,7 @@ window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner,call:startCa
 })();
 
 /* Auto-update: reload open admin pages when a new version is published */
-(function(){var V='16';
+(function(){var V='17';
  function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
  function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
   if(!t||t.trim()===V)return;
