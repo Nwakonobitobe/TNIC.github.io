@@ -74,6 +74,7 @@ var css=''+
 '.nc-b{width:64px;height:64px;min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);transition:transform .15s,background .15s}.nc-b:hover{transform:scale(1.06)}.nc-b .mbi{width:28px;height:28px}.nc-b.off{background:#fff;color:#232323}'+
 '.nc-b.end{background:#d93025}.nc-b.end .mbi{transform:rotate(0)}.nc-b.ok{background:#2e9e4f;animation:ncw 1.2s ease-in-out infinite}@keyframes ncw{50%{transform:rotate(-10deg) scale(1.05)}}'+
 '.nc-b:focus-visible{outline:3px solid #f2c94c;outline-offset:3px}.nc-lab{position:absolute;top:100%;margin-top:6px;font-size:12px;color:#d6c7b8;white-space:nowrap}.nc-bw{position:relative;display:grid;justify-items:center}'+
+'.nc-snd{position:absolute;left:50%;bottom:130px;transform:translateX(-50%);min-height:44px;padding:0 20px;border:0;border-radius:999px;background:#f2c94c;color:#232323;font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer;z-index:2}'+
 '.nc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:201;background:#232323;color:#fff;padding:12px 20px;border-radius:999px;font:500 14px "IBM Plex Sans",sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)}'+
 '@media(max-width:600px){.nc-lv{width:30vw;right:12px;top:12px}.nc-b{width:58px;height:58px}.nc-bar{gap:12px;bottom:26px}}'+'@media(max-width:760px){.mb-body{grid-template-columns:1fr}.mb.open .mb-side{display:none}.mb:not(.open) .mb-main{display:none}.mb-back{display:grid}.mb-side{border-right:0}.mb-hd{padding:14px 16px}.mb-hd p{display:none}.mb-msgs{padding:16px 14px;max-height:none;min-height:50vh}.mb-m{max-width:86%}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -182,14 +183,14 @@ function show(v){visible=v;if(v){drawContacts();loadContacts();if(withE)loadThre
 /* ---------- Calls (WebRTC, signalled over private Supabase Realtime channels) ---------- */
 var ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:global.stun.twilio.com:3478'},
  {urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}];
-var call=null,inbox=null,outCh={},actx=null,tone=null;
+var call=null,inbox=null,actx=null,tone=null;
 function lc(e){return (e||'').toLowerCase()}
-function chan(to){to=lc(to);if(!outCh[to])outCh[to]=sb.channel('call:'+to,{config:{private:true}});return outCh[to]}
-function send(to,m){m.from=lc(me);var ch=chan(to);try{if(ch.httpSend)return ch.httpSend('sig',m);return ch.send({type:'broadcast',event:'sig',payload:m})}catch(e){return Promise.resolve()}}
+function send(to,m){m.from=lc(me);return sb.rpc('call_send',{p_to:lc(to),p_payload:m}).then(function(r){if(r&&r.error)throw r.error}).catch(function(){})}
 function initCalls(){
- if(inbox||!sb.channel)return;
- var go=function(){inbox=sb.channel('call:'+lc(me),{config:{private:true}}).on('broadcast',{event:'sig'},function(x){onSig(x.payload||{})}).subscribe()};
- sb.auth.getSession().then(function(r){var t=r.data&&r.data.session&&r.data.session.access_token;if(t&&sb.realtime&&sb.realtime.setAuth)sb.realtime.setAuth(t);go()}).catch(go);
+ if(inbox)return;inbox=true;var busyPoll=false,lastPoll=0;
+ function poll(){if(busyPoll)return;var gap=document.hidden?4000:1500;if(Date.now()-lastPoll<gap-50)return;busyPoll=true;lastPoll=Date.now();
+  sb.rpc('call_poll').then(function(r){busyPoll=false;(r.data||[]).forEach(function(x){var m=x.payload||{};m.from=x.sender;onSig(m)})}).catch(function(){busyPoll=false})}
+ setInterval(poll,500);poll();
  window.addEventListener('pagehide',function(){if(call)send(call.peer,{t:'end',id:call.id})});
 }
 function beep(kind){stopTone();try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
@@ -219,7 +220,7 @@ function setState(s,txt){if(!call)return;call.state=s;call.u.st.textContent=txt;
 function media(video){return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:video?{width:{ideal:1280},height:{ideal:720},facingMode:'user'}:false})}
 function peer(){var pc=new RTCPeerConnection({iceServers:ICE});call.pc=pc;
  call.local.getTracks().forEach(function(t){pc.addTrack(t,call.local)});
- pc.ontrack=function(e){call&&(call.u.rv.srcObject=e.streams[0])};
+ pc.ontrack=function(e){if(!call)return;var v=call.u.rv;v.srcObject=e.streams[0];var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){if(!call||call.u.root.querySelector('.nc-snd'))return;var b=el('button','nc-snd','Tap to turn on sound');b.type='button';b.onclick=function(){v.play();b.remove()};call.u.root.appendChild(b)})};
  pc.onconnectionstatechange=function(){if(!call)return;var st=pc.connectionState;
   if(st==='connected'&&call.state!=='live'){call.state='live';call.t0=Date.now();stopTone();call.u.root.classList.add('live');call.u.st.textContent=call.video?'Video call':'Voice call';
    call.tick=setInterval(function(){call&&(call.u.tm.textContent=fmt(Date.now()-call.t0))},1000);setState('live',call.video?'Video call':'Voice call');call.u.root.classList.add('live')}
@@ -263,7 +264,7 @@ window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner,call:startCa
 })();
 
 /* Auto-update: reload open admin pages when a new version is published */
-(function(){var V='15';
+(function(){var V='16';
  function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
  function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
   if(!t||t.trim()===V)return;
