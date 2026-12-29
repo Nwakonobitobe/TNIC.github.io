@@ -41,16 +41,16 @@ var GUIDE={
  mac:{t:'Mac',s:function(){return ['You are using <b>'+BRN+'</b>.',deskStep(),BR==='firefox'?'Open the downloaded file to start '+APP+'. Drag it to the Dock to keep it handy.':'Open <b>'+APP+'</b> from the Dock or Launchpad and sign in.']}},
  linux:{t:'Linux / Chromebook',s:function(){return ['You are using <b>'+BRN+'</b>.',deskStep(),BR==='firefox'?'Open the downloaded file (allow it to run if asked) to start '+APP+'.':'Click <b>Install</b>. The app appears in your app launcher.']}}
 };
-function shortcut(k){var url=new URL(admin?'superadmin.html':'staff.html',location.href).href,ico=new URL('img/app-icon.ico',location.href).href,f,body,type='application/octet-stream';
+function shortcut(k){var url=new URL(admin?'superadmin.html':'staff.html',location.href).href,ico=new URL(admin?'img/app-icon.ico':'img/staff-icon.ico',location.href).href,f,body,type='application/octet-stream';
  if(k==='mac'){f=APP+'.webloc';body='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>'+url+'</string></dict></plist>\n'}
- else if(k==='linux'){f=APP.replace(/\s+/g,'-')+'.desktop';body='[Desktop Entry]\nType=Link\nName='+APP+'\nComment=The Narrative Intelligence Company\nURL='+url+'\nIcon='+new URL('img/app-icon-192.png',location.href).href+'\n'}
+ else if(k==='linux'){f=APP.replace(/\s+/g,'-')+'.desktop';body='[Desktop Entry]\nType=Link\nName='+APP+'\nComment=The Narrative Intelligence Company\nURL='+url+'\nIcon='+new URL(admin?'img/app-icon-192.png':'img/staff-icon-192.png',location.href).href+'\n'}
  else{f=APP+'.url';body='[InternetShortcut]\r\nURL='+url+'\r\nIconFile='+ico+'\r\nIconIndex=0\r\n'}
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:type}));a.download=f;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
 function cur(){return isIOS?'iphone':isAnd?'android':isMac?'mac':isWin?'windows':'linux'}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function open(){if(document.querySelector('.ia-ov'))return;
  var ov=el('div','ia-ov'),bx=el('div','ia-box');ov.appendChild(bx);ov.onclick=function(e){if(e.target===ov)ov.remove()};
- var hd=el('div','ia-hd','<img src="img/app-icon-192.png" alt=""><div><h2>'+APP+' app</h2><p>The Narrative Intelligence Company · same look, same account, same settings</p></div>');
+ var hd=el('div','ia-hd','<img src="img/'+(admin?'app':'staff')+'-icon-192.png" alt=""><div><h2>'+APP+' app</h2><p>The Narrative Intelligence Company · same look, same account, same settings</p></div>');
  var x=el('button','ia-x','&times;');x.type='button';x.setAttribute('aria-label','Close');x.onclick=function(){ov.remove()};hd.appendChild(x);bx.appendChild(hd);
  var bd=el('div','ia-bd');bx.appendChild(bd);
  if(standalone()){bd.appendChild(el('p','ia-note','<span class="ia-ok">✓ You are using the installed app.</span> It updates itself whenever the dashboard is updated.'));}
