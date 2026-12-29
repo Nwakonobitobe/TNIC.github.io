@@ -73,11 +73,11 @@ body.sx .stat.on{background:var(--sx-ink)!important;border-color:var(--sx-ink)!i
 body.sx .stat.on b{color:#fff!important}
 
 /* tools bar */
-body.sx #vT .bar{margin:18px 0!important;padding:10px!important;gap:10px!important;background:#fff;border:1px solid var(--sx-line);border-radius:20px;box-shadow:0 14px 30px -28px rgba(60,35,15,.6);flex-wrap:nowrap!important}
-body.sx #vT .bar .ib{flex:1}
-body.sx #vT .bar input,body.sx #vT .bar select{border:0!important;background:var(--sx-cream)!important;border-radius:14px!important;min-height:46px!important;box-shadow:none!important}
-body.sx #vT .bar input{max-width:none!important;width:100%}
-body.sx #vT .bar select{max-width:210px!important;flex:none;width:auto}
+body.sx #app .bar{margin:18px 0!important;padding:10px!important;gap:10px!important;background:#fff;border:1px solid var(--sx-line);border-radius:20px;box-shadow:0 14px 30px -28px rgba(60,35,15,.6);flex-wrap:nowrap!important}
+body.sx #app .bar .ib{flex:1}
+body.sx #app .bar input,body.sx #app .bar select{border:0!important;background:var(--sx-cream)!important;border-radius:14px!important;min-height:46px!important;box-shadow:none!important}
+body.sx #app .bar input{max-width:none!important;width:100%}
+body.sx #app .bar select{max-width:210px!important;flex:none;width:auto}
 
 /* request list */
 body.sx .grid{gap:22px!important}
@@ -139,9 +139,9 @@ body.sx #vX{margin-top:22px}
  body.sx .stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  body.sx .stat::after{display:none!important}body.sx .stat.on{box-shadow:0 20px 36px -24px rgba(0,0,0,.6)!important}
 body.sx .stat b{font-size:34px!important}
- body.sx #vT .bar{flex-wrap:wrap!important}
- body.sx #vT .bar .ib{flex-basis:100%}
- body.sx #vT .bar select{flex:1;max-width:none!important}
+ body.sx #app .bar{flex-wrap:wrap!important}
+ body.sx #app .bar .ib{flex-basis:100%}
+ body.sx #app .bar select{flex:1;max-width:none!important}
  body.sx .stbar{padding:18px 18px 18px 64px!important;font-size:16px!important}
  body.sx .stbar::before{left:24px}
 }
@@ -156,3 +156,15 @@ body.sx.signin .au-kick{color:#f2c94c;opacity:1}
 body.sx.signin .au-list .ico{background:rgba(242,201,76,.12)!important;color:#f2c94c}
 body.sx.signin .au-badge{background:rgba(255,255,255,.08)!important}
 @media(max-width:999px){body.sx .row .pill{white-space:normal;text-align:center}}
+
+/* ---------- Superadmin extras ---------- */
+body.sx-owner:not(.signin) .sx-side .brand>span:first-child .bn small{color:#f2c94c!important}
+body.sx-owner .cards{gap:16px!important;margin-top:24px!important}
+body.sx-owner .cards>*{border:1px solid var(--sx-line)!important;border-radius:24px!important;background:#fff!important;box-shadow:0 20px 44px -34px rgba(60,35,15,.6)!important;transition:transform .15s,box-shadow .15s}
+body.sx-owner .cards>*:hover{transform:translateY(-2px);box-shadow:0 26px 50px -32px rgba(60,35,15,.65)!important}
+body.sx-owner .agb{margin-top:22px}
+body.sx-owner .seg{background:#fff!important;border:1px solid var(--sx-line)!important;border-radius:16px!important}
+body.sx-owner .seg button[aria-pressed=true]{background:var(--sx-ink)!important;color:#fff!important}
+body.sx-owner #v-tm .card,body.sx-owner #v-ac .card{border-radius:24px!important;border-color:var(--sx-line)!important}
+@media(max-width:999px){body.sx-owner:not(.signin) .sx-nav .tabs button::after{font-size:10px}}
+body.sx .row .wp,body.sx .row .pill{flex:none;height:max-content;white-space:nowrap!important}

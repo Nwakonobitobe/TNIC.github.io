@@ -1,4 +1,4 @@
-/* Staff Admin — "Studio" layout: sidebar navigation on computers, bottom tab bar on phones.
+/* Staff Admin & Superadmin — "Studio" layout: sidebar navigation on computers, bottom tab bar on phones.
    Only moves existing elements (ids and click handlers are kept). */
 (function(){
  var brand=document.querySelector('body > .brand'),tabs=document.querySelector('#app .tabs'),main=document.querySelector('main');
@@ -12,7 +12,10 @@
  var out=document.getElementById('out');if(out){var ft=document.createElement('div');ft.className='sx-out';ft.appendChild(out);side.appendChild(ft)}
  /* short labels for the phone tab bar */
  [['tabT','Requests'],['tabX','Mailbox'],['msgSA','Superadmin'],['tabM','Team'],['out','Sign out']].forEach(function(x){var b=document.getElementById(x[0]);if(b)b.setAttribute('data-short',x[1])});
+ [].forEach.call(tabs.querySelectorAll('[data-tab]'),function(b){b.setAttribute('data-short',{ov:'Overview',tk:'Tasks',ac:'Activity',tm:'Admins',mb:'Mailbox'}[b.getAttribute('data-tab')]||b.textContent)});
+ if(/superadmin/.test(location.pathname))document.body.classList.add('sx-owner');
  var t=document.getElementById('tabT');if(t&&t.firstChild&&t.firstChild.nodeType===3)t.firstChild.textContent='Requests';
+ cap.textContent=document.body.classList.contains('sx-owner')?'Control centre':'Workspace';
  /* greeting above the page title */
  var dh=document.querySelector('#app .dh-t > div');
  if(dh){var g=document.createElement('p');g.className='sx-hi';dh.insertBefore(g,dh.firstChild);
@@ -23,5 +26,5 @@
  /* on phones, jump to the request details after tapping one */
  var ls=document.getElementById('list');if(ls)ls.addEventListener('click',function(e){if(window.innerWidth<960&&e.target.closest&&e.target.closest('.row'))setTimeout(function(){var d=document.getElementById('detail');d&&d.scrollIntoView({behavior:'smooth',block:'start'})},120)});
  /* label the tools bar */
- var bar=document.querySelector('#vT .bar');if(bar){bar.setAttribute('role','search')}
+ var bar=document.querySelector('#app .bar');if(bar){bar.setAttribute('role','search')}
 })();
