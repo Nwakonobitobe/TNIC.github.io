@@ -214,7 +214,7 @@ function initCalls(){try{if(pushOK())swReg().catch(function(){})}catch(e){}try{s
 
  if(inbox)return;inbox=true;var busyPoll=false,lastPoll=0;
  function poll(){if(busyPoll)return;var gap=document.hidden?4000:1500;if(Date.now()-lastPoll<gap-50)return;busyPoll=true;lastPoll=Date.now();
-  sb.rpc('call_poll',{p_vis:!document.hidden}).then(function(r){busyPoll=false;(r.data||[]).forEach(function(x){var m=x.payload||{};m.from=x.sender;onSig(m)})}).catch(function(){busyPoll=false})}
+  sb.rpc('call_poll',{p_vis:!document.hidden&&document.hasFocus()}).then(function(r){busyPoll=false;(r.data||[]).forEach(function(x){var m=x.payload||{};m.from=x.sender;onSig(m)})}).catch(function(){busyPoll=false})}
  setInterval(poll,500);poll();
  window.addEventListener('pagehide',function(){if(call)send(call.peer,{t:'end',id:call.id})});
 }
@@ -315,7 +315,7 @@ window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner,call:startCa
 })();
 
 /* Auto-update: reload open admin pages when a new version is published */
-(function(){var V='23';
+(function(){var V='24';
  function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
  function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
   if(!t||t.trim()===V)return;
