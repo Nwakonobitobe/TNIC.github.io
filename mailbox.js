@@ -186,7 +186,8 @@ var ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}
 var call=null,inbox=null,actx=null,tone=null;
 function lc(e){return (e||'').toLowerCase()}
 function send(to,m){m.from=lc(me);return sb.rpc('call_send',{p_to:lc(to),p_payload:m}).then(function(r){if(r&&r.error)throw r.error}).catch(function(){})}
-function initCalls(){
+function initCalls(){try{sb.rpc('call_ice').then(function(r){if(r&&r.data&&r.data.length)ICE=r.data.concat(ICE)})}catch(e){}
+
  if(inbox)return;inbox=true;var busyPoll=false,lastPoll=0;
  function poll(){if(busyPoll)return;var gap=document.hidden?4000:1500;if(Date.now()-lastPoll<gap-50)return;busyPoll=true;lastPoll=Date.now();
   sb.rpc('call_poll').then(function(r){busyPoll=false;(r.data||[]).forEach(function(x){var m=x.payload||{};m.from=x.sender;onSig(m)})}).catch(function(){busyPoll=false})}
@@ -271,7 +272,7 @@ window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner,call:startCa
 })();
 
 /* Auto-update: reload open admin pages when a new version is published */
-(function(){var V='17';
+(function(){var V='18';
  function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
  function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
   if(!t||t.trim()===V)return;
