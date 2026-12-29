@@ -18,7 +18,7 @@ self.addEventListener('notificationclick',function(e){e.notification.close();var
     return self.clients.openWindow(pg)}))});
 self.addEventListener('message',function(e){if(e.data&&e.data.t==='clear')self.registration.getNotifications().then(function(l){l.forEach(function(n){if(/^call-/.test(n.tag)&&!/-m$/.test(n.tag))n.close()})})});
 /* Offline app shell: always try the network first so updates show straight away, fall back to the saved copy */
-var CACHE='tnic-admin-v3',SHELL=['staff.html','superadmin.html','admin-ui.css?v=7','staff-ui.css?v=1','config.js','id-icons.js','install.js','img/app-icon-192.png','img/staff-icon-192.png'];
+var CACHE='tnic-admin-v4',SHELL=['staff.html','superadmin.html','admin-ui.css?v=7','staff-ui.css?v=1','config.js','id-icons.js','install.js','img/app-icon-192.png','img/staff-icon-192.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL).catch(function(){})}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return /^tnic-admin-/.test(n)&&n!==CACHE}).map(function(n){return caches.delete(n)}))}))});
 self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET')return;var u=new URL(r.url);if(u.origin!==self.location.origin)return;
