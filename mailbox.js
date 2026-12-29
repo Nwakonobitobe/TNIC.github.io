@@ -284,7 +284,7 @@ function startCall(to,video){
  media(video).then(function(st){if(!call)return st.getTracks().forEach(function(t){t.stop()});call.local=st;call.u.lv.srcObject=st;call.u.root.classList.add('hasl');
   var pc=peer();return pc.createOffer().then(function(o){return pc.setLocalDescription(o)}).then(function(){return gathered(pc,700)}).then(function(){
    if(!call)return;setState('calling','Calling…');beep('back');
-   pushCall(call.peer,'ring',call.video);(function(id,peer,v){var n=0,iv=setInterval(function(){if(!call||call.id!==id||call.state!=='calling'||++n>9){clearInterval(iv);return}pushCall(peer,'ring',v)},4000)})(call.id,call.peer,call.video);return send(call.peer,{t:'ring',id:call.id,video:call.video,sdp:pc.localDescription.sdp})}).then(function(){
+   pushCall(call.peer,'ring',call.video);(function(id,peer,v){var n=0,iv=setInterval(function(){if(!call||call.id!==id||call.state!=='calling'||++n>39){clearInterval(iv);return}pushCall(peer,'ring',v)},1000)})(call.id,call.peer,call.video);return send(call.peer,{t:'ring',id:call.id,video:call.video,sdp:pc.localDescription.sdp})}).then(function(){
    if(!call)return;call.timeout=setTimeout(function(){if(call&&call.state==='calling'){send(call.peer,{t:'cancel',id:call.id});pushCall(call.peer,'cancel',call.video);logCall('\uD83D\uDCDE Missed '+(call.video?'video':'voice')+' call');toast(nameOf(call.peer)+' did not answer.');close()}},40000)})})
  .catch(function(e){toast(e&&e.name==='NotAllowedError'?'Allow '+(video?'camera and microphone':'microphone')+' access to make calls.':'Could not start the call.');close()})}
 function onSig(m){var f=lc(m.from);if(!m.t||f===lc(me))return;
@@ -315,7 +315,7 @@ window.NICMail={mount:mount,tick:tick,show:show,openOwner:openOwner,call:startCa
 })();
 
 /* Auto-update: reload open admin pages when a new version is published */
-(function(){var V='21';
+(function(){var V='22';
  function busy(){var a=document.activeElement;return a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value}
  function check(){fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(t){
   if(!t||t.trim()===V)return;
