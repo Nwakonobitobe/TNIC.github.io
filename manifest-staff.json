@@ -4,7 +4,7 @@
  "short_name": "TNIC Admin",
  "description": "Requests, team, mailbox and voice & video calls for The Narrative Intelligence Company.",
  "start_url": "staff.html",
- "scope": "./",
+ "scope": "staff.html",
  "display": "standalone",
  "display_override": [
   "window-controls-overlay",

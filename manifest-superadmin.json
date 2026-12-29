@@ -4,7 +4,7 @@
  "short_name": "TNIC Superadmin",
  "description": "Requests, team, mailbox and voice & video calls for The Narrative Intelligence Company.",
  "start_url": "superadmin.html",
- "scope": "./",
+ "scope": "superadmin.html",
  "display": "standalone",
  "display_override": [
   "window-controls-overlay",
