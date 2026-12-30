@@ -351,7 +351,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 
 /* 1 · Opener */
 .nx-open{background:var(--c)}
-.nx-open::before{content:"01";position:absolute;right:-1vw;top:2vw;font:italic 600 clamp(180px,28vw,420px)/1 'Cormorant Garamond',serif;color:rgba(169,80,47,.06);pointer-events:none}
+.nx-open::before{content:"";position:absolute;right:-1vw;top:2vw;font:italic 600 clamp(180px,28vw,420px)/1 'Cormorant Garamond',serif;color:rgba(169,80,47,.06);pointer-events:none}
 .nx-oh h2{font-size:clamp(56px,9vw,132px)}
 .nx-ob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
 .nx-lead{margin:0;font:italic 500 clamp(28px,3.2vw,44px)/1.15 'Cormorant Garamond',serif;color:var(--i);padding-left:22px;border-left:3px solid var(--t)}
@@ -384,6 +384,9 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .nx-who h2{font-size:clamp(44px,5.6vw,80px)}
 .nx-p{margin:24px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.75;color:#3d3833}
 .nx-p b{font-weight:600;color:var(--t)}
+.nx-pbig{margin:0;font:500 clamp(32px,3.6vw,52px)/1.18 'Cormorant Garamond',serif;color:var(--i)}
+.nx-pbig b{font-style:italic}
+.nx-k::before{content:"";width:34px;height:1px;background:var(--t)}.nx-roots .nx-k::before{background:var(--g2)}.nx-mvh .nx-k::after{content:"";width:34px;height:1px;background:var(--t)}
 .nx-venn{margin:0}
 .nx-venn svg{width:100%;height:auto;display:block;overflow:visible}
 .nx-venn circle[class^=nx-c]{transform-origin:210px 190px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -514,18 +517,13 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 <section class="nx nx-open" id="intro" aria-labelledby="st-h">
  <div class="nx-w">
   <div class="nx-oh nx-rv">
-   <p class="nx-k"><span>Chapter one</span>The Narrative Intelligence Company</p>
+   <p class="nx-k">The Narrative Intelligence Company</p>
    <h2 id="st-h">Start with <em>their story.</em></h2>
   </div>
   <div class="nx-ob">
    <p class="nx-lead nx-rv">Everyone is the main character in the story of their own life.</p>
    <p class="nx-drop nx-rv">We have ambitions we want to realise, obstacles we want to overcome and experiences we want to enjoy. The businesses we choose become part of our stories through what they help us accomplish, how they make us feel and who they help us become.</p>
   </div>
-  <ol class="nx-beats" aria-label="What every story holds">
-   <li class="nx-rv"><span class="nx-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 12 4l8 16"/><path d="M8.5 13h7"/></svg></span><b>Ambitions</b><small>to realise</small></li>
-   <li class="nx-rv"><span class="nx-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4l3-7 4 9 3-6h4"/></svg></span><b>Obstacles</b><small>to overcome</small></li>
-   <li class="nx-rv"><span class="nx-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><b>Experiences</b><small>to enjoy</small></li>
-  </ol>
  </div>
 </section>
 
@@ -535,7 +533,6 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
   <blockquote class="nx-rv"><p>At The Narrative Intelligence Company, we believe that <strong>story is the foundation of business.</strong></p></blockquote>
   <div class="nx-bel2">
    <p class="nx-rv">The better you understand the people you serve &mdash; their circumstances, motivations, emotions, behaviours and aspirations &mdash; the better equipped you are to create products they desire, communicate in ways that resonate and build relationships that last.</p>
-   <ul class="nx-five nx-rv" aria-hidden="true"><li>Circumstances</li><li>Motivations</li><li>Emotions</li><li>Behaviours</li><li>Aspirations</li></ul>
   </div>
  </div>
 </section>
@@ -543,9 +540,7 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 <section class="nx nx-who" aria-labelledby="nx-who-h">
  <div class="nx-w nx-who-g">
   <div class="nx-rv">
-   <p class="nx-k"><span>Chapter two</span>Who we are</p>
-   <h2 id="nx-who-h">A Nigerian <em>Narrative Tech</em> company</h2>
-   <p class="nx-p">We are a Nigerian Narrative Tech company operating at the intersection of <b>the science of storytelling</b>, <b>business strategy</b> and <b>technology</b>.</p>
+   <p class="nx-p nx-pbig" id="nx-who-h">We are a Nigerian Narrative Tech company operating at the intersection of <b>the science of storytelling</b>, <b>business strategy</b> and <b>technology</b>.</p>
   </div>
   <figure class="nx-venn nx-rv" aria-label="Where storytelling, strategy and technology meet">
    <svg viewBox="0 0 420 400" role="img">
@@ -572,18 +567,14 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
  <div class="nx-w">
   <div class="nx-doors">
    <article class="nx-door nx-rv">
-    <span class="nx-dn">A</span>
     <p class="nx-dl">For entrepreneurs</p>
     <svg class="nx-dart" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70 C30 70 34 30 60 30 S90 10 112 10"/><circle cx="112" cy="10" r="5"/><circle cx="8" cy="70" r="4"/></svg>
     <p>For entrepreneurs, we develop tools, systems and resources that help them understand their customers, discover opportunities, validate ideas and navigate the realities of building and growing a business.</p>
-    <ul><li>Understand customers</li><li>Discover opportunities</li><li>Validate ideas</li><li>Build &amp; grow</li></ul>
    </article>
    <article class="nx-door nx-door2 nx-rv">
-    <span class="nx-dn">B</span>
     <p class="nx-dl">For organisations</p>
     <svg class="nx-dart" viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="44" width="22" height="28" rx="3"/><rect x="40" y="30" width="22" height="42" rx="3"/><rect x="72" y="16" width="22" height="56" rx="3"/><path d="M100 10h12v12"/></svg>
     <p>For organisations, we develop technology that simplifies demanding processes, supports decision-making and expands the capabilities of their teams, enabling them to accomplish more with the time and resources available to them.</p>
-    <ul><li>Simpler processes</li><li>Better decisions</li><li>Stronger teams</li></ul>
    </article>
   </div>
   <p class="nx-phil nx-rv">We apply the same philosophy to everything we create, studying the lives and experiences of our customers to develop technology that makes their work easier, more enjoyable and more rewarding.</p>
@@ -594,7 +585,6 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
  <div class="nx-w nx-roots-g">
   <div class="nx-ripple" aria-hidden="true"><span></span><span></span><span></span><span></span><i>Lagos</i></div>
   <div class="nx-rt">
-   <p class="nx-k nx-kl"><span>Chapter three</span>Roots &amp; ambition</p>
    <h2 class="nx-rv">Our roots are in Nigeria. <em>Our ambition extends across Africa.</em></h2>
    <p class="nx-rv">We believe that the success of a business extends far beyond its founders. It improves the lives of its customers, creates employment, supports families and opens opportunities for others.</p>
    <p class="nx-end nx-rv">Through our work, we seek to contribute to the economic transformation of Nigeria, one successful business at a time.</p>
@@ -605,28 +595,23 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 <section class="nx nx-mv" id="story" aria-labelledby="mv-h">
  <div class="nx-w">
   <div class="nx-mvh nx-rv">
-   <p class="nx-k"><span>Why we exist</span>From mission to vision</p>
+   <p class="nx-k">Why we exist</p>
    <h2 id="mv-h">Our mission <em>&amp;</em> vision</h2>
   </div>
   <div class="nx-path">
    <article class="nx-mc nx-rv">
-    <p class="nx-when">Today · Our mission</p>
+    <p class="nx-when">Our mission</p>
     <h3>To redefine how businesses are built</h3>
     <p>through a deeper understanding of their customers&rsquo; stories.</p>
     <ul class="nx-tags"><li>Customer stories</li><li>Deeper understanding</li><li>Better businesses</li></ul>
    </article>
    <div class="nx-arrow" aria-hidden="true"><span class="nx-dot"></span></div>
    <article class="nx-mc nx-vc nx-rv">
-    <p class="nx-when">Tomorrow · Our vision</p>
+    <p class="nx-when">Our vision</p>
     <h3>A Nigeria transformed by a million thriving businesses,</h3>
     <p>creating livelihoods for twenty million people.</p>
     <ul class="nx-tags"><li>1M thriving businesses</li><li>20M livelihoods</li><li>Nigeria</li></ul>
    </article>
-  </div>
-  <div class="nx-nums">
-   <div class="nx-num nx-rv"><b data-to="1000000">1,000,000</b><span>thriving businesses</span></div>
-   <div class="nx-num nx-rv"><b data-to="20000000">20,000,000</b><span>livelihoods created</span></div>
-   <div class="nx-num nx-rv"><b>1</b><span>successful business at a time</span></div>
   </div>
  </div>
 </section>
