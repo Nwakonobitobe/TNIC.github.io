@@ -50,6 +50,32 @@ main{max-width:1180px;margin:calc(-1 * clamp(60px,9vw,100px)) auto 0;padding:0 m
 footer{border-top:1px solid var(--gold);padding:26px max(5vw,16px);text-align:center;font-size:14px;color:var(--soft);background:#fff}
 @media(max-width:980px){.hero-in{grid-template-columns:1fr}.dev{display:none}.plats{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}}
 @media(max-width:720px){.apps{grid-template-columns:1fr}.plats{grid-template-columns:1fr}}
+.gd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:g}
+.gd li{counter-increment:g;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 20px 22px;display:grid;gap:8px;align-content:start;position:relative}
+.gd li::before{content:counter(g);position:absolute;top:14px;left:14px;width:34px;height:34px;border-radius:50%;background:var(--terra);color:#fff;font:600 16px/34px 'IBM Plex Sans',sans-serif;text-align:center;z-index:2;box-shadow:0 8px 18px -8px rgba(169,80,47,.8)}
+.gd h3{font-size:24px;margin-top:6px}.gd p{margin:0;font-size:14.5px;color:var(--soft);line-height:1.55}.gd b{color:var(--ink)}
+.ph{position:relative;justify-self:center;width:170px;height:300px;border-radius:30px;background:#151210;padding:8px;box-shadow:0 24px 40px -26px rgba(0,0,0,.6);margin-bottom:6px}
+.ph-s{position:relative;height:100%;border-radius:23px;background:#f5f1eb;overflow:hidden;font:500 10px/1.3 'IBM Plex Sans',sans-serif;color:#232323}
+.ph-pg{position:absolute;inset:16px 12px 60px;display:grid;gap:8px;align-content:start}.ph-pg i{height:10px;border-radius:5px;background:#e4dacc}.ph-pg i.s{width:60%}
+.ph-bar{position:absolute;left:8px;right:8px;bottom:12px;height:34px;border-radius:17px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 12px}
+.ph-url{font-size:9px;color:#666}.ph-btn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:#f0ebe4}
+.hl{outline:3px solid #c4693f;outline-offset:2px;animation:gdp 1.6s ease-in-out infinite}.hl2{color:#2f6fe0;font-weight:700}
+@keyframes gdp{50%{outline-color:rgba(196,105,63,.25)}}
+.ph-dim::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
+.ph-sheet{position:absolute;left:8px;right:8px;bottom:10px;border-radius:16px;background:#fff;padding:6px;display:grid;gap:2px}.ph-sheet.tall{top:40px;align-content:start}
+.ph-row{display:flex;gap:8px;align-items:center;padding:8px 8px;border-radius:9px;background:#f7f4ef;font-size:10px}.ph-row span{width:14px;text-align:center}
+.ph-row.hl{background:#fff3ea;font-weight:600}
+.ph-apps{display:flex;justify-content:space-between;padding:6px 4px 10px}.ph-apps i{width:26px;height:26px;border-radius:8px;background:#e4dacc}
+.ph-tap{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid #c4693f;animation:gdt 1.6s ease-out infinite}
+@keyframes gdt{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.ph-add{position:absolute;inset:0;background:#f2f2f6}.ph-addh{display:flex;justify-content:space-between;align-items:center;padding:16px 10px 10px;font-size:9px}.ph-addh b{font-size:9.5px}.ph-addh span:first-child{color:#2f6fe0}
+.ph-addb{margin:8px;border-radius:12px;background:#fff;padding:10px;display:flex;gap:10px;align-items:center}.ph-addb img{width:44px;height:44px;border-radius:11px}.ph-addb b{display:block;font-size:11px}.ph-addb small{font-size:8.5px;color:#888}
+.ph-home{background:linear-gradient(160deg,#3a2a22,#a9502f 70%,#e8a06d)}
+.ph-grid{position:absolute;inset:24px 14px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;align-content:start}.ph-grid i{aspect-ratio:1;border-radius:9px;background:rgba(255,255,255,.28)}
+.ph-grid b{display:grid;gap:3px;justify-items:center}.ph-grid b img{width:100%;border-radius:9px;box-shadow:0 0 0 2px #f2c94c}.ph-grid small{font-size:6.5px;color:#fff;white-space:nowrap}
+.ph-al{margin:18px 8px 0;border-radius:12px;background:linear-gradient(120deg,#fbf3e6,#f6e6d6);border:1px solid #ecd6bd;padding:8px;display:flex;gap:6px;align-items:center}.ph-al b{display:block;font-size:9.5px}.ph-al small{font-size:7.5px;color:#7a6a5a}.ph-al em{font-style:normal;background:#a9502f;color:#fff;border-radius:999px;padding:4px 7px;font-size:8px;font-weight:600}
+.ph-allow{position:absolute;left:14px;right:14px;top:110px;border-radius:14px;background:rgba(250,250,250,.97);box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center;font-size:9px;overflow:hidden}.ph-allow b{display:block;padding:12px 10px}.ph-allow div{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ddd}.ph-allow span{padding:9px;color:#2f6fe0}.ph-allow span+span{border-left:1px solid #ddd}
+@media(max-width:980px){.gd{grid-template-columns:1fr 1fr}}@media(max-width:620px){.gd{grid-template-columns:1fr}}
 </style></head><body>
 <div class="brand"><a href="index.html">The Narrative Intelligence Company</a><a href="contact.html" style="font-size:16px;font-style:normal;font-family:inherit">Contact</a></div>
 
@@ -88,9 +114,25 @@ footer{border-top:1px solid var(--gold);padding:26px max(5vw,16px);text-align:ce
    <div class="pl" data-k="mac"><div class="ic"><svg viewBox="0 0 24 24"><path d="M16 3c0 2-1.5 3.5-3.3 3.5C12.6 4.6 14.2 3 16 3zM19 16.5c-.8 2-2.3 4.5-4 4.5-1.3 0-1.6-.8-3-.8s-1.8.8-3 .8c-1.8 0-4-3.8-4-7.3 0-3.2 2-5 4-5 1.3 0 2.2.8 3 .8s1.9-.9 3.3-.9c1.2 0 2.5.6 3.3 1.8-3 1.7-2.4 5.3.4 6.1z"/></svg></div><h3>Mac</h3><p>In <b>Safari</b>, choose <b>File → Add to Dock</b>. In Chrome, Edge or Brave, use the install icon. In Firefox, use <b>Download shortcut</b>.</p></div>
    <div class="pl" data-k="linux"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Linux &amp; Chromebook</h3><p>Click the install icon in Chrome, Chromium, Edge or Brave. In Firefox or any other browser, use <b>Download shortcut</b>.</p></div>
    <div class="pl" data-k="android"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M8 5.5 6.5 3.5M16 5.5l1.5-2M5 8a7 7 0 0 1 14 0M9.5 11.5h0M14.5 11.5h0"/></svg></div><h3>Android</h3><p>Use Chrome, Samsung Internet, Edge, Firefox, Opera or Brave. Open the menu and tap <b>Install app</b> or <b>Add to Home screen</b>.</p></div>
-   <div class="pl" data-k="iphone"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>iPhone &amp; iPad</h3><p>Use Safari, Chrome, Edge or Firefox. Tap <b>Share</b>, then <b>Add to Home Screen</b>. Open it from the icon to turn on call alerts.</p></div>
+   <div class="pl" data-k="iphone"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>iPhone &amp; iPad</h3><p>Use Safari, Chrome, Edge or Firefox. Tap <b>Share</b>, then <b>Add to Home Screen</b>. Open it from the icon to turn on call alerts. <a href="#iphone" style="color:var(--terra);font-weight:600">See the picture guide ↓</a></p></div>
   </div></section>
 
+ <section class="sec" id="iphone"><h2>iPhone, step by step</h2><p>It takes about a minute. Use <b>Safari</b>, and open this page in Safari itself, not inside WhatsApp, Gmail or another app.</p>
+  <ol class="gd">
+   <li><div class="ph"><div class="ph-s"><div class="ph-pg"><i></i><i></i><i class="s"></i><i></i></div><div class="ph-bar"><span class="ph-url">nwakonobitobe.github.io</span><span class="ph-btn hl">⋯</span></div></div></div>
+    <h3>Open the page in Safari</h3><p>Go to the <b>staff</b> page (or <b>superadmin</b> for the owner). Tap <b>⋯</b> next to the address bar. On older iPhones, tap the Share button <b>⬆︎</b> at the bottom instead.</p></li>
+   <li><div class="ph"><div class="ph-s ph-dim"><div class="ph-sheet"><div class="ph-row"><span>⬆︎</span>Share</div><div class="ph-row"><span>☆</span>Add Bookmark</div><div class="ph-row"><span>⧉</span>Copy</div></div></div><div class="ph-tap" style="left:22%;top:66%"></div></div>
+    <h3>Tap Share</h3><p>Choose <b>Share</b> from the menu. If you tapped the Share button directly, skip to the next step.</p></li>
+   <li><div class="ph"><div class="ph-s ph-dim"><div class="ph-sheet tall"><div class="ph-apps"><i></i><i></i><i></i><i></i></div><div class="ph-row">Copy</div><div class="ph-row">Add to Reading List</div><div class="ph-row hl"><span>⊞</span>Add to Home Screen</div><div class="ph-row">Find on Page</div></div></div></div>
+    <h3>Swipe up and tap “Add to Home Screen”</h3><p>It is in the list <b>below</b> the row of app icons, so swipe up. Not there? Scroll to the bottom, tap <b>Edit Actions…</b> and press the green <b>+</b> next to it.</p></li>
+   <li><div class="ph"><div class="ph-s"><div class="ph-add"><div class="ph-addh"><span>Cancel</span><b>Add to Home Screen</b><span class="hl2">Add</span></div><div class="ph-addb"><img src="img/staff-icon-192.png" alt=""><div><b>TNIC Admin</b><small>nwakonobitobe.github.io</small></div></div></div></div></div>
+    <h3>Tap Add</h3><p>The name and icon fill in by themselves: the <b>sunrise</b> for TNIC Admin, the <b>North star</b> for Superadmin.</p></li>
+   <li><div class="ph"><div class="ph-s ph-home"><div class="ph-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b><img src="img/staff-icon-192.png" alt=""><small>TNIC Admin</small></b></div></div></div>
+    <h3>Open it from the Home Screen</h3><p>Always open the app from this <b>new icon</b>, not from Safari, and sign in with your staff email and password.</p></li>
+   <li><div class="ph"><div class="ph-s"><div class="ph-al"><span>🔔</span><div><b>Turn on call alerts</b><small>so calls reach you when the app is closed</small></div><em>Turn on</em></div><div class="ph-allow"><b>“TNIC Admin” would like to send you notifications</b><div><span>Don’t Allow</span><span class="hl2">Allow</span></div></div></div></div>
+    <h3>Turn on call alerts</h3><p>In <b>Mailbox</b>, tap <b>Turn on</b>, then <b>Allow</b>. Keep <b>Silent mode</b> and <b>Focus</b> off so calls can be heard.</p></li>
+  </ol>
+ </section>
  <section class="sec"><h2>Good to know</h2>
   <div class="faq">
    <div class="fq"><h3>Same account</h3><p>You sign in with your usual staff or superadmin email and password. Your role, Mailbox and settings are the same as on the website.</p></div>
