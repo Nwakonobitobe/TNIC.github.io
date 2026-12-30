@@ -77,6 +77,38 @@ footer{border-top:1px solid var(--gold);padding:26px max(5vw,16px);text-align:ce
 .ph-al{margin:18px 8px 0;border-radius:12px;background:linear-gradient(120deg,#fbf3e6,#f6e6d6);border:1px solid #ecd6bd;padding:8px;display:flex;gap:6px;align-items:center}.ph-al b{display:block;font-size:9.5px}.ph-al small{font-size:7.5px;color:#7a6a5a}.ph-al em{font-style:normal;background:#a9502f;color:#fff;border-radius:999px;padding:4px 7px;font-size:8px;font-weight:600}
 .ph-allow{position:absolute;left:14px;right:14px;top:110px;border-radius:14px;background:rgba(250,250,250,.97);box-shadow:0 10px 30px rgba(0,0,0,.25);text-align:center;font-size:9px;overflow:hidden}.ph-allow b{display:block;padding:12px 10px}.ph-allow div{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ddd}.ph-allow span{padding:9px;color:#2f6fe0}.ph-allow span+span{border-left:1px solid #ddd}
 @media(max-width:980px){.gd{grid-template-columns:1fr 1fr}}@media(max-width:620px){.gd{grid-template-columns:1fr}}
+
+/* animated phone */
+.dev{animation:dvF 6s ease-in-out infinite}
+@keyframes dvF{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-10px)}}
+.dev .top{position:relative}
+.dv-bell{position:absolute;right:16px;top:28px;width:10px;height:10px;border-radius:50%;background:#f2c94c;opacity:0;transition:opacity .3s;box-shadow:0 0 0 0 rgba(242,201,76,.7)}
+.dev.ring .dv-bell{opacity:1;animation:dvB 1.2s infinite}
+@keyframes dvB{0%{box-shadow:0 0 0 0 rgba(242,201,76,.7)}100%{box-shadow:0 0 0 10px rgba(242,201,76,0)}}
+.dev .r{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s}
+.dev .r i{transition:background .4s,color .4s}
+.dev.on .r{opacity:1;transform:none}
+.dev.on .r:nth-child(2){transition-delay:.15s}.dev.on .r:nth-child(3){transition-delay:.3s}
+.dev .r.flash{border-color:#c4693f;box-shadow:0 0 0 3px rgba(196,105,63,.18)}
+.dev .call{opacity:0;transform:translateY(40px) scale(.96);transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.25,1.2),background .4s}
+.dev.ring .call,.dev.live .call{opacity:1;transform:none}
+.dev .call .dv-ic{width:30px;height:30px;border-radius:50%;background:#2f9e55;display:grid;place-items:center;flex:none;animation:none}
+.dev .call .dv-ic svg{width:15px;height:15px;fill:#fff}
+.dev.ring .call .dv-ic{animation:pulse 1.6s infinite,dvS 1.6s infinite}
+@keyframes dvS{0%,40%,100%{transform:rotate(0)}5%,15%,25%{transform:rotate(-14deg)}10%,20%,30%{transform:rotate(14deg)}}
+.dev .dv-t{flex:1;min-width:0}
+.dev .dv-acc{width:26px;height:26px;border-radius:50%;background:#2f9e55;opacity:0;transform:scale(.6);transition:.3s}
+.dev.ring .dv-acc{opacity:1;transform:none;background:#d2453a;position:relative}
+.dev.ring .dv-acc::before{content:"";position:absolute;inset:8px 6px;border-radius:3px;background:#fff;transform:rotate(0)}
+.dev.live .call{background:#1f6b34}
+.dev.live .dv-acc{opacity:1;transform:none;background:#d2453a}
+.dev.live .dv-acc::before{content:"";display:block;width:12px;height:4px;margin:11px auto 0;border-radius:2px;background:#fff}
+.dev.ring .dv-acc::before{display:none}
+/* undo the older generic span rule inside the call card */
+.dev .call .dv-s{width:auto;height:auto;background:none;display:inline;animation:none;border-radius:0;place-items:initial;opacity:.85}
+.dev .call .dv-acc{animation:none;flex:none;display:grid;place-items:center}
+.dev .call .dv-acc svg{width:13px;height:13px;fill:#fff}
+@media (prefers-reduced-motion:reduce){.dev{animation:none}.dev .r,.dev .call{opacity:1;transform:none;transition:none}.dev .call .dv-ic{animation:none}}
 </style></head><body>
 <div class="brand"><a href="index.html">The Narrative Intelligence Company</a><a href="contact.html" style="font-size:16px;font-style:normal;font-family:inherit">Contact</a></div>
 
@@ -92,10 +124,10 @@ footer{border-top:1px solid var(--gold);padding:26px max(5vw,16px);text-align:ce
    <li><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>Updates itself</li>
   </ul>
  </div>
- <div class="dev" aria-hidden="true"><div class="scr">
-  <div class="top"><img src="img/staff-icon-192.png" alt=""><div><b>TNIC Admin</b><small>Requests · Mailbox · Calls</small></div></div>
-  <div class="rows"><div class="r">Brand story audit <i>New</i></div><div class="r">Customer interviews <i class="g">Resolved</i></div><div class="r">Pitch narrative <i>In progress</i></div>
-   <div class="call"><span>📞</span><div><b>Incoming voice call</b><br>Superadmin</div></div></div>
+ <div class="dev" id="dev" aria-hidden="true"><div class="scr">
+  <div class="top"><img src="img/staff-icon-192.png" alt=""><div><b>TNIC Admin</b><small>Requests · Mailbox · Calls</small></div><span class="dv-bell"></span></div>
+  <div class="rows"><div class="r">Brand story audit <i class="dv-p1">New</i></div><div class="r">Customer interviews <i class="g">Resolved</i></div><div class="r">Pitch narrative <i>In progress</i></div>
+   <div class="call"><span class="dv-ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></svg></span><div class="dv-t"><b class="dv-h">Incoming voice call</b><br><span class="dv-s">Superadmin</span></div><span class="dv-acc"></span></div></div>
  </div></div>
 </div></section>
 
@@ -144,4 +176,18 @@ footer{border-top:1px solid var(--gold);padding:26px max(5vw,16px);text-align:ce
 <footer>© The Narrative Intelligence Company · Lagos</footer>
 <script>(function(){var u=navigator.userAgent,k=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iphone':/Android/i.test(u)?'android':/Macintosh/.test(u)?'mac':/Windows/.test(u)?'windows':'linux';
 var c=document.querySelector('.pl[data-k="'+k+'"]');if(c){c.classList.add('me');var s=document.createElement('span');s.className='you';s.textContent='Your device';c.insertBefore(s,c.firstChild)}})();</script>
+<script>(function(){var d=document.getElementById('dev');if(!d)return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('on','ring');return}
+var p1=d.querySelector('.dv-p1'),r1=d.querySelector('.r'),h=d.querySelector('.dv-h'),st=d.querySelector('.dv-s'),T=[],tick;
+function at(ms,f){T.push(setTimeout(f,ms))}
+function run(){T.forEach(clearTimeout);T=[];clearInterval(tick);d.className='dev';p1.textContent='New';p1.className='dv-p1';h.textContent='Incoming voice call';st.textContent='Superadmin';
+ at(300,function(){d.classList.add('on')});
+ at(1900,function(){r1.classList.add('flash');p1.textContent='In progress'});
+ at(2900,function(){r1.classList.remove('flash')});
+ at(3400,function(){d.classList.add('ring')});
+ at(6800,function(){d.classList.remove('ring');d.classList.add('live');h.textContent='On call · Superadmin';var s=0;st.textContent='0:00';tick=setInterval(function(){s++;st.textContent='0:0'+s},1000)});
+ at(10800,function(){clearInterval(tick);h.textContent='Call ended · 0:04';st.textContent='Saved in Mailbox'});
+ at(12600,function(){d.classList.remove('live','on')});
+ at(13600,run)}
+var io=new IntersectionObserver(function(e){if(e[0].isIntersecting&&!d.dataset.go){d.dataset.go=1;run()}});io.observe(d)})();</script>
 </body></html>
