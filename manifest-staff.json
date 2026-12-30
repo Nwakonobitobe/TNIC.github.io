@@ -1,6 +1,6 @@
 {
  "id": "tnic-staff",
- "name": "TNIC Admin \u00b7 The Narrative Intelligence Company",
+ "name": "TNIC Admin",
  "short_name": "TNIC Admin",
  "description": "Requests, team, mailbox and voice & video calls for The Narrative Intelligence Company.",
  "start_url": "staff.html",
