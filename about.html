@@ -338,6 +338,134 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
 .fd-li:focus-visible,.fd-ct:focus-visible{outline:3px solid #c9a05a;outline-offset:3px}
 @media(max-width:720px){.fd-card{grid-template-columns:1fr;text-align:center}.fd-card:before{width:100%;height:50%;bottom:auto}.fd-av{margin:0 auto}.fd-bio{margin:0 auto}.fd-chips,.fd-act{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.fd-ring{animation:none}}
+/* ===== About · "Chapters" design ===== */
+.nx{--i:#232323;--c:#fbf6ef;--t:#a9502f;--t2:#c4693f;--g:#c9a05a;--g2:#f2c94c;--s:#5f5850;position:relative;padding:clamp(64px,9vw,128px) max(5vw,18px);overflow:hidden}
+.nx-w{max-width:1200px;margin:0 auto;position:relative}
+.nx h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:.98;letter-spacing:-.01em;margin:0}
+.nx h2 em,.nx h3 em{font-style:italic;font-weight:500;color:var(--t)}
+.nx-k{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 22px;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--s)}
+.nx-k span{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:var(--i);color:var(--g2);letter-spacing:.16em}
+.nx-rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.nx-rv.nx-on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.nx-rv{opacity:1;transform:none;transition:none}}
+
+/* 1 · Opener */
+.nx-open{background:var(--c)}
+.nx-open::before{content:"01";position:absolute;right:-1vw;top:2vw;font:italic 600 clamp(180px,28vw,420px)/1 'Cormorant Garamond',serif;color:rgba(169,80,47,.06);pointer-events:none}
+.nx-oh h2{font-size:clamp(56px,9vw,132px)}
+.nx-ob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(36px,5vw,64px);align-items:start}
+.nx-lead{margin:0;font:italic 500 clamp(28px,3.2vw,44px)/1.15 'Cormorant Garamond',serif;color:var(--i);padding-left:22px;border-left:3px solid var(--t)}
+.nx-drop{margin:0;font-size:clamp(17px,1.4vw,20px);line-height:1.75;color:#3d3833}
+.nx-drop::first-letter{float:left;font:600 5.2em/.8 'Cormorant Garamond',serif;color:var(--t);margin:.08em .12em 0 0}
+.nx-beats{list-style:none;margin:clamp(44px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:b}
+.nx-beats li{counter-increment:b;position:relative;display:grid;gap:4px;padding:26px 26px 24px;border-radius:26px;background:#fff;border:1px solid #ece2d4;box-shadow:0 26px 50px -40px rgba(80,40,15,.6);transition:transform .25s,box-shadow .25s}
+.nx-beats li:hover{transform:translateY(-4px);box-shadow:0 34px 60px -38px rgba(80,40,15,.65)}
+.nx-beats li::after{content:"0" counter(b);position:absolute;top:22px;right:24px;font:italic 600 26px/1 'Cormorant Garamond',serif;color:#d9c6b0}
+.nx-bi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--t2),var(--t));margin-bottom:14px;box-shadow:0 12px 24px -12px rgba(169,80,47,.8)}
+.nx-bi svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nx-beats b{font:600 30px/1 'Cormorant Garamond',serif}
+.nx-beats small{font-size:15px;color:var(--s)}
+
+/* 2 · Belief band */
+.nx-belief{background:radial-gradient(900px 500px at 85% 0,rgba(242,201,76,.28),transparent 60%),linear-gradient(135deg,#b55a35,#8f3f22);color:#fff8ee}
+.nx-qm{position:absolute;left:-10px;top:-90px;font:600 340px/1 'Cormorant Garamond',serif;color:rgba(255,255,255,.1);pointer-events:none}
+.nx-belief blockquote{margin:0;max-width:1000px}
+.nx-belief blockquote p{margin:0;font:500 clamp(36px,5vw,72px)/1.05 'Cormorant Garamond',serif}
+.nx-belief blockquote strong{font-style:italic;font-weight:600;color:var(--g2)}
+.nx-bel2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,64px);margin-top:clamp(36px,5vw,60px);align-items:center}
+.nx-bel2 p{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.75;color:rgba(255,248,238,.88)}
+.nx-five{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.nx-five li{padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.08);font-weight:500;font-size:15px;backdrop-filter:blur(4px)}
+.nx-five li:nth-child(odd){background:rgba(242,201,76,.18);border-color:rgba(242,201,76,.5)}
+
+/* 3 · Who we are + Venn */
+.nx-who{background:#fff}
+.nx-who-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.nx-who h2{font-size:clamp(44px,5.6vw,80px)}
+.nx-p{margin:24px 0 0;font-size:clamp(17px,1.4vw,20px);line-height:1.75;color:#3d3833}
+.nx-p b{font-weight:600;color:var(--t)}
+.nx-venn{margin:0}
+.nx-venn svg{width:100%;height:auto;display:block;overflow:visible}
+.nx-venn circle[class^=nx-c]{transform-origin:210px 190px;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.nx-venn:not(.nx-on) .nx-c1{transform:translate(-40px,-20px)}.nx-venn:not(.nx-on) .nx-c2{transform:translate(40px,-20px)}.nx-venn:not(.nx-on) .nx-c3{transform:translate(0,40px)}
+.nx-vt{font:600 25px 'Cormorant Garamond',serif;fill:#fff}
+.nx-vs{font:500 12px 'IBM Plex Sans',sans-serif;fill:rgba(255,255,255,.85);letter-spacing:.08em;text-transform:uppercase}
+.nx-vd{fill:#232323}.nx-vs.nx-vd{fill:rgba(35,35,35,.7)}
+.nx-vc{font:600 17px 'IBM Plex Sans',sans-serif;fill:#a9502f;letter-spacing:.06em}
+.nx-vcs{font:600 8.5px 'IBM Plex Sans',sans-serif;fill:#5f5850;letter-spacing:.06em;text-transform:uppercase}
+
+/* 4 · Doors */
+.nx-for{background:var(--c)}
+.nx-doors{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.nx-door{position:relative;overflow:hidden;display:grid;align-content:start;gap:16px;padding:clamp(28px,3.4vw,48px);border-radius:32px;background:#fff;border:1px solid #ece2d4;box-shadow:0 30px 60px -44px rgba(80,40,15,.6)}
+.nx-door2{background:var(--i);color:#f3ebe2;border-color:var(--i)}
+.nx-dn{position:absolute;right:28px;top:14px;font:italic 600 120px/1 'Cormorant Garamond',serif;color:rgba(169,80,47,.1)}
+.nx-door2 .nx-dn{color:rgba(242,201,76,.12)}
+.nx-dl{margin:0;font:600 clamp(32px,3.2vw,44px)/1 'Cormorant Garamond',serif}
+.nx-door2 .nx-dl{color:#fff}
+.nx-dart{width:120px;height:80px;fill:none;stroke:var(--t);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.nx-dart circle{fill:var(--t)}
+.nx-door2 .nx-dart{stroke:var(--g2)}.nx-door2 .nx-dart rect{fill:rgba(242,201,76,.15)}
+.nx-door p:not(.nx-dl){margin:0;font-size:17px;line-height:1.75;color:#3d3833}
+.nx-door2 p:not(.nx-dl){color:rgba(243,235,226,.82)}
+.nx-door ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nx-door li{padding:8px 14px;border-radius:999px;background:#f6ece0;color:#8a3d1f;font-size:13.5px;font-weight:600}
+.nx-door2 li{background:rgba(242,201,76,.12);color:var(--g2)}
+.nx-phil{max-width:860px;margin:clamp(44px,6vw,72px) auto 0;text-align:center;font:italic 500 clamp(24px,2.6vw,34px)/1.35 'Cormorant Garamond',serif;color:var(--i)}
+
+/* 5 · Roots */
+.nx-roots{background:radial-gradient(700px 500px at 20% 50%,rgba(196,105,63,.35),transparent 65%),#1d1815;color:#f3ebe2}
+.nx-roots-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
+.nx-kl{color:rgba(243,235,226,.6)}.nx-kl span{background:var(--g2);color:var(--i)}
+.nx-roots h2{font-size:clamp(40px,5vw,72px);color:#fff}
+.nx-roots h2 em{display:block;color:var(--g2)}
+.nx-rt>p:not(.nx-k):not(.nx-end){margin:26px 0 0;font-size:clamp(17px,1.4vw,19px);line-height:1.75;color:rgba(243,235,226,.82);max-width:620px}
+.nx-end{margin:28px 0 0;padding-top:24px;border-top:1px solid rgba(242,201,76,.3);font:italic 500 clamp(22px,2.2vw,30px)/1.35 'Cormorant Garamond',serif;color:var(--g2);max-width:640px}
+.nx-ripple{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.nx-ripple span{position:absolute;inset:0;margin:auto;border-radius:50%;border:1.5px solid rgba(242,201,76,.5);animation:nxR 6s linear infinite;opacity:0}
+.nx-ripple span:nth-child(2){animation-delay:1.5s}.nx-ripple span:nth-child(3){animation-delay:3s}.nx-ripple span:nth-child(4){animation-delay:4.5s}
+.nx-ripple::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 10px rgba(242,201,76,.18),0 0 60px 20px rgba(242,201,76,.35)}
+.nx-ripple i{position:absolute;left:50%;top:calc(50% + 26px);transform:translateX(-50%);font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g2);font-style:normal}
+@keyframes nxR{0%{transform:scale(.08);opacity:0}10%{opacity:1}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.nx-ripple span{animation:none;opacity:.5}.nx-ripple span:nth-child(1){transform:scale(.3)}.nx-ripple span:nth-child(2){transform:scale(.55)}.nx-ripple span:nth-child(3){transform:scale(.8)}.nx-ripple span:nth-child(4){transform:scale(1)}}
+
+/* 6 · Mission → Vision */
+.nx-mv{background:linear-gradient(180deg,#fbf6ef,#f3e7d8)}
+.nx-mvh{text-align:center}.nx-mvh .nx-k{justify-content:center}
+.nx-mv h2{font-size:clamp(48px,6vw,88px)}
+.nx-path{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:stretch;margin-top:clamp(40px,5vw,64px)}
+.nx-mc{position:relative;display:grid;align-content:start;gap:12px;padding:clamp(28px,3.2vw,44px);border-radius:32px;background:#fff;border:1px solid #ece2d4;box-shadow:0 30px 60px -44px rgba(80,40,15,.6)}
+.nx-vc{background:linear-gradient(140deg,#c4693f,#93401f);color:#fff;border-color:transparent;overflow:hidden}
+.nx-vc::after{content:"";position:absolute;right:-90px;bottom:-120px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(242,201,76,.45),transparent 65%)}
+.nx-when{margin:0;font:600 12px/1 'IBM Plex Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--t)}
+.nx-vc .nx-when{color:var(--g2)}
+.nx-mc h3{margin:6px 0 0;font:600 clamp(30px,3vw,42px)/1.08 'Cormorant Garamond',serif}
+.nx-mc>p:not(.nx-when){margin:0;font-size:17px;line-height:1.65;color:var(--s)}
+.nx-vc>p:not(.nx-when){color:rgba(255,248,238,.88)}
+.nx-tags{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1}
+.nx-tags li{padding:8px 14px;border-radius:999px;background:#f6ece0;color:#8a3d1f;font-size:13px;font-weight:600}
+.nx-vc .nx-tags li{background:rgba(255,255,255,.16);color:#fff}
+.nx-arrow{position:relative;align-self:center;height:2px;margin:0 14px;background:repeating-linear-gradient(90deg,var(--t) 0 10px,transparent 10px 18px)}
+.nx-arrow::after{content:"";position:absolute;right:-4px;top:-7px;border:8px solid transparent;border-left:12px solid var(--t);border-right:0}
+.nx-dot{position:absolute;top:-6px;left:0;width:14px;height:14px;border-radius:50%;background:var(--g2);box-shadow:0 0 0 5px rgba(242,201,76,.25);animation:nxD 2.8s ease-in-out infinite}
+@keyframes nxD{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
+.nx-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.nx-num{padding:26px 28px;border-radius:26px;background:var(--i);color:#f3ebe2;display:grid;gap:6px}
+.nx-num b{font:600 clamp(40px,4.6vw,64px)/1 'Cormorant Garamond',serif;color:var(--g2);font-variant-numeric:tabular-nums}
+.nx-num span{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:rgba(243,235,226,.7)}
+
+/* responsive */
+@media(max-width:900px){
+ .nx-ob,.nx-bel2,.nx-who-g,.nx-doors,.nx-roots-g{grid-template-columns:1fr}
+ .nx-beats,.nx-nums{grid-template-columns:1fr}
+ .nx-path{grid-template-columns:1fr;gap:0}
+ .nx-arrow{width:2px;height:56px;justify-self:center;margin:6px 0;background:repeating-linear-gradient(180deg,var(--t) 0 10px,transparent 10px 18px)}
+ .nx-arrow::after{right:-7px;top:auto;bottom:-6px;border:8px solid transparent;border-top:12px solid var(--t);border-bottom:0}
+ .nx-dot{left:-6px!important;animation:nxDv 2.8s ease-in-out infinite}
+ .nx-ripple{max-width:260px}
+ .nx-venn{max-width:440px;justify-self:center;width:100%}
+}
+@keyframes nxDv{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 14px);opacity:0}}
 </style>
 </head>
 <body>
@@ -383,55 +511,122 @@ footer{background:#ffffff;color:#232323;border-top:2px solid #c9a05a;padding:56p
   </div>
  </div>
 </section>
-<section class="band st" id="intro" aria-labelledby="st-h">
- <div class="wrap st-in">
-  <div class="st-head">
-   <p class="mv-k"><span></span>The Narrative Intelligence Company</p>
+<section class="nx nx-open" id="intro" aria-labelledby="st-h">
+ <div class="nx-w">
+  <div class="nx-oh nx-rv">
+   <p class="nx-k"><span>Chapter one</span>The Narrative Intelligence Company</p>
    <h2 id="st-h">Start with <em>their story.</em></h2>
   </div>
-  <div class="st-body">
-   <p class="st-lead">Everyone is the main character in the story of their own life.</p>
-   <p>We have ambitions we want to realise, obstacles we want to overcome and experiences we want to enjoy. The businesses we choose become part of our stories through what they help us accomplish, how they make us feel and who they help us become.</p>
-   <blockquote class="st-quote"><p>At The Narrative Intelligence Company, we believe that <strong>story is the foundation of business.</strong></p></blockquote>
-   <p>The better you understand the people you serve &mdash; their circumstances, motivations, emotions, behaviours and aspirations &mdash; the better equipped you are to create products they desire, communicate in ways that resonate and build relationships that last.</p>
-   <p class="st-who">We are a Nigerian Narrative Tech company operating at the intersection of <span>the science of storytelling</span>, <span>business strategy</span> and <span>technology</span>.</p>
+  <div class="nx-ob">
+   <p class="nx-lead nx-rv">Everyone is the main character in the story of their own life.</p>
+   <p class="nx-drop nx-rv">We have ambitions we want to realise, obstacles we want to overcome and experiences we want to enjoy. The businesses we choose become part of our stories through what they help us accomplish, how they make us feel and who they help us become.</p>
   </div>
-  <div class="st-for">
-   <article class="st-card"><p class="st-l">For entrepreneurs</p><p>For entrepreneurs, we develop tools, systems and resources that help them understand their customers, discover opportunities, validate ideas and navigate the realities of building and growing a business.</p></article>
-   <article class="st-card st-card2"><p class="st-l">For organisations</p><p>For organisations, we develop technology that simplifies demanding processes, supports decision-making and expands the capabilities of their teams, enabling them to accomplish more with the time and resources available to them.</p></article>
-  </div>
-  <div class="st-body">
-   <p>We apply the same philosophy to everything we create, studying the lives and experiences of our customers to develop technology that makes their work easier, more enjoyable and more rewarding.</p>
-  </div>
-  <div class="st-close">
-   <p class="st-roots">Our roots are in Nigeria. <em>Our ambition extends across Africa.</em></p>
-   <p>We believe that the success of a business extends far beyond its founders. It improves the lives of its customers, creates employment, supports families and opens opportunities for others.</p>
-   <p class="st-end">Through our work, we seek to contribute to the economic transformation of Nigeria, one successful business at a time.</p>
+  <ol class="nx-beats" aria-label="What every story holds">
+   <li class="nx-rv"><span class="nx-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 12 4l8 16"/><path d="M8.5 13h7"/></svg></span><b>Ambitions</b><small>to realise</small></li>
+   <li class="nx-rv"><span class="nx-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h4l3-7 4 9 3-6h4"/></svg></span><b>Obstacles</b><small>to overcome</small></li>
+   <li class="nx-rv"><span class="nx-bi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><b>Experiences</b><small>to enjoy</small></li>
+  </ol>
+ </div>
+</section>
+
+<section class="nx nx-belief" aria-label="Our belief">
+ <div class="nx-w">
+  <span class="nx-qm" aria-hidden="true">&ldquo;</span>
+  <blockquote class="nx-rv"><p>At The Narrative Intelligence Company, we believe that <strong>story is the foundation of business.</strong></p></blockquote>
+  <div class="nx-bel2">
+   <p class="nx-rv">The better you understand the people you serve &mdash; their circumstances, motivations, emotions, behaviours and aspirations &mdash; the better equipped you are to create products they desire, communicate in ways that resonate and build relationships that last.</p>
+   <ul class="nx-five nx-rv" aria-hidden="true"><li>Circumstances</li><li>Motivations</li><li>Emotions</li><li>Behaviours</li><li>Aspirations</li></ul>
   </div>
  </div>
 </section>
-<section class="band mv" id="story" aria-labelledby="mv-h">
- <div class="wrap">
-  <div class="mv-head">
-   <p class="mv-k"><span></span>Why we exist</p>
+
+<section class="nx nx-who" aria-labelledby="nx-who-h">
+ <div class="nx-w nx-who-g">
+  <div class="nx-rv">
+   <p class="nx-k"><span>Chapter two</span>Who we are</p>
+   <h2 id="nx-who-h">A Nigerian <em>Narrative Tech</em> company</h2>
+   <p class="nx-p">We are a Nigerian Narrative Tech company operating at the intersection of <b>the science of storytelling</b>, <b>business strategy</b> and <b>technology</b>.</p>
+  </div>
+  <figure class="nx-venn nx-rv" aria-label="Where storytelling, strategy and technology meet">
+   <svg viewBox="0 0 420 400" role="img">
+    <defs>
+     <radialGradient id="nxg1" cx="40%" cy="35%"><stop offset="0" stop-color="#e2805a" stop-opacity=".95"/><stop offset="1" stop-color="#a9502f" stop-opacity=".85"/></radialGradient>
+     <radialGradient id="nxg2" cx="60%" cy="35%"><stop offset="0" stop-color="#f2c94c" stop-opacity=".9"/><stop offset="1" stop-color="#c9a05a" stop-opacity=".8"/></radialGradient>
+     <radialGradient id="nxg3" cx="50%" cy="60%"><stop offset="0" stop-color="#4a3a32" stop-opacity=".9"/><stop offset="1" stop-color="#232323" stop-opacity=".85"/></radialGradient>
+    </defs>
+    <g style="mix-blend-mode:multiply">
+     <circle class="nx-c1" cx="150" cy="150" r="118" fill="url(#nxg1)"/>
+     <circle class="nx-c2" cx="270" cy="150" r="118" fill="url(#nxg2)"/>
+     <circle class="nx-c3" cx="210" cy="252" r="118" fill="url(#nxg3)"/>
+    </g>
+    <text x="112" y="104" text-anchor="middle" class="nx-vt">Storytelling</text><text x="112" y="124" text-anchor="middle" class="nx-vs">the science of</text>
+    <text x="308" y="104" text-anchor="middle" class="nx-vt nx-vd">Strategy</text><text x="308" y="124" text-anchor="middle" class="nx-vs nx-vd">business</text>
+    <text x="210" y="320" text-anchor="middle" class="nx-vt">Technology</text>
+    <circle cx="210" cy="190" r="46" fill="#fbf6ef"/><circle cx="210" cy="190" r="52" fill="none" stroke="#fbf6ef" stroke-opacity=".5"/><text x="210" y="186" text-anchor="middle" class="nx-vc">TNIC</text><text x="210" y="204" text-anchor="middle" class="nx-vcs">Narrative Tech</text>
+   </svg>
+  </figure>
+ </div>
+</section>
+
+<section class="nx nx-for" aria-label="What we build">
+ <div class="nx-w">
+  <div class="nx-doors">
+   <article class="nx-door nx-rv">
+    <span class="nx-dn">A</span>
+    <p class="nx-dl">For entrepreneurs</p>
+    <svg class="nx-dart" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70 C30 70 34 30 60 30 S90 10 112 10"/><circle cx="112" cy="10" r="5"/><circle cx="8" cy="70" r="4"/></svg>
+    <p>For entrepreneurs, we develop tools, systems and resources that help them understand their customers, discover opportunities, validate ideas and navigate the realities of building and growing a business.</p>
+    <ul><li>Understand customers</li><li>Discover opportunities</li><li>Validate ideas</li><li>Build &amp; grow</li></ul>
+   </article>
+   <article class="nx-door nx-door2 nx-rv">
+    <span class="nx-dn">B</span>
+    <p class="nx-dl">For organisations</p>
+    <svg class="nx-dart" viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="44" width="22" height="28" rx="3"/><rect x="40" y="30" width="22" height="42" rx="3"/><rect x="72" y="16" width="22" height="56" rx="3"/><path d="M100 10h12v12"/></svg>
+    <p>For organisations, we develop technology that simplifies demanding processes, supports decision-making and expands the capabilities of their teams, enabling them to accomplish more with the time and resources available to them.</p>
+    <ul><li>Simpler processes</li><li>Better decisions</li><li>Stronger teams</li></ul>
+   </article>
+  </div>
+  <p class="nx-phil nx-rv">We apply the same philosophy to everything we create, studying the lives and experiences of our customers to develop technology that makes their work easier, more enjoyable and more rewarding.</p>
+ </div>
+</section>
+
+<section class="nx nx-roots" aria-label="Our roots and ambition">
+ <div class="nx-w nx-roots-g">
+  <div class="nx-ripple" aria-hidden="true"><span></span><span></span><span></span><span></span><i>Lagos</i></div>
+  <div class="nx-rt">
+   <p class="nx-k nx-kl"><span>Chapter three</span>Roots &amp; ambition</p>
+   <h2 class="nx-rv">Our roots are in Nigeria. <em>Our ambition extends across Africa.</em></h2>
+   <p class="nx-rv">We believe that the success of a business extends far beyond its founders. It improves the lives of its customers, creates employment, supports families and opens opportunities for others.</p>
+   <p class="nx-end nx-rv">Through our work, we seek to contribute to the economic transformation of Nigeria, one successful business at a time.</p>
+  </div>
+ </div>
+</section>
+
+<section class="nx nx-mv" id="story" aria-labelledby="mv-h">
+ <div class="nx-w">
+  <div class="nx-mvh nx-rv">
+   <p class="nx-k"><span>Why we exist</span>From mission to vision</p>
    <h2 id="mv-h">Our mission <em>&amp;</em> vision</h2>
   </div>
-  <div class="mv-grid">
-   <article class="mv-card mv-m">
-    <div class="mv-top"><span class="mv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span class="mv-n">01</span></div>
-    <p class="mv-l">Our mission</p>
+  <div class="nx-path">
+   <article class="nx-mc nx-rv">
+    <p class="nx-when">Today · Our mission</p>
     <h3>To redefine how businesses are built</h3>
-    <p class="mv-p">through a deeper understanding of their customers&rsquo; stories.</p>
-    <ul class="mv-tags"><li>Customer stories</li><li>Deeper understanding</li><li>Better businesses</li></ul>
+    <p>through a deeper understanding of their customers&rsquo; stories.</p>
+    <ul class="nx-tags"><li>Customer stories</li><li>Deeper understanding</li><li>Better businesses</li></ul>
    </article>
-   <article class="mv-card mv-v">
-    <svg class="mv-sun" viewBox="0 0 400 200" aria-hidden="true" preserveAspectRatio="xMidYMax slice"><circle cx="300" cy="200" r="70" fill="rgba(242,201,76,.28)"/><circle cx="300" cy="200" r="110" fill="none" stroke="rgba(255,255,255,.14)"/><circle cx="300" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.08)"/><path d="M0 200h400" stroke="rgba(255,255,255,.25)"/></svg>
-    <div class="mv-top"><span class="mv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="mv-n">02</span></div>
-    <p class="mv-l">Our vision</p>
+   <div class="nx-arrow" aria-hidden="true"><span class="nx-dot"></span></div>
+   <article class="nx-mc nx-vc nx-rv">
+    <p class="nx-when">Tomorrow · Our vision</p>
     <h3>A Nigeria transformed by a million thriving businesses,</h3>
-    <p class="mv-p">creating livelihoods for twenty million people.</p>
-    <ul class="mv-tags"><li>1M thriving businesses</li><li>20M livelihoods</li><li>Nigeria</li></ul>
+    <p>creating livelihoods for twenty million people.</p>
+    <ul class="nx-tags"><li>1M thriving businesses</li><li>20M livelihoods</li><li>Nigeria</li></ul>
    </article>
+  </div>
+  <div class="nx-nums">
+   <div class="nx-num nx-rv"><b data-to="1000000">1,000,000</b><span>thriving businesses</span></div>
+   <div class="nx-num nx-rv"><b data-to="20000000">20,000,000</b><span>livelihoods created</span></div>
+   <div class="nx-num nx-rv"><b>1</b><span>successful business at a time</span></div>
   </div>
  </div>
 </section>
@@ -602,5 +797,10 @@ if(calm){still(S[0]);setInterval(function(){k++;still(S[k%S.length])},7000);retu
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){var was=vis;vis=e[0].isIntersecting;if(vis&&!was){timers.forEach(clearTimeout);timers=[];run()}}).observe(body)}
 run()})();
 </script>
+<script>(function(){var els=document.querySelectorAll('.nx-rv,.nx-venn');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('nx-on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var t=e.target;t.classList.add('nx-on');io.unobserve(t);
+ var b=t.querySelector&&t.querySelector('b[data-to]');if(b&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var to=+b.dataset.to,s=performance.now(),d=1600;(function f(n){var p=Math.min(1,(n-s)/d),v=Math.round(to*(1-Math.pow(1-p,3)));b.textContent=v.toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(s)}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(e,i){e.style.transitionDelay=(e.parentElement&&e.parentElement.classList.contains('nx-beats')||e.parentElement.classList.contains('nx-nums')||e.parentElement.classList.contains('nx-doors')?[...e.parentElement.children].indexOf(e)*120:0)+'ms';io.observe(e)})})();</script>
+
 </body>
 </html>
